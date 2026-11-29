@@ -28,6 +28,8 @@ The control room now groups each saved decision by its suggested next action. In
 
 The queue includes completed history and shows attempts and local effect counts. It summarizes only the selected synthetic run. These are workflow counts, with no inferred pipeline value or revenue forecast.
 
+Inspecting an old proposal cannot reenable review or apply when the queue calls for reevaluation. A fresh evaluation clears the acknowledgement, so the operator must inspect the new fields. Refreshed policy drift also holds reconciliation, completed replay and export. Completed receipts remain available for harmless replay and historical export after later record edits when their policy is still current. The server independently checks these boundaries on each request; the queue is not authorization.
+
 ## Salesforce foundations and deliberate differences
 
 - [CDC change-event structure](https://developer.salesforce.com/docs/platform/change-data-capture/guide/cdc-message-structure.html): real CDC uses ChangeEventHeader and decoded record fields. This lab uses a small normalized synthetic envelope with org, transaction key, sequence and record identity; it does not decode Avro, handle gap/overflow events or subscribe to Pub/Sub.

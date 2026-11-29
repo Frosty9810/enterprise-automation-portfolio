@@ -1,20 +1,46 @@
+import { projectSalesforceQueue } from './salesforce-queue.mjs';
+
 export async function mountSalesforce(document, api, download) {
     const $ = id => document.getElementById(id);
     let state = null, selected = null, receipt = null, busy = false, generation = 0;
     const node = (tag, text, className) => Object.assign(document.createElement(tag), { textContent: text, ...className ? { className } : {} });
     function controls() {
+        const decision = state && receipt ? projectSalesforceQueue(state).rows.find(row => row.receiptId === receipt.receiptId) : null;
+        // Completed receipts are historical: later record edits permit replay/export,
+        // while a changed policy still requires investigation before either action.
+        const completed = decision?.historical && !decision.reasonCodes.includes('source_changed');
         for (const id of ['start', 'full'])
             $(id).disabled = busy;
         $('evaluate').disabled = busy || !selected;
         $('change').disabled = busy || !selected;
-        $('review').disabled = busy || receipt?.status !== 'pending_review' || !$('ack').checked;
-        $('execute').disabled = busy || !['reviewed', 'retryable', 'completed'].includes(receipt?.status);
-        $('reconcile').disabled = busy || receipt?.status !== 'uncertain';
-        $('export').disabled = busy || receipt?.status !== 'completed';
+        $('review').disabled = busy || decision?.action !== 'review' || !$('ack').checked;
+        $('execute').disabled = busy || !(completed || ['execute', 'retry'].includes(decision?.action));
+        $('reconcile').disabled = busy || decision?.action !== 'reconcile';
+        $('export').disabled = busy || !completed;
     }
     function invalidate() { generation++; receipt = null; $('ack').checked = false; render(); }
     function render() {
         $('records').replaceChildren();
+        $('queue').replaceChildren();
+        if (state) {
+            const queue = projectSalesforceQueue(state);
+            if (!queue.rows.length) $('queue').append(node('p', 'Evaluate a record to add it to this run’s queue.'));
+            for (const row of queue.rows) {
+                const item = node('article', '', 'queue-item');
+                const labels = { review: 'Review proposed fields', execute: 'Apply reviewed update', reconcile: 'Reconcile saved update', retry: 'Retry confirmed failure', reevaluate: 'Reevaluate current evidence', stop: 'Investigate hold', none: row.historical ? 'Completed history' : 'No update needed' };
+                item.append(node('strong', row.object + ' · ' + labels[row.action]), node('p', row.reasonCodes.map(code => code.replaceAll('_', ' ')).join(' · ')), node('small', row.attempts + '/2 attempts · ' + row.localEffects + ' local effects'));
+                const select = node('button', 'Inspect decision', 'secondary');
+                select.disabled = busy;
+                select.addEventListener('click', () => {
+                    selected = state.records.find(record => record.id === row.recordId);
+                    invalidate();
+                    receipt = state.receipts.find(saved => saved.receiptId === row.receiptId);
+                    render();
+                });
+                item.append(select);
+                $('queue').append(item);
+            }
+        }
         $('run-id').textContent = '';
         $('confirmed').textContent = '0';
         $('pending').textContent = '0';
@@ -90,6 +116,8 @@ export async function mountSalesforce(document, api, download) {
                 receipt = result;
                 state = nextState;
                 selected = state.records.find(r => r.id === selected.id);
+                if (kind === 'evaluate')
+                    $('ack').checked = false;
                 $('notice').textContent = result.replayed ? 'Original receipt retained; no repeated update.' : result.status === 'uncertain' ? 'Acknowledgement lost. Reconcile before another attempt.' : 'Decision record updated.';
             }
         }

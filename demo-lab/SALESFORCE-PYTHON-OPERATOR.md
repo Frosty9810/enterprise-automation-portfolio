@@ -16,6 +16,12 @@ python integrations/salesforce-revenueos/revenueos_operator.py --object Case
 
 The default run creates one synthetic proposal and verifies the same receipt on exact retry. It records zero effects. Lead and Opportunity work through the same interface.
 
+The client retains a detached copy of the authoritative org, run, selected record, source-policy hash and revision. The first proposal must match that snapshot. Its receipt identity, before-fields, patch, policy, revision and reasons remain fixed across review, execution, reconciliation and replay. Matching returned and saved responses cannot replace that original contract. JSON comparisons retain types, so a boolean cannot stand in for an integer measurement. Non-finite or oversized evidence stops the client.
+
+When an unwritten proposal's current record changes, the client stops before another action. Completed receipts remain historical: a later record edit does not invalidate harmless replay of the original completed decision. These are local consistency checks, not authenticated Salesforce evidence.
+
+Fixture review consumes no execution attempt. Each new execution adds exactly one attempt; reconciliation and completed replay retain that counter and the fixture reviewer. A completed effect requires one attempt, or two after the single confirmed pre-write retry. Inconsistent transitions stop rather than being counted as a successful recovery.
+
 To exercise an explicitly approved synthetic update:
 
 ~~~sh

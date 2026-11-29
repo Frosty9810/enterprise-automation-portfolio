@@ -31,6 +31,8 @@ node demo-lab/verify-salesforce-revenueos-n8n.mjs
 
 The verifier imports and executes the workflow and prints a sanitized summary. Each workflow execution starts one fresh run and prepares three proposals. It then resubmits each exact event and checks the original receipt is retained. This demonstrates repeated delivery within one run. It makes no cross-run deduplication claim.
 
+The Code nodes require all three distinct records and receipts. They bind the first proposal's before-fields, policy hash and revision to the start response and normalized event, then compare the exact replay. Missing, duplicated or reordered responses fail the workflow rather than yielding a partial success. The native verifier also reads the saved run and checks each receipt against its actual record. These checks establish consistency inside the local demonstration, not authenticated provider evidence.
+
 The workflow stops before approval and execution. Use /salesforce to inspect the control room's review model. These proposals are synthetic and do not write to a Salesforce org.
 
 ## Explain the architecture in an interview

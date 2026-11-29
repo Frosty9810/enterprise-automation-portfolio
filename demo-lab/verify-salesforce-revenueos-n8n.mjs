@@ -24,6 +24,7 @@ try {
   assert.equal(new Set(rows.map(row => row.runId)).size, 1);
   assert.equal(new Set(rows.map(row => row.receiptId)).size, 3);
   assert.equal(new Set(rows.map(row => row.recordId)).size, 3);
+  assert.equal(new Set(rows.map(row => row.sourceHash)).size, 1);
   assert.deepEqual(rows.map(row => row.object).sort(), ['Case', 'Lead', 'Opportunity']);
   for (const row of rows) {
     assert.equal(row.status, 'pending_review');
@@ -31,6 +32,8 @@ try {
     assert.equal(row.attempts, 0);
     assert.equal(row.sameReceipt, true);
     assert.equal(row.reviewRequired, true);
+    assert.match(row.sourceHash, /^[a-f0-9]{64}$/);
+    assert.equal(row.expectedRevision, 1);
   }
   assert.deepEqual(rows.find(row => row.object === 'Lead').patch, { OwnerId: '005000000000002' });
   assert.deepEqual(rows.find(row => row.object === 'Opportunity').patch, {
@@ -48,10 +51,21 @@ try {
   for (const row of rows) {
     const saved = state.receipts.find(receipt => receipt.receiptId === row.receiptId);
     assert.ok(saved);
+    const record = state.records.find(record => record.id === row.recordId);
+    assert.ok(record);
+    assert.equal(saved.runId, row.runId);
+    assert.equal(saved.recordId, row.recordId);
+    assert.equal(record.object, row.object);
+    assert.equal(saved.expectedRevision, row.expectedRevision);
+    assert.equal(record.revision, row.expectedRevision);
+    assert.equal(saved.sourceHash, row.sourceHash);
+    assert.equal(saved.sourceHash, state.sourceHash);
+    assert.deepEqual(saved.before, record.data);
     assert.equal(saved.status, 'pending_review');
     assert.equal(saved.localEffects, 0);
     assert.equal(saved.attempts, 0);
     assert.equal(saved.reviewer, null);
+    assert.equal(saved.externalActions, 0);
     assert.equal(saved.history.length, 1);
     assert.deepEqual(saved.patch, row.patch);
   }

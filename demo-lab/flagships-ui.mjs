@@ -1,3 +1,5 @@
+import { crmDuplicateReviewFixture } from './crm-duplicate-fixture.mjs';
+
 export async function mountFlagships(document, api, download, initialId = 'F01') {
     const $ = id => document.getElementById(id);
     const node = (tag, text, className) => Object.assign(document.createElement(tag), { textContent: text, ...className ? { className } : {} });
@@ -8,7 +10,92 @@ export async function mountFlagships(document, api, download, initialId = 'F01')
         row.forEach(value => tr.append(node('td', fmt(value))));
         t.append(tr);
     } return t; }
-    function controls() { $('input').disabled = loading; $('evaluate').disabled = busy || loading || !selected; $('runAll').disabled = busy || loading; $('reset').disabled = busy || !selected; $('review').disabled = busy || loading || !receipt || !!receipt.review || !$('ack').checked || !$('actor').value.trim(); $('export').disabled = busy || loading || !receipt?.review; }
+    function controls() { $('input').disabled = loading; $('evaluate').disabled = busy || loading || !selected; $('runAll').disabled = busy || loading; $('reset').disabled = busy || !selected; $('review').disabled = busy || loading || !receipt || !!receipt.review || !$('ack').checked || !$('actor').value.trim(); $('export').disabled = busy || loading || !receipt?.review;
+        $('batchExample').hidden = selected?.id !== 'F07';
+        $('batchExample').disabled = busy || loading || selected?.id !== 'F07';
+        for (const button of document.querySelectorAll('[data-inspect-pair]')) button.disabled = busy || loading || button.dataset.invalidPair === 'true';
+    }
+    function setEvidence(value, message) {
+        generation++; receipt = null; $('ack').checked = false;
+        $('input').value = JSON.stringify(value, null, 2);
+        render(); $('notice').textContent = message;
+    }
+    function canonicalJson(value) {
+        if (value === null || typeof value === 'string' || typeof value === 'boolean') return JSON.stringify(value);
+        if (typeof value === 'number' && Number.isFinite(value)) return JSON.stringify(value);
+        if (Array.isArray(value)) return '[' + value.map(canonicalJson).join(',') + ']';
+        if (value && typeof value === 'object') return '{' + Object.keys(value).sort().map(key => JSON.stringify(key) + ':' + canonicalJson(value[key])).join(',') + '}';
+        throw Error('The returned evidence is not valid finite JSON. Reevaluate the current input.');
+    }
+    function matchesEvaluation(result, context) {
+        return result && typeof result.receiptId === 'string' && result.receiptId.trim().length > 0 &&
+            result.toolId === context.toolId && result.sourceHash === context.sourceHash &&
+            canonicalJson(result.input) === context.input && result.result && typeof result.result === 'object' && !Array.isArray(result.result) &&
+            (result.review === null || (result.replayed === true && typeof result.review?.actor === 'string' && result.review.actor.trim().length > 0));
+    }
+    function receiptContext(value) {
+        const fields = ['receiptId', 'toolId', 'input', 'sourceHash', 'result', 'created', 'externalActions', 'scope'];
+        return canonicalJson(Object.fromEntries(fields.map(field => [field, value[field]])));
+    }
+    function pairInput(saved, ids, revisions) {
+        const input = saved?.input;
+        if (saved?.toolId !== 'F07' || input?.mode !== 'review_batch' ||
+            typeof input.tenant !== 'string' || !input.tenant.trim() || !Array.isArray(input.records) ||
+            !Array.isArray(ids) || ids.length !== 2 || ids.some(id => typeof id !== 'string' || !id) || new Set(ids).size !== 2 ||
+            !Array.isArray(revisions) || revisions.length !== 2) return null;
+        const records = [];
+        for (let index = 0; index < 2; index++) {
+            const matches = input.records.filter(record => record?.id === ids[index]);
+            if (matches.length !== 1 || matches[0].tenant !== input.tenant ||
+                !Number.isSafeInteger(revisions[index]) || revisions[index] < 1 || matches[0].revision !== revisions[index]) return null;
+            records.push(structuredClone(matches[0]));
+        }
+        const email = typeof records[0].email === 'string' ? records[0].email.trim().toLowerCase() : '';
+        if (!email || typeof records[1].email !== 'string' || records[1].email.trim().toLowerCase() !== email) return null;
+        // A valid pair must be the complete group from the saved batch. Two valid
+        // members of a larger held cluster cannot silently exclude its conflicts.
+        const group = input.records.filter(record => record?.tenant === input.tenant && typeof record.email === 'string' && record.email.trim().toLowerCase() === email);
+        if (group.length !== 2 || group.some(record => !ids.includes(record.id))) return null;
+        return { tenant: input.tenant, records, keepId: ids[0], duplicateId: ids[1], mode: 'preview' };
+    }
+    function duplicateQueue(box, result) {
+        const saved = receipt, revision = generation;
+        if (!Array.isArray(result.queue)) { box.append(node('p', 'Candidate evidence unavailable. Reevaluate the batch before selecting records.')); return; }
+        box.append(node('p', `${result.scannedRecords} records checked · ${result.candidatePairs} ${result.candidatePairs === 1 ? 'pair preview' : 'pair previews'} · ${result.holds} ${result.holds === 1 ? 'hold' : 'holds'}`, 'duplicate-counts'));
+        box.append(node('p', `${result.excludedForeign} outside this tenant · ${result.missingEmail} without an address · ${result.unmatched} unmatched`, 'small'));
+        box.append(node('p', 'Inspect a pair to load its two saved records. Run the preview again before acknowledging anything. Larger groups stay together for a steward.', 'duplicate-guidance'));
+        const queue = node('div', '', 'duplicate-queue');
+        for (const row of result.queue) {
+            const card = node('article', '', 'duplicate-card');
+            if (!row || !Array.isArray(row.recordIds) || !row.recordIds.length || row.recordIds.some(id => typeof id !== 'string' || !id) ||
+                !Array.isArray(row.reasons) || row.reasons.some(reason => typeof reason !== 'string') ||
+                !['merge_preview', 'stewardship_hold'].includes(row.action)) {
+                card.append(node('h4', 'Candidate evidence unavailable'), node('p', 'Reevaluate the batch before selecting records.'));
+                queue.append(card); continue;
+            }
+            card.append(node('h4', row.recordIds.join(' + ')), node('strong', row.action === 'merge_preview' ? 'Pair ready to inspect' : 'Stewardship hold'));
+            card.append(node('p', row.reasons.length ? row.reasons.map(reason => reason.replaceAll('_', ' ')).join(' · ') : 'Identity and protected fields agree.'));
+            if (Array.isArray(row.expectedRevisions)) card.append(node('p', 'Expected revisions: ' + row.expectedRevisions.join(' / '), 'small'));
+            if (Array.isArray(row.fillFields) && row.fillFields.length) card.append(node('p', 'Fields the preview could fill: ' + row.fillFields.join(', '), 'small'));
+            if (row.recordIds.length === 2) {
+                const ids = [...row.recordIds], revisions = Array.isArray(row.expectedRevisions) ? [...row.expectedRevisions] : [];
+                const inspect = node('button', 'Inspect pair', 'secondary');
+                inspect.dataset.inspectPair = 'true';
+                inspect.dataset.invalidPair = String(!pairInput(saved, ids, revisions));
+                inspect.addEventListener('click', () => {
+                    if (busy || loading || selected?.id !== 'F07' || receipt !== saved || generation !== revision) return;
+                    const input = pairInput(saved, ids, revisions);
+                    if (!input) { $('notice').textContent = 'This pair no longer matches its saved tenant and revisions. Reevaluate the batch.'; return; }
+                    setEvidence(input, 'Two saved records loaded for a read-only preview. Run this system to inspect the pair; previous acknowledgement was cleared.');
+                    $('input').focus();
+                });
+                card.append(inspect);
+            } else card.append(node('p', 'Manual review required. No pair is selected from this group.', 'small'));
+            queue.append(card);
+        }
+        if (!result.queue.length) queue.append(node('p', 'No duplicate groups were found in this batch.'));
+        box.append(queue);
+    }
     function render() {
         document.querySelector('.lab-grid').classList.toggle('explorer-layout', selected?.id === 'F06');
         $('projects').replaceChildren();
@@ -100,8 +187,18 @@ export async function mountFlagships(document, api, download, initialId = 'F01')
             box.append(node('p', r.observed.length + ' systems have a saved evaluation in this snapshot. This is not a distributed trace or proof of live provider execution.', 'small'));
         }
         if (id === 'F07') {
-            box.append(table(['Record', 'Before', 'Applied / restored'], [['Survivor company', r.before?.find(x => x.id === r.plan.keepId)?.company ?? 'Not applied', r.after?.find(x => x.id === r.plan.keepId)?.company ?? r.action], ['Protected fields', r.plan.protectedFields.join(', '), r.restored ? 'Restored exactly' : 'No reversal applied']]));
-            box.append(node('p', r.reasons.join(' · ') || 'Exact identity and protected fields checked.'));
+            if (r.action === 'duplicate_review_queue') duplicateQueue(box, r);
+            else {
+                if (receipt.input.mode === 'preview' && r.action === 'merge_preview') {
+                    const survivor = receipt.input.records.find(record => record.id === r.plan.keepId);
+                    box.append(node('p', 'Read-only pair preview. These fields have not been applied.', 'duplicate-guidance'));
+                    const fields = Object.entries(r.plan.patch);
+                    box.append(fields.length ? table(['Field', 'Current survivor', 'Proposed fill'], fields.map(([field, value]) => [field, survivor[field] || 'Empty', value])) : node('p', 'No editable fields need filling.'));
+                }
+                if (receipt.input.mode === 'preview') box.append(node('p', 'Protected fields retained: ' + r.plan.protectedFields.join(', '), 'small'));
+                else box.append(table(['Record', 'Before', 'Applied / restored'], [['Survivor company', r.before?.find(x => x.id === r.plan.keepId)?.company ?? 'Not applied', r.after?.find(x => x.id === r.plan.keepId)?.company ?? r.action], ['Protected fields', r.plan.protectedFields.join(', '), r.restored ? 'Restored exactly' : 'No reversal applied']]));
+                box.append(node('p', r.reasons.join(' · ') || 'Exact identity and protected fields checked.'));
+            }
         }
         if (id === 'F08')
             box.append(table(['Policy state', 'Reasons'], [[r.decision.action, r.decision.reasons.join(' · ') || 'Protected facts retained']]));
@@ -142,27 +239,39 @@ export async function mountFlagships(document, api, download, initialId = 'F01')
         }
     } }
     async function act(kind) { if (busy)
-        return; const revision = generation; busy = true; controls(); $('notice').textContent = 'Executing local source…'; try {
+        return; const revision = generation; busy = true; if (kind === 'evaluate') { receipt = null; $('ack').checked = false; render(); } else controls(); $('notice').textContent = 'Executing local source…'; try {
         const body = kind === 'evaluate' ? { toolId: selected.id, input: JSON.parse($('input').value) } : kind === 'run-all' ? {} : { receiptId: receipt.receiptId, actor: $('actor').value };
+        const expected = kind === 'evaluate' ? {toolId: selected.id, sourceHash: selected.source.hash, input: canonicalJson(body.input)} :
+            kind === 'review' || kind === 'export' ? {receipt: receiptContext(receipt), review: canonicalJson(receipt.review), actor: body.actor.trim()} : null;
         const result = await api(kind, body);
         if (revision !== generation)
             return;
+        if (kind === 'evaluate' && !matchesEvaluation(result, expected))
+            throw Error('The returned receipt does not match the requested system, input and source. Reevaluate the current evidence.');
+        if ((kind === 'review' || kind === 'export') && receiptContext(result) !== expected.receipt)
+            throw Error('The returned analysis does not match the selected receipt. Reevaluate the current evidence.');
+        if (kind === 'review' && canonicalJson(result.review) !== canonicalJson({actor: expected.actor}))
+            throw Error('The returned reviewer does not match the requested acknowledgement. Reevaluate the current evidence.');
+        if (kind === 'export' && (canonicalJson(result.review) !== expected.review || result.format !== 'portfolio-flagship-analysis/v1' || result.authority !== 'reviewed_local_analysis_only'))
+            throw Error('The export does not match the reviewed local analysis. Reevaluate the current evidence.');
         if (kind === 'run-all') {
             report = result;
             $('notice').textContent = result.passed ? `${result.passedProjects}/12 projects and ${result.passedChecks}/${result.totalChecks} checks passed.` : 'Cross-check exposed a failure; inspect the report.';
         }
         else if (kind === 'export') {
-            download(result);
+            download(JSON.parse(canonicalJson(result)));
             $('notice').textContent = 'Reviewed local analysis exported.';
         }
         else {
-            receipt = result;
+            receipt = JSON.parse(canonicalJson(result));
             $('notice').textContent = kind === 'review' ? 'Analysis acknowledged; no operational authority granted.' : 'Source executed. Inspect the decision and source evidence.';
         }
     }
     catch (error) {
-        if (revision === generation)
+        if (revision === generation) {
+            if (['evaluate', 'review', 'export'].includes(kind)) { receipt = null; $('ack').checked = false; }
             $('notice').textContent = error.message;
+        }
     }
     finally {
         busy = false;
@@ -172,6 +281,10 @@ export async function mountFlagships(document, api, download, initialId = 'F01')
         $(kind).addEventListener('click', () => act(kind));
     $('runAll').addEventListener('click', () => act('run-all'));
     $('reset').addEventListener('click', () => select(selected.id));
+    $('batchExample').addEventListener('click', () => {
+        if (busy || loading || selected?.id !== 'F07') return;
+        setEvidence(structuredClone(crmDuplicateReviewFixture), 'Synthetic batch loaded. Run this system to review candidates and holds; no merge or review was performed.');
+    });
     $('ack').addEventListener('change', controls);
     $('actor').addEventListener('input', controls);
     $('input').addEventListener('input', () => { generation++; receipt = null; $('ack').checked = false; render(); $('notice').textContent = 'Input changed; run the current evidence again.'; });

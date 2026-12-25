@@ -1,0 +1,6 @@
+delivery_id,batch_number,invoice_id,invoice_version,account_id,billed_on,amount_cents,status
+1,1,INV-01,1,ACC-01,2025-01-04,10000,paid
+2,1,INV-02,1,ACC-02,2025-01-05,7500,open
+3,2,INV-03,1,ACC-01,2025-01-02,2500,paid
+4,2,INV-02,2,ACC-02,2025-01-05,7000,paid
+5,2,INV-02,1,ACC-02,2025-01-05,7500,open

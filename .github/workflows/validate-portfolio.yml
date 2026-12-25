@@ -78,6 +78,11 @@ jobs:
           npm ci --prefix demo-lab --no-audit --no-fund
       - name: Check dashboard interactions against local fixtures
         run: node --test demo-lab/*.test.mjs demo-lab/test.mjs
+      - name: Verify billing recovery against native n8n and local RevenueOS
+        run: |
+          .venv/bin/python -m pip install -r demo-lab/billing/requirements.txt
+          .venv/bin/python -m unittest discover -s demo-lab/billing
+          .venv/bin/python demo-lab/billing/smoke.py
       - name: Execute complete local Salesforce RevenueOps acceptance
         run: node demo-lab/run-salesforce.mjs
       - name: Cross-check all twelve business systems

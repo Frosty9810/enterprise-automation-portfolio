@@ -1,4 +1,31 @@
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:758e17d69455246a303594f17695f7649a86fbdad45083b5921be85d35f8478a -->
+
 # Gabriel Acosta — automation engineering portfolio
+
+**[Run the three-minute billing recovery](demo-lab/billing/README.md)** · [Recorded receipt](reports/billing-recovery.json) · [Eight failure and recovery tests](demo-lab/billing/test_recovery.py)
+
+Start `node demo-lab/server.mjs` with Node 24 and open [Capability map](http://127.0.0.1:5680/capabilities). Search roles and technologies across linked examples from the 73-entry inventory. For the full integration, follow the [one-time setup](demo-lab/billing/README.md) and run `.venv/bin/python demo-lab/billing/smoke.py`.
+
+```mermaid
+flowchart LR
+  A[Stripe fixture] --> B[Native n8n x2]
+  B --> C[Python REST + SQLite]
+  C --> D[LlamaIndex procedures]
+  D --> E[LangGraph + LangChain Core]
+  E -->|ambiguous| F[Escalate]
+  E -->|cited| G{Reviewer}
+  G -->|deny| H[Stop]
+  G -->|approve| I[RevenueOS Case simulator]
+  I -->|lost acknowledgement| J[Reconcile existing effect]
+  J --> C
+  C --> K[GraphQL receipt + CSV]
+```
+
+**Operator decision:** verify the cited procedure, owner and Case revision before escalation. The scripted smoke observed two deliveries and one local update. Reconcile a timeout before considering another write. No live CRM, payment or model calls.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 **[Complete project inventory and missing work](PROJECT-INVENTORY.md)** — open the local `/projects` page to search all 73 named entries: 27 automation demos, 20 life/data tools, nine engineering prototypes, twelve-system views and five research tracks. The collections share components; all five research entries have partial local builds. The unified catalog, all five partial research builds and PM-01 maintenance operations are integrated into main; the wider blueprints remain unfinished.
 

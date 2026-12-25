@@ -25,6 +25,7 @@ import {currentGovernance} from './governance-state.mjs';
 import {evaluateProduct, productDesk, productExample, policyHash} from './product-governance.mjs';
 import { evaluateExpansion, expansionSuites } from './business-expansion.mjs';
 import { evaluateRoadmap, suites } from './roadmap-scenarios.mjs';
+import capabilities from './capabilities.json' with {type:'json'};
 import { portfolioInventory } from './project-inventory.mjs';
 import { atlasGraph } from './atlasgraph-core.mjs';
 import { atlasMarkdown } from './atlasgraph-markdown.mjs';
@@ -242,11 +243,19 @@ export function createLabServer(db = openStore(), executeWorkflow = runN8n) {
         response.writeHead(200,{'Content-Type':'text/plain; charset=utf-8','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'});
         return response.end(readFileSync(join(root,'47 Automation Blueprints','2026 Research-to-Production',name)));
       }
-      if (['/projects','/research','/trustgate','/chronosrank','/dockside','/veilrag'].includes(url.pathname)) {
+      if (url.pathname === '/api/capabilities') return send(response,200,{rows:capabilities, projects:portfolioInventory()});
+      if (url.pathname.startsWith('/evidence/')) {
+        const allowed = ['reports/billing-recovery.json', ...capabilities.flatMap(row => [row.artifact,row.check]).filter(Boolean)];
+        const path = allowed.find(name => new URL('/evidence/' + name, url).pathname === url.pathname);
+        if (!path) return send(response,404,{error:'Unknown artifact'});
+        response.writeHead(200,{'Content-Type':'text/plain; charset=utf-8','X-Content-Type-Options':'nosniff'});
+        return response.end(readFileSync(join(root,path)));
+      }
+      if (['/capabilities','/projects','/research','/trustgate','/chronosrank','/dockside','/veilrag'].includes(url.pathname)) {
         response.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"});
         return response.end(readFileSync(join(directory,url.pathname.slice(1)+'.html')));
       }
-      if (['/projects.css','/projects-ui.mjs','/research.css','/research-ui.mjs','/trustgate.css','/trustgate-ui.mjs','/chronosrank.css','/chronosrank-ui.mjs','/dockside.css','/dockside-ui.mjs','/veilrag.css','/veilrag-ui.mjs'].includes(url.pathname)) {
+      if (['/capabilities.mjs','/projects.css','/projects-ui.mjs','/research.css','/research-ui.mjs','/trustgate.css','/trustgate-ui.mjs','/chronosrank.css','/chronosrank-ui.mjs','/dockside.css','/dockside-ui.mjs','/veilrag.css','/veilrag-ui.mjs'].includes(url.pathname)) {
         response.writeHead(200,{'Content-Type':url.pathname.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'});
         return response.end(readFileSync(join(directory,url.pathname.slice(1))));
       }

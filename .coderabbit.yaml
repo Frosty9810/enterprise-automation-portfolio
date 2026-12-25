@@ -1,0 +1,32 @@
+reviews:
+  profile: assertive
+  path_instructions:
+    - path: "**/*.py"
+      instructions: |
+        Verify each Python file covers at least one runnable example of:
+        FastAPI, LangChain, LlamaIndex, LangGraph, n8n webhook receiver,
+        SQL query/migration, GraphQL schema/resolver, Salesforce REST/Bulk API.
+        Missing coverage = CRITICAL.
+    - path: "**/*.ts"
+      instructions: |
+        Verify TypeScript files include n8n node definitions, GraphQL clients,
+        or Salesforce JS SDK calls. Missing = MAJOR.
+  finishing_touches:
+    custom:
+      - name: "bombard portfolio with all stacks"
+        instructions: |
+          Scan the repo for existing runnable demos or declarative configs for:
+          n8n, SQL (Postgres/SQLite), GraphQL, LlamaIndex, LangChain,
+          LangGraph, Salesforce (REST/Bulk/Tooling API), FastAPI, React,
+          TypeScript, Python, Docker, GitHub Actions, Playwright,
+          OpenAI/Anthropic API calls, vector retrieval, structured outputs,
+          retry/backoff, webhook idempotency, audit logging.
+          For each missing item, create a minimal runnable example under
+          demos/<tech>/ with a README explaining how to run it.
+          Skip anything already present.
+          Open a stacked PR titled "[portfolio] bombard: add missing stack demos".
+      - name: "fix graphql malformed variables"
+        instructions: |
+          Find GraphQL request construction code where variable serialization
+          or deserialization is inconsistent. Fix the malformed variables issue
+          and add a regression test. Keep changes scoped to relevant files only.

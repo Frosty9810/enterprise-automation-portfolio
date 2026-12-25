@@ -1,0 +1,6 @@
+{
+  "eventId": "evt_demo_001",
+  "invoiceId": "inv_demo_001",
+  "type": "invoice.reconciled",
+  "reference": "ref_demo_002"
+}

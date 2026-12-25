@@ -1,0 +1,26 @@
+[
+  {
+    "topic": "return-label",
+    "procedure_id": "SYN-RET",
+    "revision": 3,
+    "quote": "Create a prepaid label for unopened kits within 30 calendar days."
+  },
+  {
+    "topic": "delivery-window",
+    "procedure_id": "SYN-DEL",
+    "revision": 1,
+    "quote": "Schedule delivery within five business days."
+  },
+  {
+    "topic": "delivery-window",
+    "procedure_id": "SYN-DEL",
+    "revision": 2,
+    "quote": "Schedule delivery within ten business days."
+  },
+  {
+    "topic": "identity-reset",
+    "procedure_id": "SYN-ID",
+    "revision": 1,
+    "quote": "Open an identity review ticket before issuing a reset link."
+  }
+]

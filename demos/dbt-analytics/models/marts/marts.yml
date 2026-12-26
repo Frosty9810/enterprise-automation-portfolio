@@ -1,0 +1,20 @@
+version: 2
+models:
+  - name: dim_account
+    description: One current CRM record per account.
+    columns:
+      - name: account_id
+        data_tests: [not_null, unique]
+  - name: fct_invoice
+    description: One row per invoice at its latest source version.
+    columns:
+      - name: invoice_id
+        data_tests: [not_null, unique]
+      - name: account_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_account')
+                field: account_id
+  - name: daily_account_billing
+    description: One row per billing date and account, with amounts in integer USD cents.

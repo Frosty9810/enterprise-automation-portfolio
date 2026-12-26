@@ -1,0 +1,4 @@
+delivery_id,batch_number,invoice_id,invoice_version,account_id,billed_on,amount_cents,status
+1,2,INV-BAD,1,ACC-01,not-a-date,-100,void
+6,2,INV-ORPHAN,1,ACC-99,2025-01-03,100,paid
+7,2,INV-02,1,ACC-02,2025-01-05,7501,open

@@ -1,13 +1,18 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { n8nEnvironment } from './server.mjs';
 import { fileURLToPath } from 'node:url';
 
-const cli = fileURLToPath(new URL('./n8n.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('./node_modules/n8n/bin/n8n', import.meta.url));
 const workflow = fileURLToPath(new URL('./crm-handoff-n8n.json', import.meta.url));
 const workflowId = 'PortfolioCrm0016';
 const runN8n = promisify(execFile);
-const options = { timeout: 120_000, maxBuffer: 2 * 1024 * 1024, windowsHide: true };
+// Kill the native process even if it cannot respond to a graceful signal.
+const options = {
+  env: n8nEnvironment(), timeout: 120_000, killSignal: 'SIGKILL',
+  maxBuffer: 2 * 1024 * 1024, windowsHide: true,
+};
 
 async function execute() {
   const { stdout } = await runN8n(process.execPath, [cli, 'execute', '--id=' + workflowId, '--rawOutput'], options);

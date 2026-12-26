@@ -73,12 +73,15 @@ class Handler(BaseHTTPRequestHandler):
                 operation = body.get("operationName")
                 if operation is not None and not isinstance(operation, str):
                     return self.reply(400, "Expected operation name")
+                variables = body.get("variables")
+                if variables is not None and not isinstance(variables, dict):
+                    return self.reply(400, "Expected variables object")
                 result = graphql_sync(
                     schema,
                     body["query"],
                     root_value={"case": lambda info, event: ledger.case(event)},
                     operation_name=operation,
-                    variable_values=body.get("variables"),
+                    variable_values=variables,
                 )
                 return self.reply(400 if result.errors else 200, result.formatted)
             self.reply(404, "Unknown request")

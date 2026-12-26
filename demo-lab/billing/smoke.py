@@ -26,7 +26,20 @@ def inspect():
         "/graphql",
         {
             "operationName": "Inspect",
-            "query": 'query Ping { __typename } query Inspect { case(event:"evt_demo"){ status digest deliveries proposal { reviewer citations { id section revision instruction } } receipt { receiptId recordId before { Priority } patch { Priority OwnerId } attempts localEffects history { kind } } } }',
+            "query": """
+                query Ping { __typename }
+                query Inspect($event: ID!) {
+                    case(event: $event) {
+                        status digest deliveries
+                        proposal { reviewer citations { id section revision instruction } }
+                        receipt {
+                            receiptId recordId before { Priority } patch { Priority OwnerId }
+                            attempts localEffects history { kind }
+                        }
+                    }
+                }
+            """,
+            "variables": {"event": "evt_demo"},
         },
     )["data"]["case"]
 

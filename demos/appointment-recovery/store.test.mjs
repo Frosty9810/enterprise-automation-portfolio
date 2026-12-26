@@ -19,13 +19,16 @@ const count = (db, table) => db.prepare('SELECT count(*) AS n FROM ' + table).ge
 
 test('reopening the file preserves receipts and a single proposal', t => {
   const dir = mkdtempSync(join(tmpdir(), 'outbox-'));
-  t.after(() => rmSync(dir, { recursive: true }));
+  let db;
+  t.after(() => {
+    if (db?.isOpen) db.close();
+    rmSync(dir, { recursive: true });
+  });
   const path = join(dir, 'lab.db');
-  const first = openStore(path);
-  reconcile(first, [missed]);
-  first.close();
-  const db = openStore(path);
-  t.after(() => db.close());
+  db = openStore(path);
+  reconcile(db, [missed]);
+  db.close();
+  db = openStore(path);
   assert.deepEqual(reconcile(db, [missed]), ['replay']);
   assert.equal(count(db, 'outbox'), 1);
   assert.equal(count(db, 'receipts'), 1);

@@ -1,0 +1,32 @@
+[
+  {
+    "topic": "partner-webhook-504",
+    "finding": "partner_timeout",
+    "citation": {
+      "runbook_id": "INT-07",
+      "revision": 2,
+      "section": "Gateway errors",
+      "quote": "For sustained partner webhook HTTP 504s, notify the integration duty lead."
+    }
+  },
+  {
+    "topic": "partner-webhook-504",
+    "finding": "partner_timeout",
+    "citation": {
+      "runbook_id": "INT-07",
+      "revision": 3,
+      "section": "Sustained HTTP 504",
+      "quote": "Classify sustained partner webhook HTTP 504s as a suspected partner timeout and queue investigation for Integration On Call."
+    }
+  },
+  {
+    "topic": "partner-webhook-401",
+    "finding": "invalid_credentials",
+    "citation": {
+      "runbook_id": "INT-09",
+      "revision": 1,
+      "section": "HTTP 401",
+      "quote": "Investigate credential configuration when partner webhooks return HTTP 401."
+    }
+  }
+]

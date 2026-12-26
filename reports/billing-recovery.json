@@ -1,7 +1,7 @@
 {
   "case": {
     "status": "completed",
-    "digest": "b3ea32fd7105bbfd595bf3ea686b2534302242dfa9cec43568f88dd54d3ab0ac",
+    "digest": "4f448515c8262c21f20e876ef20504eee49008d4ef34013e3474ef9735e28941",
     "deliveries": 2,
     "proposal": {
       "reviewer": "revops-reviewer",
@@ -15,7 +15,7 @@
       ]
     },
     "receipt": {
-      "receiptId": "bfd36518-2903-4463-a27e-ae0243f1731b",
+      "receiptId": "995247bd-1f64-448b-9068-7973cbdb4c06",
       "recordId": "500000000000001",
       "before": {
         "Priority": "Medium"
@@ -58,8 +58,8 @@
     "demo-lab/billing/receiver.mjs": "ff9c0b931bb9a94324f0fd769f0f1e5d52932101a21f68060f8846ecee441297",
     "demo-lab/billing/recovery.py": "beaf59335e6ce7d72319a852182e01eab9e5aa13eb3360b519a7d11aba6ba5e7",
     "demo-lab/billing/requirements.txt": "b243c4d6589c5afb35a9f657c10cba4367e60b27fda090ada5e6d1ab78e98b4f",
-    "demo-lab/billing/service.py": "98ccfb5122f994cdea128a45c0b1a55431048129dcfd65af9d5289ca54adae64",
-    "demo-lab/billing/smoke.py": "23d40808f5a86074cc5b827ab07f2b79497254b76bb5570a662f7a5819042526",
+    "demo-lab/billing/service.py": "e7e99ca7d6658e25106615ed1b3122c8044a824585a3cb530cbc8ab83d91ae48",
+    "demo-lab/billing/smoke.py": "b0f56734c6a8bf51a69a4e387b3a2bc8f3f05880b2be73077c29739baae9fe77",
     "demo-lab/billing/test_recovery.py": "77ca1bd1c86e12c0c0dc290d2eb69372c646e3be772df8a65e6b1f02a0f61b02",
     "demo-lab/salesforce-core.mjs": "bb4e01b54851651d7aa3bcb4f0771da1e69866a0afe9686448699178a51d8553"
   }

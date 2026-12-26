@@ -1,0 +1,2 @@
+(^|/)\.(runtime|venv)(/|$)
+(^|/)(pipeline|test_data_engineering)\.py$

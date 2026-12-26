@@ -1,0 +1,533 @@
+{
+  "version": 1,
+  "baseline": {
+    "pr": 70,
+    "revision": "b5b98e4781aaf60313555a087c8152f27c54806f"
+  },
+  "sources": [
+    "demo-lab/capabilities.json",
+    "demo-lab/project-inventory.mjs",
+    "demo-lab/catalog.mjs",
+    "showcase/catalog.json"
+  ],
+  "pendingPrs": [
+    {
+      "pr": 69,
+      "revision": "af73c4812e99e1e0e5de021c859e10f4850d5cab",
+      "scope": "Review harness and unreviewed templates, not completed reviews."
+    },
+    {
+      "pr": 71,
+      "revision": "474f25255e31f82fc4c4ec5593dc546cb1f932cc",
+      "scope": "GraphQL variables contract and HTTP regression tests."
+    },
+    {
+      "pr": 72,
+      "revision": "44504dd4cb4008a148371679890e08e489dfcb2f",
+      "scope": "Standalone stack examples; fixture, browser and live provider verification remain separate."
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "salesforce-revenueos",
+      "area": "CRM",
+      "title": "Salesforce Lead, Opportunity and Case",
+      "state": "simulator-validated",
+      "scope": "Synthetic consent, field permissions and recovery across SQLite restart.",
+      "next": "Verify actual field permissions and replay in a Salesforce sandbox.",
+      "artifacts": [
+        "demo-lab/salesforce-core.mjs"
+      ],
+      "project": "F01",
+      "check": {
+        "kind": "salesforce-acceptance"
+      }
+    },
+    {
+      "id": "salesforce-api",
+      "area": "CRM",
+      "title": "Salesforce REST, Bulk 2.0 and Tooling API",
+      "state": "uncovered",
+      "scope": "RevenueOS simulates records and does not call these APIs.",
+      "next": "Run read-only sandbox queries and verify polling, pagination and error handling.",
+      "pending": [
+        {
+          "pr": 72,
+          "path": "demos/salesforce/query.mjs"
+        }
+      ]
+    },
+    {
+      "id": "apex-soql",
+      "area": "CRM",
+      "title": "Apex and SOQL",
+      "state": "uncovered",
+      "scope": "No Apex execution or sandbox SOQL result is evidenced here.",
+      "next": "Exercise a least-field query and Apex tests in a scratch org.",
+      "pending": [
+        {
+          "pr": 72,
+          "path": "demos/salesforce/query.mjs"
+        }
+      ]
+    },
+    {
+      "id": "salesforce-quotes",
+      "area": "CRM",
+      "title": "Salesforce quotes and inventory sync",
+      "state": "uncovered",
+      "scope": "The simulator scope covers Lead, Opportunity and Case.",
+      "next": "Verify quote revisions and stock holds in a sandbox."
+    },
+    {
+      "id": "ghl-preview",
+      "area": "CRM",
+      "title": "GoHighLevel consent and contact mapping",
+      "state": "local-runnable",
+      "scope": "Synthetic contact request preview; no hosted writes or messaging.",
+      "next": "Replay consent withdrawal and validate a sandbox preview.",
+      "artifacts": [
+        "integrations/ghl-n8n/contract.mjs"
+      ],
+      "project": "RE-01",
+      "check": {
+        "kind": "node-test",
+        "path": "tests/ghl-n8n.test.mjs"
+      }
+    },
+    {
+      "id": "ghl-blueprint",
+      "area": "CRM",
+      "title": "GoHighLevel stages, funnels and calendars",
+      "state": "design",
+      "scope": "Stage configuration proposal only; funnel and calendar lifecycle lacks executable evidence.",
+      "next": "Verify stage IDs and run a synthetic opt-in, booking and cancellation.",
+      "artifacts": [
+        "showcase/RE-01/ghl-build.json"
+      ],
+      "project": "RE-01"
+    },
+    {
+      "id": "ghl-recovery",
+      "area": "CRM",
+      "title": "Onboarding recovery and no-show notifications",
+      "state": "uncovered",
+      "scope": "No validated notification workflow in this scope.",
+      "next": "Test rebooking, consent and suppression before a sandbox send."
+    },
+    {
+      "id": "crm-handoff",
+      "area": "CRM",
+      "title": "HubSpot, Make and Zapier handoff",
+      "state": "design",
+      "scope": "Proposed completion receipt mapping and deduplication.",
+      "next": "Replay twice per sandbox adapter and verify one task and missing-company holds.",
+      "artifacts": [
+        "demo-lab/billing/README.md"
+      ],
+      "project": "CRM-01"
+    },
+    {
+      "id": "marketing",
+      "area": "CRM",
+      "title": "Campaign lifecycle and CRM handoff",
+      "state": "local-runnable",
+      "scope": "Synthetic first-touch cohorts with ordered stages and cutoff checks.",
+      "next": "Reconcile cohort totals against a separate extract.",
+      "artifacts": [
+        "demo-lab/crm-handoff-funnel.mjs"
+      ],
+      "project": "MKT-01",
+      "check": {
+        "kind": "node-test",
+        "path": "demo-lab/crm-handoff-funnel.test.mjs"
+      }
+    },
+    {
+      "id": "gtm",
+      "area": "CRM",
+      "title": "GTM signal to reviewed CRM task",
+      "state": "local-runnable",
+      "scope": "A reviewed synthetic signal produces one internal draft with an audit trail.",
+      "next": "Compare ownership and permissions in a CRM sandbox.",
+      "artifacts": [
+        "demo-lab/gtm-agent.mjs"
+      ],
+      "project": "CRM-01",
+      "check": {
+        "kind": "node-test",
+        "path": "demo-lab/gtm-agent.test.mjs"
+      }
+    },
+    {
+      "id": "billing-http",
+      "area": "Backend",
+      "title": "Python REST and GraphQL",
+      "state": "local-runnable",
+      "scope": "Local HTTP intake, GraphQL operation selection, receipt lookup and metrics export.",
+      "next": "Validate variable binding, defaults and malformed request rejection.",
+      "artifacts": [
+        "demo-lab/billing/service.py"
+      ],
+      "project": "F01",
+      "check": {
+        "kind": "billing-smoke"
+      },
+      "pending": [
+        {
+          "pr": 71,
+          "path": "demo-lab/billing/test_graphql.py"
+        }
+      ]
+    },
+    {
+      "id": "n8n",
+      "area": "Backend",
+      "title": "Native n8n orchestration",
+      "state": "local-runnable",
+      "scope": "A manual n8n workflow delivers the same fixture twice to local HTTP intake.",
+      "next": "Exercise a native webhook trigger with concurrent duplicate requests.",
+      "artifacts": [
+        "demo-lab/billing/intake.json"
+      ],
+      "project": "F02",
+      "check": {
+        "kind": "billing-smoke"
+      }
+    },
+    {
+      "id": "billing-recovery",
+      "area": "Backend",
+      "title": "Stripe-shaped event recovery, idempotency and audit",
+      "state": "simulator-validated",
+      "scope": "Synthetic invoice delivery, reviewed Case update, lost acknowledgement and reconciliation to one effect. No charge or signature check.",
+      "next": "Validate sandbox event signatures and reconcile before any retry.",
+      "artifacts": [
+        "demo-lab/billing/event.json",
+        "demo-lab/billing/receiver.mjs",
+        "demo-lab/billing/recovery.py"
+      ],
+      "project": "SAAS-02",
+      "check": {
+        "kind": "billing-smoke"
+      }
+    },
+    {
+      "id": "fastapi",
+      "area": "Backend",
+      "title": "FastAPI",
+      "state": "uncovered",
+      "scope": "Billing uses a different HTTP implementation.",
+      "next": "Run the proposed invoice service and verify invalid payload handling.",
+      "pending": [
+        {
+          "pr": 72,
+          "path": "demos/fastapi/README.md"
+        }
+      ]
+    },
+    {
+      "id": "pagination",
+      "area": "Backend",
+      "title": "Paginated external REST intake",
+      "state": "uncovered",
+      "scope": "No continuation contract exercised in this scope.",
+      "next": "Test overlapping pages, missing records and continuation expiry."
+    },
+    {
+      "id": "backoff",
+      "area": "Backend",
+      "title": "Provider retry and backoff",
+      "state": "uncovered",
+      "scope": "Uncertain-write reconciliation is demonstrated separately.",
+      "next": "Test bounded backoff and rate-limit handling with a provider fixture."
+    },
+    {
+      "id": "java",
+      "area": "Backend",
+      "title": "Java",
+      "state": "uncovered",
+      "scope": "No JVM consumer verified in this scope.",
+      "next": "Check that a JVM client can parse the same receipt contract."
+    },
+    {
+      "id": "agent-triage",
+      "area": "Applied AI",
+      "title": "LangChain Core, LangGraph and LlamaIndex",
+      "state": "local-runnable",
+      "scope": "Offline corpus enumeration and deterministic rule routing to review or escalation. No model calls or embeddings.",
+      "next": "Evaluate missing and conflicting procedures against reviewed labels.",
+      "artifacts": [
+        "demo-lab/billing/recovery.py"
+      ],
+      "project": "F02",
+      "check": {
+        "kind": "python-test",
+        "path": "demo-lab/billing/test_recovery.py"
+      }
+    },
+    {
+      "id": "support-qa",
+      "area": "Applied AI",
+      "title": "Grounded support and QA routing",
+      "state": "local-runnable",
+      "scope": "Synthetic support checks cover citation grounding, redaction and human review guards.",
+      "next": "Measure missed redactions and false passes on unseen fixtures.",
+      "artifacts": [
+        "17 Customer Support/CS-01 Support Quality and Knowledge Feedback Loop/build/quality_evaluator.py"
+      ],
+      "project": "CS-01",
+      "check": {
+        "kind": "python-test",
+        "path": "tests/test_support_qa_guards.py"
+      }
+    },
+    {
+      "id": "structured-output",
+      "area": "Applied AI",
+      "title": "Structured extraction validation",
+      "state": "local-runnable",
+      "scope": "Supplied warehouse extraction fields are checked before review and synthetic delivery.",
+      "next": "Measure invalid output and abstention on independently labeled fixtures.",
+      "artifacts": [
+        "demo-lab/dockside-core.mjs"
+      ],
+      "project": "DocksideSLM",
+      "check": {
+        "kind": "node-test",
+        "path": "demo-lab/dockside-core.test.mjs"
+      }
+    },
+    {
+      "id": "vector",
+      "area": "Applied AI",
+      "title": "Dense vector retrieval",
+      "state": "uncovered",
+      "scope": "The catalog describes AtlasGraph as deterministic graph retrieval without a dense vector baseline.",
+      "next": "Run the proposed cosine fixture and compare labeled rankings.",
+      "pending": [
+        {
+          "pr": 72,
+          "path": "demos/vector-retrieval/search.mjs"
+        }
+      ]
+    },
+    {
+      "id": "openai",
+      "area": "Applied AI",
+      "title": "OpenAI Responses API",
+      "state": "uncovered",
+      "scope": "Offline billing tests establish no authenticated model call.",
+      "next": "Check fixture output validation and separately record a scoped sandbox response.",
+      "pending": [
+        {
+          "pr": 72,
+          "path": "demos/openai/README.md"
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "area": "Applied AI",
+      "title": "Anthropic API",
+      "state": "uncovered",
+      "scope": "No authenticated Anthropic call is evidenced in this register.",
+      "next": "Validate structured results on an approved synthetic sandbox input."
+    },
+    {
+      "id": "strands",
+      "area": "Applied AI",
+      "title": "Strands Agents",
+      "state": "uncovered",
+      "scope": "No Strands runtime or fixture is verified here.",
+      "next": "Compare routing against the same missing-evidence procedures."
+    },
+    {
+      "id": "sqlite",
+      "area": "Data Engineering",
+      "title": "SQLite recovery metrics",
+      "state": "local-runnable",
+      "scope": "Status, cases, replays and observed effects are aggregated and checked against the synthetic CSV.",
+      "next": "Run a second fixture and reconcile metrics from both ledgers.",
+      "artifacts": [
+        "demo-lab/billing/metrics.sql"
+      ],
+      "project": "F02",
+      "check": {
+        "kind": "billing-smoke"
+      }
+    },
+    {
+      "id": "postgres",
+      "area": "Data Engineering",
+      "title": "PostgreSQL ledger schema",
+      "state": "source-only",
+      "scope": "SQL DDL is present; no applied migration or database result is asserted.",
+      "next": "Apply twice to disposable Postgres and reconcile invoice totals.",
+      "artifacts": [
+        "14 SaaS/SAAS-04 Usage-Based Billing Reconciliation and RevRec Pipeline/build/schema.sql"
+      ],
+      "project": "SAAS-04"
+    },
+    {
+      "id": "reconciliation",
+      "area": "Data Engineering",
+      "title": "Inventory input and reconciliation",
+      "state": "local-runnable",
+      "scope": "Local tests reject malformed source records before suggesting inventory corrections.",
+      "next": "Detect drift across overlapping pages and a missing target record.",
+      "artifacts": [
+        "15 E-Commerce/ECOM-03 Catalog Inventory Reconciliation/build/reconciliation_engine.py"
+      ],
+      "project": "ECOM-03",
+      "check": {
+        "kind": "python-test",
+        "path": "tests/test_inventory_input_contract.py"
+      }
+    },
+    {
+      "id": "power-bi",
+      "area": "BI",
+      "title": "Power BI import and refresh",
+      "state": "design",
+      "scope": "Runbook describes CSV types and refresh; SQLite totals do not validate Power BI itself.",
+      "next": "Import in Power BI Desktop, refresh and reconcile every measure against SQLite.",
+      "artifacts": [
+        "demo-lab/billing/README.md"
+      ],
+      "project": "F02"
+    },
+    {
+      "id": "browser-dom",
+      "area": "QA",
+      "title": "Node.js DOM regression",
+      "state": "local-runnable",
+      "scope": "The inventory tests exercise navigation and filters in jsdom.",
+      "next": "Verify real browser navigation, including a mobile viewport.",
+      "artifacts": [
+        "demo-lab/projects-ui.mjs"
+      ],
+      "project": "F06",
+      "check": {
+        "kind": "node-test",
+        "path": "demo-lab/project-inventory.test.mjs"
+      }
+    },
+    {
+      "id": "playwright",
+      "area": "QA",
+      "title": "Playwright browser smoke",
+      "state": "uncovered",
+      "scope": "jsdom checks do not exercise Chromium.",
+      "next": "Run the capability-map smoke in a clean browser environment.",
+      "pending": [
+        {
+          "pr": 72,
+          "path": "demos/playwright/capability-map.spec.mjs"
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "area": "QA",
+      "title": "React and TypeScript site build",
+      "state": "local-runnable",
+      "scope": "The standalone IMP-01 site has a local build command and locked toolchain.",
+      "next": "Repeat lint, type checking and build on the recorded revision.",
+      "artifacts": [
+        "48 Enterprise Workflows/IMP-01 Import Company Agent Operating System/site/app/lib/agent-system.ts",
+        "48 Enterprise Workflows/IMP-01 Import Company Agent Operating System/site/package-lock.json"
+      ],
+      "project": "IMP-01",
+      "check": {
+        "kind": "npm-build",
+        "path": "48 Enterprise Workflows/IMP-01 Import Company Agent Operating System/site/package.json"
+      }
+    },
+    {
+      "id": "ci",
+      "area": "QA",
+      "title": "GitHub Actions quality gates",
+      "state": "source-only",
+      "scope": "Workflow source declares lint, build and integration jobs; no matching Actions run is asserted.",
+      "next": "Attach the workflow result and artifact URLs for the reviewed revision.",
+      "artifacts": [
+        ".github/workflows/validate-portfolio.yml"
+      ]
+    },
+    {
+      "id": "review-harness",
+      "area": "Operational Handover",
+      "title": "Independent evidence review",
+      "state": "design",
+      "scope": "Existing governor guidance separates deterministic checks from independent review.",
+      "next": "Collect independent source-bound reports and resolve serious findings.",
+      "artifacts": [
+        "PORTFOLIO-AGENTS.md"
+      ],
+      "pending": [
+        {
+          "pr": 69,
+          "path": "demo-lab/portfolio-review-harness.mjs"
+        }
+      ]
+    },
+    {
+      "id": "operator-handover",
+      "area": "Operational Handover",
+      "title": "Recovery drill and restart runbook",
+      "state": "design",
+      "scope": "Instructions cover one local operator and synthetic state; field handover is pending.",
+      "next": "Have a second operator reconcile a lost acknowledgement from the runbook alone.",
+      "artifacts": [
+        "demo-lab/billing/README.md"
+      ],
+      "project": "F02"
+    },
+    {
+      "id": "scheduling",
+      "area": "Operational Handover",
+      "title": "Scheduling and booking recovery",
+      "state": "local-runnable",
+      "scope": "SQLite fixtures cover revision-aware reservations and cancellation.",
+      "next": "Reconcile the reservation receipt against a separate calendar feed.",
+      "artifacts": [
+        "demo-lab/reservation-ledger.mjs"
+      ],
+      "project": "F11",
+      "check": {
+        "kind": "node-test",
+        "path": "demo-lab/reservation-ledger.test.mjs"
+      }
+    },
+    {
+      "id": "cloud",
+      "area": "Cloud",
+      "title": "Hosted deployment and rollback",
+      "state": "design",
+      "scope": "The repository release runbook covers local start and names pending production controls.",
+      "next": "Exercise a staged deployment, restore and rollback with documented operator ownership.",
+      "artifacts": [
+        "38 Deployment/README.md"
+      ]
+    },
+    {
+      "id": "docker",
+      "area": "Cloud",
+      "title": "Docker packaging",
+      "state": "design",
+      "scope": "AtlasGraph research packaging is proposed. No image acceptance on this checkout.",
+      "next": "Build from a clean checkout and test startup and fixture health.",
+      "artifacts": [
+        "47 Automation Blueprints/2026 Research-to-Production/01-atlasgraph.md"
+      ],
+      "project": "AtlasGraph",
+      "pending": [
+        {
+          "pr": 72,
+          "path": "demos/docker/Dockerfile"
+        }
+      ]
+    }
+  ]
+}

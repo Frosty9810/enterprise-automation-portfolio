@@ -1,0 +1,8 @@
+dbt_analytics:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('DBT_ANALYTICS_DB', '.dbt/analytics.duckdb') }}"
+      schema: analytics
+      threads: 1

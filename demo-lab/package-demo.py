@@ -17,6 +17,13 @@ def main() -> None:
         ROOT / "requirements-dev.txt",
         ROOT / "COMPLETION-ROADMAP.md",
         ROOT / "PORTFOLIO-AGENTS.md",
+        # External sources linked by the capability map, outside the demo trees.
+        ROOT / "tests/ghl-n8n.test.mjs",
+        ROOT / "tests/test_inventory_input_contract.py",
+        ROOT / "tests/test_invoice_controls.py",
+        ROOT / "tests/test_support_qa_guards.py",
+        ROOT / ".github/workflows/validate-portfolio.yml",
+        ROOT / "47 Automation Blueprints/2026 Research-to-Production/01-atlasgraph.md",
     }
     for sector in ["08 Construction", "09 Medical", "10 Legal", "11 Insurance"]:
         files.add(ROOT / sector / "README.md")
@@ -37,6 +44,7 @@ def main() -> None:
         "n8n-local-executions.json",
         "local-api-benchmark.json",
         "quality.json",
+        "billing-recovery.json",
         "original-node-compatibility.json",
         "n8n-security-audit.json",
         "portfolio-coverage.json",

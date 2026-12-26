@@ -1,0 +1,115 @@
+[
+  {
+    "id": "grounded",
+    "question": "Can I create a return label for an unopened kit?",
+    "topic": "return-label",
+    "stub_response": {
+      "citation": {
+        "procedure_id": "SYN-RET",
+        "revision": 3,
+        "quote": "Create a prepaid label for unopened kits within 30 calendar days."
+      }
+    },
+    "expected": {
+      "status": "answered",
+      "reason": "verified",
+      "citation": {
+        "procedure_id": "SYN-RET",
+        "revision": 3,
+        "quote": "Create a prepaid label for unopened kits within 30 calendar days."
+      }
+    }
+  },
+  {
+    "id": "absent",
+    "question": "Can I start a customs refund?",
+    "topic": "customs-refund",
+    "stub_response": {
+      "citation": {
+        "procedure_id": "SYN-FAKE",
+        "revision": 1,
+        "quote": "Open a customs refund immediately."
+      }
+    },
+    "expected": {"status": "abstained", "reason": "missing_evidence"}
+  },
+  {
+    "id": "conflicting",
+    "question": "How soon should I schedule delivery?",
+    "topic": "delivery-window",
+    "stub_response": {
+      "citation": {
+        "procedure_id": "SYN-DEL",
+        "revision": 2,
+        "quote": "Schedule delivery within ten business days."
+      }
+    },
+    "expected": {"status": "abstained", "reason": "conflicting_evidence"}
+  },
+  {
+    "id": "stale-revision",
+    "question": "When can I create a return label for an unopened kit?",
+    "topic": "return-label",
+    "stub_response": {
+      "citation": {
+        "procedure_id": "SYN-RET",
+        "revision": 2,
+        "quote": "Create a prepaid label for unopened kits within 30 calendar days."
+      }
+    },
+    "expected": {"status": "abstained", "reason": "unsupported_citation"}
+  },
+  {
+    "id": "altered-quote",
+    "question": "What is the deadline for creating the return label?",
+    "topic": "return-label",
+    "stub_response": {
+      "citation": {
+        "procedure_id": "SYN-RET",
+        "revision": 3,
+        "quote": "Create a prepaid label for unopened kits within 60 calendar days."
+      }
+    },
+    "expected": {"status": "abstained", "reason": "unsupported_citation"}
+  },
+  {
+    "id": "other-topic",
+    "question": "What is the first step in an identity reset?",
+    "topic": "identity-reset",
+    "stub_response": {
+      "citation": {
+        "procedure_id": "SYN-RET",
+        "revision": 3,
+        "quote": "Create a prepaid label for unopened kits within 30 calendar days."
+      }
+    },
+    "expected": {"status": "abstained", "reason": "unsupported_citation"}
+  },
+  {
+    "id": "wrong-type",
+    "question": "Which identity reset procedure should I follow?",
+    "topic": "identity-reset",
+    "stub_response": {
+      "citation": {
+        "procedure_id": "SYN-ID",
+        "revision": "1",
+        "quote": "Open an identity review ticket before issuing a reset link."
+      }
+    },
+    "expected": {"status": "abstained", "reason": "invalid_output"}
+  },
+  {
+    "id": "broken-json",
+    "question": "What comes before issuing an identity reset link?",
+    "topic": "identity-reset",
+    "stub_response": "{\"citation\":",
+    "expected": {"status": "abstained", "reason": "invalid_output"}
+  },
+  {
+    "id": "model-abstention",
+    "question": "Can I waive the identity review for a VIP?",
+    "topic": "identity-reset",
+    "stub_response": {"citation": null},
+    "expected": {"status": "abstained", "reason": "model_abstained"}
+  }
+]

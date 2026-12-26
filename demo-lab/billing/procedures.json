@@ -1,0 +1,4 @@
+[
+  {"id":"AR-04","revision":3,"topic":"invoice.payment_failed","section":"Critical outage","instruction":"Escalate the linked critical Case; never retry the charge."},
+  {"id":"AR-11","revision":1,"topic":"invoice.paid","section":"Settlement","instruction":"Route to accounting for matching."}
+]

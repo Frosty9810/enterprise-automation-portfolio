@@ -151,3 +151,11 @@ Employer demand reflects the three public role descriptions linked in the table.
 - Support evaluation [#56](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/56), routing [#59](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/59), GTM verification [#58](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/58) and receipt inspection [#62](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/62) cover different decisions. Inspection alone creates no effect.
 - RevenueOS queue [#63](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/63), restart drills [#64](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/64) and interview [#65](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/65) cover local operations. Native workflow [#66](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/66) and Python operator [#67](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/67) prepare and replay proposals; these are not Salesforce writes.
 - Workshop navigation [#68](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/68) and review preparation [#69](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/69) organize evidence. Prepared templates do not establish completed reviews.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+## Scoped acceptance: AI incident triage
+
+The [incident triage demo](demos/ai-triage/README.md) connects versioned runbook evidence to one explicitly reviewed synthetic queue action in a local SQLite workspace. The [claims and validator handoff](demos/ai-triage/CLAIMS.md) cover exact citation verification, escalation, stale content, proposal and review integrity, and replay across CLI processes. This acceptance applies to the tested files and fixture only; it adds no technology rows or live provider evidence.
+
+<!-- /coderabbit-ai-generated:v1 -->

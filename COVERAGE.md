@@ -2,7 +2,7 @@
 
 # Portfolio coverage
 
-The combined branch for [PR #70](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/70) includes PRs #71–#81 and #83. The billing report repair from #82 landed through #71. The evidence column links to the demos on this branch. See the [inventory](PROJECT-INVENTORY.md), [capability map](demo-lab/capabilities.json) and [evidence register](demos/coverage-audit/README.md) for additional context.
+The combined branch for [PR #70](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/70) includes PRs #71–#81, #83 and #84. The billing report repair from #82 landed through #71. The evidence column links to the demos on this branch. See the [inventory](PROJECT-INVENTORY.md), [capability map](demo-lab/capabilities.json) and [evidence register](demos/coverage-audit/README.md) for additional context.
 
 Rows cover named stack technologies, interfaces and requested patterns across portfolio builds, declared designs and pending demos. Aliases share a row. Transitive packages, incidental mentions and business domains are excluded. Local means runnable with prerequisites; design or recipe means no demonstrated execution. No hosted provider acceptance is inferred. Counts are fresh passes only; **unknown** means no verified isolated count here. The same linked suite is counted once across rows.
 
@@ -75,7 +75,7 @@ Employer demand reflects the three public role descriptions linked in the table.
 | MLflow | [02-chronosrank.md](47%20Automation%20Blueprints/2026%20Research-to-Production/02-chronosrank.md) | Research design only | unknown | unknown | P3 |
 | Modal | [01-atlasgraph.md](47%20Automation%20Blueprints/2026%20Research-to-Production/01-atlasgraph.md) | Research design only | unknown | unknown | P3 |
 | monday CRM | [PORT-OS-CRM-AND-UNIVERSAL-ARCHITECTURE.md](48%20Enterprise%20Workflows/IMP-01%20Import%20Company%20Agent%20Operating%20System/PORT-OS-CRM-AND-UNIVERSAL-ARCHITECTURE.md) | Architecture comparison only | unknown | unknown | P3 |
-| MongoDB | [README.md](34%20Database%20Schemas/README.md) | Catalog targets | unknown | [High](https://jobs.teamstation.dev/jobs/779/hiring-ai-powered-data-integration-engineer) | P0 |
+| MongoDB | [Billing ledger](demos/mongodb/README.md) | Local MongoDB 8.0.20 with PyMongo | [8 integration tests passed](https://github.com/Frosty9810/enterprise-automation-portfolio/actions/runs/51958721962) | [High](https://jobs.teamstation.dev/jobs/779/hiring-ai-powered-data-integration-engineer) | P3 |
 | MySQL | [README.md](34%20Database%20Schemas/README.md) | Catalog targets | unknown | unknown | P3 |
 | n8n | [workflow.json](demos/appointment-recovery/workflow.json) | Batch 3 native local CLI; [main wrappers](reports/n8n-local-executions.json) | [1 smoke](demos/appointment-recovery/run.mjs) | unknown | P3 |
 | NetSuite | [PORT-OS-CRM-AND-UNIVERSAL-ARCHITECTURE.md](48%20Enterprise%20Workflows/IMP-01%20Import%20Company%20Agent%20Operating%20System/PORT-OS-CRM-AND-UNIVERSAL-ARCHITECTURE.md) | Architecture comparison only | unknown | unknown | P3 |

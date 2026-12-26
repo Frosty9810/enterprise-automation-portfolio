@@ -204,6 +204,24 @@ def test_modified_reviewed_proposal_cannot_write(cli):
     assert run("show")["effect"] is None
 
 
+def test_identical_review_replay_after_source_change_does_not_authorize_apply(cli, runbooks):
+    db_path, run = cli
+    fingerprint = run("propose")["proposal_digest"]
+    reviewed = approve(run, fingerprint)
+    rows = load(runbooks)
+    rows[1]["citation"]["quote"] = "Changed after the recorded approval."
+    write(runbooks, rows)
+
+    assert approve(run, fingerprint) == reviewed
+    assert run("show") == reviewed
+    run("apply", "--digest", fingerprint, error="stale source")
+    assert run("show") == reviewed
+    assert reviewed["effect"] is None
+    assert [event["kind"] for event in reviewed["audit"]] == ["proposed", "reviewed"]
+    with sqlite3.connect(db_path) as db:
+        assert db.execute("SELECT count(*) FROM queue").fetchone() == (0,)
+
+
 def test_restart_exact_replay_and_audit(cli, runbooks):
     db_path, run = cli
     empty = run("show")

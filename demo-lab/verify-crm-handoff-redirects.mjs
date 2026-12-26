@@ -6,12 +6,17 @@ import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { n8nEnvironment } from './server.mjs';
 
 const execute = promisify(execFile);
-const cli = fileURLToPath(new URL('./n8n.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('./node_modules/n8n/bin/n8n', import.meta.url));
 const original = JSON.parse(readFileSync(new URL('./crm-handoff-n8n.json', import.meta.url), 'utf8'));
 const requests = original.nodes.filter(node => node.type === 'n8n-nodes-base.httpRequest');
-const options = {timeout: 90_000, maxBuffer: 2 * 1024 * 1024, windowsHide: true};
+// Kill the native process even if it cannot respond to a graceful signal.
+const options = {
+  env: n8nEnvironment(), timeout: 90_000, killSignal: 'SIGKILL',
+  maxBuffer: 2 * 1024 * 1024, windowsHide: true,
+};
 const runtime = fileURLToPath(new URL('./.runtime/', import.meta.url));
 mkdirSync(runtime, {recursive: true});
 
@@ -23,6 +28,23 @@ const close = server => new Promise((resolve, reject) => {
   if (!server.listening) return resolve();
   server.close(error => error ? reject(error) : resolve());
 });
+
+function removeFixture(path, directory) {
+  for (const [operation, remove, ownedPath] of [
+    ['file removal', unlinkSync, path],
+    ['directory removal', rmdirSync, directory],
+  ]) {
+    try {
+      remove(ownedPath);
+    } catch (error) {
+      if (error.code === 'ENOENT') continue;
+      const code = typeof error.code === 'string' && /^E[A-Z0-9_]{1,31}$/.test(error.code)
+        ? error.code : 'UNKNOWN';
+      console.error(`CRM redirect fixture cleanup failed: ${operation} (${code}).`);
+      process.exitCode = 1;
+    }
+  }
+}
 
 let redirectRequests = 0, sourceRequests = 0;
 const target = createServer((request, response) => {
@@ -73,15 +95,17 @@ try {
       results.push({node: node.name, upstreamRequests: 1, redirectTargetRequests: 0, rejectedStatus: 307});
     } finally {
       // Delete only the fixture file and its fresh owned directory.
-      try { unlinkSync(path); } catch (error) { if (error.code !== 'ENOENT') throw error; }
-      rmdirSync(directory);
+      removeFixture(path, directory);
     }
   }
-  console.log(JSON.stringify({engine: 'native pinned n8n', results,
-    scope: 'Actual CRM HTTP node settings against owned ephemeral loopback redirect fixtures; no external provider'}, null, 2));
-} catch {
+  if (!process.exitCode) {
+    console.log(JSON.stringify({engine: 'native pinned n8n', results,
+      scope: 'Actual CRM HTTP node settings against owned ephemeral loopback redirect fixtures; no external provider'}, null, 2));
+  }
+} catch (error) {
   // Native failure objects can include runtime metadata. Keep the public output bounded.
-  console.error('CRM native redirect acceptance failed. Check the workflow guards and installed local n8n runtime.');
+  console.error(error instanceof assert.AssertionError ? error.message
+    : 'CRM native redirect acceptance failed. Check the workflow guards and installed local n8n runtime.');
   process.exitCode = 1;
 } finally {
   await Promise.all([close(source), close(target)]);

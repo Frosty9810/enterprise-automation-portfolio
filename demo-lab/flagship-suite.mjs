@@ -10,6 +10,7 @@ import { supportDesk, routingLab, mergePreview, journey, usageLedger, scheduleBo
 import { reconstructionChallenge } from './reconstruction.mjs';
 import { flagshipFixtures, flagshipDescriptions } from './flagship-fixtures.mjs';
 import { reservationExercise } from './reservation-ledger.mjs';
+import { reviewCrmDuplicates } from './crm-duplicate-review.mjs';
 const hash = x => createHash('sha256').update(typeof x === 'string' || Buffer.isBuffer(x) ? x : JSON.stringify(x)).digest('hex');
 export const flagshipScope = 'Twelve executable local business demonstrations with synthetic data. Reviews acknowledge analysis only; they do not authorize live operations. No hosted Salesforce, paid model inference, external messages, payments, publishing or provider calendar writes.';
 function sourcePaths(id) {
@@ -118,7 +119,12 @@ export function flagshipSuite(db, manifest = sourceManifest) {
                         throw Error('Mapped source changed since server startup; restart the lab and reevaluate');
                     break;
                 case 'F07':
-                    result = mergePreview(input);
+                    if (input.mode === 'review_batch') {
+                        if (Object.keys(input).some(key => !['tenant', 'records', 'mode'].includes(key)))
+                            throw Error('Batch review accepts only tenant, records and mode');
+                        result = { action: 'duplicate_review_queue', ...reviewCrmDuplicates(input),
+                            scope: 'Read-only synthetic batch triage. Record IDs appear verbatim; no merge, archive or provider action. The saved analysis and reviewed export retain the full input.' };
+                    } else result = mergePreview(input);
                     break;
                 case 'F08':
                     result = { ...await evaluateProduct(input), externalActions: 0, scope: 'Original Python product policy; local publishing eligibility analysis only. Use the dedicated product desk for source-bound draft review. No publishing.' };

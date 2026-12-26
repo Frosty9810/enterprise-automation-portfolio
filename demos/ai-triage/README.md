@@ -15,14 +15,14 @@ flowchart LR
     V -->|"Missing, stale, conflicting or unsupported"| E["Store escalation for manual investigation"]
     V -->|"Grounded"| P["Store proposal and audit in SQLite"]
     P --> S["Operator inspects proposal and digest"]
-    S --> A["Explicit review of digest and current runbook bytes"]
+    S --> A["First review of digest and current runbook bytes"]
     A -->|"Approve, then apply"| Q["Recheck current bytes and commit queue item plus audit"]
     A -->|"Deny"| D["Record denial"]
     Q -->|"Same apply after restart"| X["Return saved effect"]
 ```
 
 - **Diagnosis:** The graph retrieves all rows for the incident's exact topic. The latest retrieved revision must equal the expected revision supplied by the incident. Different entries at that revision trigger escalation; older revisions are preserved as evidence. The finding and citation (runbook ID, revision, section, verbatim quote) must exactly match the current entry. Wrong types, extra fields or unsupported provider output cannot create a queue proposal. An invalid or unreadable input file fails the command.
-- **Review:** `propose` records the incident, matched evidence, hashes of the runbook and provider files, and the structured decision. `review` binds one approve or deny decision to that exact proposal digest and checks the current bytes at the original runbook path. Neither command inserts a queue row. Escalation, denial, missing approval, a changed proposal, or a changed runbook file blocks a first apply. Even a same-revision edit or a formatting change changes the file digest.
+- **Review:** `propose` records the incident, matched evidence, hashes of the runbook and provider files, and the structured decision. The first `review` binds one approve or deny decision to that exact proposal digest and checks the current bytes at the original runbook path. Repeating the identical recorded review returns the saved state without checking source freshness or adding an audit event. A subsequent first apply still checks the current runbook bytes. Neither command inserts a queue row. Escalation, denial, missing approval, a changed proposal, or a changed runbook file blocks a first apply. Even a same-revision edit or a formatting change changes the file digest.
 - **Queue and audit:** `apply` commits the single synthetic queue row and its audit event together. Each command starts a new process; `show` reads saved state. Exact apply replay returns the original effect without another write, even if the runbook file is no longer available; that path never dispatches a new action. A conflicting review is rejected. The audit contains the saved proposal, review and enqueue transitions via their digest, decision and receipt; rejected commands return errors and do not add audit rows.
 
 ## Setup and tests
@@ -73,7 +73,7 @@ The first apply exits 2 with an approval error. After review, `show` still has n
 
 ## Ownership, reuse and limits
 
-The demo operator owns the local database and synthetic inputs; the named reviewer represents Integration On Call. Reviewer labels are inputs, not authentication. Use one incident per database and trusted local files; edit fixtures **between** commands. File freshness is sampled at review and first apply, not synchronized with concurrent file editors. The ledger provides local consistency, not protection from someone who controls the database or files.
+The demo operator owns the local database and synthetic inputs; the named reviewer represents Integration On Call. Reviewer labels are inputs, not authentication. Use one incident per database and trusted local files; edit fixtures **between** commands. File freshness is sampled at first review and first apply, not synchronized with concurrent file editors. The ledger provides local consistency, not protection from someone who controls the database or files.
 
 The verifier is a narrow adaptation of [the applied AI lab's `verify`](../applied-ai-evals/lab.py), retaining its exact citation and abstention pattern without importing its MCP transport or provider SDK. The review gate follows [billing recovery's digest check](../../demo-lab/billing/recovery.py); a single SQLite database replaces the separate receiver boundary. [Vector retrieval](../vector-retrieval/README.md) uses hand-authored vectors; this graph uses exact topic lookup with no vectors, embeddings or semantic ranking.
 

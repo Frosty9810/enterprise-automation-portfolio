@@ -13,6 +13,7 @@ from uuid import uuid4
 COORD = Path("coordinator.db")
 PENDING = {"dispatching", "uncertain"}
 LIMIT = 3
+DECISIONS = {"approve", "cancel", "dispatch", "replay"}
 
 
 def canonical(value):
@@ -58,7 +59,20 @@ def initialize(path):
             ) STRICT""")
         db.execute("""CREATE TABLE audit(
             seq INTEGER PRIMARY KEY, id TEXT, action TEXT, reason TEXT,
-            state TEXT, state_version INTEGER, attempts INTEGER) STRICT""")
+            state TEXT, state_version INTEGER, attempts INTEGER, decision_id TEXT) STRICT""")
+
+
+def ensure_audit_schema():
+    # Preserve read-only opens after the one-time upgrade. Recheck under the write lock.
+    def has_decision_id(db):
+        return any(col["name"] == "decision_id" for col in db.execute("PRAGMA table_info(audit)"))
+
+    with transaction(COORD, read=True) as db:
+        if has_decision_id(db):
+            return
+    with transaction(COORD) as db:
+        if not has_decision_id(db):
+            db.execute("ALTER TABLE audit ADD COLUMN decision_id TEXT")
 
 
 def lookup(db, key):
@@ -74,8 +88,17 @@ def record(db, args, reason, state=None):
         )
     row = lookup(db, args.key)
     db.execute(
-        "INSERT INTO audit(id,action,reason,state,state_version,attempts) VALUES(?,?,?,?,?,?)",
-        (args.key, args.action, reason, row["state"], row["state_version"], row["attempts"]),
+        """INSERT INTO audit(id,action,reason,state,state_version,attempts,decision_id)
+        VALUES(?,?,?,?,?,?,?)""",
+        (
+            args.key,
+            args.action,
+            reason,
+            row["state"],
+            row["state_version"],
+            row["attempts"],
+            getattr(args, "decision_id", None),
+        ),
     )
     return dict(row, reason=reason)
 
@@ -174,6 +197,7 @@ def execute(args):
     if args.action == "init":
         initialize(args.destination)
         return {"reason": "initialized"}
+    ensure_audit_schema()
     args.key = canonical([args.tenant, args.provider, args.operation_id])
     if args.action == "propose":
         return propose(args)
@@ -229,15 +253,16 @@ def main():
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("init")
     for action in ("propose", "inspect", "approve", "dispatch", "reconcile", "replay", "cancel"):
-        command = commands.add_parser(action)
+        command = commands.add_parser(action, allow_abbrev=False)
         for name in ("tenant", "provider", "operation_id"):
             command.add_argument(name, type=label)
         if action == "propose":
             command.add_argument("schema", choices=["v1"])
             command.add_argument("label", type=label)
-        elif action not in ("inspect", "reconcile"):
+        elif action in DECISIONS:
             command.add_argument("version", type=int)
             command.add_argument("digest")
+            command.add_argument("--decision-id", required=True, type=label)
     args = parser.parse_args()
     try:
         args.destination = args.destination.resolve()

@@ -21,8 +21,10 @@ li b{color:#b9ebc4}
 h3{font:1.65rem Georgia,serif;margin:.6em 0}
 details{border-top:1px solid #79887d}
 summary{padding:1rem .25rem;cursor:pointer;font-weight:650;color:#18583e}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
+a{color:#18583e}
 summary:hover{text-decoration:underline}
-summary:focus-visible{outline:3px solid #98441b;outline-offset:2px}
+summary:focus-visible,a:focus-visible{outline:3px solid #98441b;outline-offset:2px}
 details p{margin:0 1rem 1.25rem}
 footer{margin-top:2rem}
 </style>
@@ -30,6 +32,11 @@ footer{margin-top:2rem}
 <header><span>Field notes / Backend recovery</span><span>Static case study · Local SQLite</span></header>
 <h1>Did the write land?</h1>
 <p class="lead">A label reached the destination. Before the operator saw a confirmation, the process stopped. Sending it twice could duplicate work. How do we prove what happened?</p>
+<nav aria-label="Recovery evidence">
+<a href="README.md">Operator walkthrough</a>
+<a href="CLAIMS.md">Scenario and test mapping</a>
+<a href="test_recovery.py">Recovery test source</a>
+</nav>
 <h2>Follow the evidence</h2>
 <ol role="list">
 <li><b>01 / Coordinator</b><h3>Reserve</h3>Save the approved intent, spend one attempt and log the transition. Close the transaction.</li>
@@ -38,13 +45,13 @@ footer{margin-top:2rem}
 </ol>
 <p><strong>The difference:</strong> another request could have written the same label. Only a receipt for this tenant, provider and operation with the full request, digest and expected effect proves this write.</p>
 <h2>Failure scenarios</h2>
-<details open><summary>The destination committed, then the process died</summary>
+<details id="commit-before-ack" open><summary>The destination committed, then the process died</summary>
 <p>After the process exits, reconcile against the bound file and instance. An intact pair earns a reconciled commit, even with no attempts left. No second write is needed.</p></details>
-<details><summary>The process stopped after reserving an attempt</summary>
-<p>The attempt stays spent. If both rows are absent, review the uncertain operation. Replay requires its current version and digest, another absence check and remaining budget.</p></details>
-<details><summary>The receipt is incomplete or the file changed</summary>
+<details id="stopped-after-reservation"><summary>The process stopped after reserving an attempt</summary>
+<p>The attempt stays spent. If both rows are absent, review the uncertain operation. Replay requires its current version and digest, a decision label, another absence check and remaining budget.</p></details>
+<details id="incomplete-or-changed-evidence"><summary>The receipt is incomplete or the file changed</summary>
 <p>Keep the outcome uncertain. A missing effect, an orphan effect or a different instance cannot authorize replay. Escalate to the destination owner.</p></details>
-<details><summary>All three attempts are spent</summary>
+<details id="attempts-exhausted"><summary>All three attempts are spent</summary>
 <p>Stop sending. Reconciliation can still prove a commit. Exhaustion alone never proves rejection.</p></details>
 <footer><span>Synthetic labels · Sequential CLI</span><span>No live connection</span></footer>
 </main>

@@ -77,4 +77,42 @@ The demo operator owns the local database and synthetic inputs; the named review
 
 The verifier is a narrow adaptation of [the applied AI lab's `verify`](../applied-ai-evals/lab.py), retaining its exact citation and abstention pattern without importing its MCP transport or provider SDK. The review gate follows [billing recovery's digest check](../../demo-lab/billing/recovery.py); a single SQLite database replaces the separate receiver boundary. [Vector retrieval](../vector-retrieval/README.md) uses hand-authored vectors; this graph uses exact topic lookup with no vectors, embeddings or semantic ranking.
 
-The provider response is authored JSON. The demo verifies its match to fixture evidence; it does not measure model quality, infer a topic from free text or decide whether a runbook applies to live telemetry. No live provider, credentials, external queue, action budgets or advanced permissions are included. See [CLAIMS.md](CLAIMS.md) for the evidence and validator handoff.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:a0f46ba3a99e2623939cc4c1a91532fb458f4ccf17886dea90e276a1af78089a -->
+
+The provider response is authored JSON. The demo verifies its match to fixture evidence; it does not measure model quality, infer a topic from free text or decide whether a runbook applies to live telemetry. The medium path uses no live provider, credentials, external queue, action budget or tool grants. See [CLAIMS.md](CLAIMS.md) for the evidence and validator handoff.
+
+## Advanced: restart a scoped lookup
+
+Use the same Windows or POSIX setup above. Run `python -m pytest -q tests advanced` from this directory. Use a new local SQLite filename per incident, one command at a time.
+
+```text
+python -m advanced start --db recovery.sqlite3 --principal unknown
+python -m advanced start --db recovery.sqlite3
+python -m advanced resume --db recovery.sqlite3 --provider advanced/bad_quote.json
+python -m advanced resume --db recovery.sqlite3
+python -m advanced resume --db recovery.sqlite3
+python -m advanced resume --db recovery.sqlite3
+python -m app --db recovery.sqlite3 show
+```
+
+The unknown principal exits 2 before calling MCP. The valid start reserves the only attempt, calls the local server and stops at `next: ["diagnose"]`. The substituted provider exits 2. Resume with the original inputs to verify the evidence and stop at `["handoff"]`. The next resume saves the proposal and returns an empty next list. Another resume exits 2. Compare checkpoint IDs and confirm attempts and calls remain one. Inspect the proposal in `show` and set the digest variable as above.
+
+```text
+python -m app --db recovery.sqlite3 apply --digest $digest
+python -m app --db recovery.sqlite3 review --digest $digest --reviewer demo-oncall --decision approve
+python -m app --db recovery.sqlite3 apply --digest $digest
+python -m app --db recovery.sqlite3 apply --digest $digest
+python -m app --db recovery.sqlite3 show
+```
+
+The first apply fails. Both later applies return the same receipt. The existing review and apply commands own the only queue effect.
+
+### Architecture and recovery limits
+
+- LangGraph uses SQLite checkpoints for lookup → diagnose → handoff. The [versioned policy](advanced/grants.json) allows one exact principal/tool/topic/runbook tuple. Principals and reviewers are synthetic labels, not authenticated identities. The client validates arguments before calling FastMCP over local memory streams. It checks all returned rows against the complete topic before using the medium verifier. Handoff runs medium preparation in isolation and checks agreement inside the ledger transaction.
+- Resume requires identical request values and original resolved paths and bytes for incident, runbooks, provider and policy. Restore the original bytes after an accidental edit; for an intentional change use a new workspace after inspecting the old ledger. Only a pending graph node can resume. Lookup can proceed only with an unused reservation slot. Failure after reservation consumes the attempt even if the server never answers. Missing checkpoints, exhausted attempts and completed runs cannot be restarted in place. This assumes trusted local files and database, with no concurrent writers.
+- Run `python -m advanced compare` to time proposal preparation on the same grounded and altered-quote fixtures. Seconds exclude interpreter startup, human review and apply. Attempts count MCP reservations; calls count server entries. The baseline uses direct retrieval. Model quality and paid-provider cost are unmeasured.
+
+<!-- /coderabbit-ai-generated:v1 -->

@@ -6,6 +6,7 @@ import subprocess
 import sys
 from contextlib import closing
 from pathlib import Path
+from textwrap import dedent
 
 import pytest
 from advanced import recovery
@@ -97,6 +98,76 @@ def test_denied_before_call(workspace, change, monkeypatch):
         request = recovery.Grant.model_validate(grant.model_dump() | change)
         recovery.run(path, "start", *files, request)
     assert not path.exists()
+
+
+def test_same_topic_ungranted_runbook_denied_before_db_or_call(workspace, monkeypatch):
+    path, files, grant = workspace
+    corpus_path = files[1]
+    rows = json.loads(corpus_path.read_bytes())
+    rows.append(
+        {
+            **rows[1],
+            "citation": {**rows[1]["citation"], "runbook_id": "INT-09", "revision": 4},
+        }
+    )
+    corpus_path.write_text(json.dumps(rows), encoding="utf-8")
+    monkeypatch.setattr(recovery, "call", lambda *_: pytest.fail("invoked MCP"))
+
+    with pytest.raises(PermissionError, match="topic exceeds granted runbook"):
+        recovery.run(path, "start", *files, grant)
+    assert not path.exists()
+
+
+def test_process_exit_after_reservation_spends_budget(workspace, monkeypatch):
+    path, files, grant = workspace
+    child = dedent(
+        """
+        import os
+        import sys
+        from pathlib import Path
+
+        from advanced import recovery
+
+        async def exit_before_dispatch(*_):
+            os._exit(73)
+
+        recovery.call = exit_before_dispatch
+        db, *files = map(Path, sys.argv[1:-1])
+        grant = recovery.Grant.model_validate_json(sys.argv[-1])
+        recovery.run(db, "start", *files, grant)
+        """
+    )
+    result = subprocess.run(
+        [
+            sys.executable, "-c", child, str(path),
+            *(str(file) for file in files), grant.model_dump_json(),
+        ],
+        cwd=HERE.parent,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    assert result.returncode == 73, result
+
+    def assert_ledger():
+        with closing(sqlite3.connect(path)) as db:
+            [(slot, request)] = db.execute("SELECT slot, request FROM reservation").fetchall()
+            assert slot == 1
+            assert json.loads(request) == grant.model_dump()
+            for table in ("invocation", "proposal", "queue"):
+                assert db.execute(f"SELECT count(*) FROM {table}").fetchone() == (0,), table
+
+    assert_ledger()
+    monkeypatch.setattr(recovery, "call", lambda *_: pytest.fail("invoked MCP"))
+    for command, error in (
+        ("resume", "budget exhausted"),
+        ("start", "already started"),
+        ("resume", "budget exhausted"),
+    ):
+        with pytest.raises(ValueError, match=error):
+            recovery.run(path, command, *files, grant)
+        assert_ledger()
 
 
 def test_invalid_result_spends_budget(workspace, monkeypatch):

@@ -24,13 +24,20 @@ For handoff, record `git rev-parse HEAD`, any dirty inputs, the OS and Python ve
 
 ## Advanced evidence
 
-The advanced working tree and unchanged medium suite were tested on Ubuntu with Python 3.14.4 over #70 `d3be65bf9666947a5e55f4726c5caa7d6248a94a`. This supersedes the earlier base for this run only. Neither Windows execution nor CI acceptance of a future head is claimed.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:db4a98b5c916e12aabd0b145decae7b03424f9f0f98e46cbf78041dc6b7c839c -->
+
+Historical hosted CI for PR #87 at `a249df4711247acdbdd9f2098368cb4770d469b5`: [run 52006306833](https://github.com/Frosty9810/enterprise-automation-portfolio/actions/runs/52006306833) passed the original 23 medium and 9 advanced tests. The [Ubuntu job](https://github.com/Frosty9810/enterprise-automation-portfolio/actions/runs/52006306833/job/160797981284) reported 32 passed in 73.14s; the [Windows job](https://github.com/Frosty9810/enterprise-automation-portfolio/actions/runs/52006306833/job/160797981081) reported 32 passed in 63.38s. These results predate the two regression tests below.
 
 Run `python -m pytest -q tests advanced`. In [test_recovery.py](advanced/test_recovery.py):
 
-- `test_cli_restart_and_replay` checks both pauses in separate processes, saved checkpoint IDs, terminal rejection, required approval, one server call and one queue row after replay.
-- `test_denied_before_call` guards the MCP boundary for unknown principals, tools, scopes and extra fields. `test_invalid_result_spends_budget` alters real returned evidence and checks two retries cannot spend again.
-- `test_changed_inputs` checks missing state, path substitution and byte edits including policy and source. `test_stale_revision` checks escalation.
+- `test_cli_restart_and_replay` checks successful start plus two resumes in separate processes, saved checkpoint IDs, terminal rejection, required approval, one server call and one queue row after replay.
+- `test_denied_before_call` checks invalid request fields. `test_same_topic_ungranted_runbook_denied_before_db_or_call` keeps the granted request and adds a same-topic row with another runbook ID. It checks the scope error, absence of a database and no MCP dispatch.
+- `test_process_exit_after_reservation_spends_budget` exits a bounded child process via `os._exit` at `recovery.call`, after reservation commit and before MCP dispatch or completion of the lookup checkpoint. Direct SQL checks one persisted reservation and zero invocation, proposal and queue rows. Two resumes fail with budget exhaustion even across a rejected start.
+- `test_invalid_result_spends_budget` alters real returned evidence and checks two retries cannot spend again. `test_changed_inputs` checks missing state, path substitution and byte edits including policy and source. `test_stale_revision` checks escalation.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 After the [walkthrough](README.md#advanced-restart-a-scoped-lookup), inspect `SELECT * FROM reservation;`, `SELECT * FROM invocation;`, `SELECT checkpoint_id FROM checkpoints;`, `SELECT * FROM audit ORDER BY seq;` and `SELECT * FROM queue;` in the same database. Expect one reservation, one invocation, all three printed checkpoint IDs, three ledger events and one effect. Compare labelled statuses and measured seconds with `python -m advanced compare`; these two synthetic examples establish no performance guarantee, model quality or paid cost.
 

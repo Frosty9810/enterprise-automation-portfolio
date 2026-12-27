@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="CodeRabbit">
+<title>The missing acknowledgment · Backend recovery</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf5e9;color:#192c25;font:1.06rem/1.55 system-ui,sans-serif}
+main{max-width:68rem;margin:auto;padding:clamp(1rem,5vw,4rem)}
+header,footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:3px solid;padding-block:1rem}
+header,b,footer{color:#18583e;font:700 .82rem/1.5 monospace;letter-spacing:.08em;text-transform:uppercase}
+h1,h2{font:normal clamp(2.65rem,7vw,5.6rem)/1.02 Georgia,serif;letter-spacing:-.04em;margin:.5em 0}
+h1{max-width:15ch}
+h2{font-size:clamp(2rem,4vw,3rem);margin-top:1.1em}
+p{max-width:60ch}
+.lead{font-size:1.23rem}
+ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));padding:0;list-style:none;gap:2px}
+li{background:#163d31;color:#fffaf0;padding:1.5rem}
+li b{color:#b9ebc4}
+h3{font:1.65rem Georgia,serif;margin:.6em 0}
+details{border-top:1px solid #79887d}
+summary{padding:1rem .25rem;cursor:pointer;font-weight:650;color:#18583e}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
+a{color:#18583e}
+summary:hover{text-decoration:underline}
+summary:focus-visible,a:focus-visible{outline:3px solid #98441b;outline-offset:2px}
+details p{margin:0 1rem 1.25rem}
+footer{margin-top:2rem}
+</style>
+<main>
+<header><span>Field notes / Backend recovery</span><span>Static case study · Local SQLite</span></header>
+<h1>Did the write land?</h1>
+<p class="lead">A label reached the destination. Before the operator saw a confirmation, the process stopped. Sending it twice could duplicate work. How do we prove what happened?</p>
+<nav aria-label="Recovery evidence">
+<a href="README.md">Operator walkthrough</a>
+<a href="CLAIMS.md">Scenario and test mapping</a>
+<a href="test_recovery.py">Recovery test source</a>
+</nav>
+<h2>Follow the evidence</h2>
+<ol role="list">
+<li><b>01 / Coordinator</b><h3>Reserve</h3>Save the approved intent, spend one attempt and log the transition. Close the transaction.</li>
+<li><b>02 / Destination</b><h3>Write the pair</h3>Commit the operation receipt and its linked effect together in a separate file.</li>
+<li><b>03 / Coordinator</b><h3>Confirm</h3>Record the acknowledgment. If it was lost, verify the exact pair before marking the operation committed.</li>
+</ol>
+<p><strong>The difference:</strong> another request could have written the same label. Only a receipt for this tenant, provider and operation with the full request, digest and expected effect proves this write.</p>
+<h2>Failure scenarios</h2>
+<details id="commit-before-ack" open><summary>The destination committed, then the process died</summary>
+<p>After the process exits, reconcile against the bound file and instance. An intact pair earns a reconciled commit, even with no attempts left. No second write is needed.</p></details>
+<details id="stopped-after-reservation"><summary>The process stopped after reserving an attempt</summary>
+<p>The attempt stays spent. If both rows are absent, review the uncertain operation. Replay requires its current version and digest, a decision label, another absence check and remaining budget.</p></details>
+<details id="incomplete-or-changed-evidence"><summary>The receipt is incomplete or the file changed</summary>
+<p>Keep the outcome uncertain. A missing effect, an orphan effect or a different instance cannot authorize replay. Escalate to the destination owner.</p></details>
+<details id="attempts-exhausted"><summary>All three attempts are spent</summary>
+<p>Stop sending. Reconciliation can still prove a commit. Exhaustion alone never proves rejection.</p></details>
+<footer><span>Synthetic labels · Sequential CLI</span><span>No live connection</span></footer>
+</main>
+</html>

@@ -175,3 +175,15 @@ The [advanced checks](demos/ai-triage/CLAIMS.md#advanced-evidence) exercise a lo
 ## Scoped evidence: backend ingestion and reconciliation
 
 The [backend ingestion demo](demos/backend-ingestion/README.md) covers strict synthetic billing and CRM intake, durable SQLite receipts and local effects, and bounded fixture pagination with persisted per-run reconciliation. The [claims and validator handoff](demos/backend-ingestion/CLAIMS.md) distinguish provider mocks, ASGI tests, separate CLI processes, and real loopback HTTP. The scope is local; tenant labels do not authenticate callers, and the demo performs no live provider reads or writes.
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:c39c834dc744157e780912aa1b32e165eee485e3eb0f0cb7c72e986d4e429b22 -->
+
+## Advanced backend recovery
+
+[Recovery runbook](demos/backend-recovery/README.md) · [Test evidence](demos/backend-recovery/CLAIMS.md) · [Static case study](demos/backend-recovery/case-study.html)
+
+A sequential local CLI spends a durable reservation before crossing between two SQLite files. Fresh processes reconcile an operation-specific receipt and effect after crashes. Synthetic labels only; no hosted provider or distributed delivery guarantee.
+
+<!-- /coderabbit-ai-generated:v1 -->

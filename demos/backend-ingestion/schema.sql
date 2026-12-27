@@ -9,7 +9,8 @@ CREATE TABLE IF NOT EXISTS runs (
     replayed INTEGER NOT NULL DEFAULT 0,
     conflicts INTEGER NOT NULL DEFAULT 0,
     retries INTEGER NOT NULL DEFAULT 0,
-    error TEXT
+    error TEXT,
+    rejected INTEGER CHECK (rejected >= 0)
 );
 CREATE TABLE IF NOT EXISTS receipts (
     tenant TEXT NOT NULL,

@@ -169,3 +169,9 @@ The [advanced checks](demos/ai-triage/CLAIMS.md#advanced-evidence) exercise a lo
 <!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+## Scoped evidence: backend ingestion and reconciliation
+
+The [backend ingestion demo](demos/backend-ingestion/README.md) covers strict synthetic billing and CRM intake, durable SQLite receipts and local effects, and bounded fixture pagination with persisted per-run reconciliation. The [claims and validator handoff](demos/backend-ingestion/CLAIMS.md) distinguish provider mocks, ASGI tests, separate CLI processes, and real loopback HTTP. The scope is local; tenant labels do not authenticate callers, and the demo performs no live provider reads or writes.

@@ -139,8 +139,12 @@ def test_process_exit_after_reservation_spends_budget(workspace, monkeypatch):
     )
     result = subprocess.run(
         [
-            sys.executable, "-c", child, str(path),
-            *(str(file) for file in files), grant.model_dump_json(),
+            sys.executable,
+            "-c",
+            child,
+            str(path),
+            *(str(file) for file in files),
+            grant.model_dump_json(),
         ],
         cwd=HERE.parent,
         capture_output=True,

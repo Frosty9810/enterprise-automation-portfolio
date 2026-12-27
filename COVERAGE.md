@@ -156,6 +156,16 @@ Employer demand reflects the three public role descriptions linked in the table.
 
 ## Scoped acceptance: AI incident triage
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:b6ffec2842010267c490d9133948332aac22802f81b12828f241a08de42a2ab8 -->
+
 The [incident triage demo](demos/ai-triage/README.md) connects versioned runbook evidence to one explicitly reviewed synthetic queue action in a local SQLite workspace. The [claims and validator handoff](demos/ai-triage/CLAIMS.md) cover exact citation verification, escalation, stale content, proposal and review integrity, and replay across CLI processes. This acceptance applies to the tested files and fixture only; it adds no technology rows or live provider evidence.
+
+## Scoped evidence: AI triage recovery
+
+The [advanced checks](demos/ai-triage/CLAIMS.md#advanced-evidence) exercise a local MCP read, exact fixture grants, a single reserved attempt and durable LangGraph resume into the existing review gate. On the Linux working tree based on #70 at `d3be65bf`, 23 medium and 9 advanced tests passed. A fresh walkthrough recorded one server invocation and one synthetic queue row after replay. No hosted model or authenticated identity was tested.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->

@@ -1,0 +1,9 @@
+{
+  "finding": "partner_timeout",
+  "citation": {
+    "runbook_id": "INT-07",
+    "revision": 3,
+    "section": "Sustained HTTP 504",
+    "quote": "Unsupported instruction."
+  }
+}

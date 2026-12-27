@@ -77,4 +77,48 @@ The demo operator owns the local database and synthetic inputs; the named review
 
 The verifier is a narrow adaptation of [the applied AI lab's `verify`](../applied-ai-evals/lab.py), retaining its exact citation and abstention pattern without importing its MCP transport or provider SDK. The review gate follows [billing recovery's digest check](../../demo-lab/billing/recovery.py); a single SQLite database replaces the separate receiver boundary. [Vector retrieval](../vector-retrieval/README.md) uses hand-authored vectors; this graph uses exact topic lookup with no vectors, embeddings or semantic ranking.
 
-The provider response is authored JSON. The demo verifies its match to fixture evidence; it does not measure model quality, infer a topic from free text or decide whether a runbook applies to live telemetry. No live provider, credentials, external queue, action budgets or advanced permissions are included. See [CLAIMS.md](CLAIMS.md) for the evidence and validator handoff.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:a0f46ba3a99e2623939cc4c1a91532fb458f4ccf17886dea90e276a1af78089a -->
+
+The provider response is authored JSON. The demo verifies its match to fixture evidence; it does not measure model quality, infer a topic from free text or decide whether a runbook applies to live telemetry. The medium path uses no live provider, credentials, external queue, action budget or tool grants. See [CLAIMS.md](CLAIMS.md) for the evidence and validator handoff.
+
+## Advanced: restart a scoped lookup
+
+Use the same Windows or POSIX setup above. Run `python -m pytest -q tests advanced` from this directory. Use a new local SQLite filename per incident, one command at a time.
+
+```text
+python -m advanced start --db recovery.sqlite3 --principal unknown
+python -m advanced start --db recovery.sqlite3
+python -m advanced resume --db recovery.sqlite3 --provider advanced/bad_quote.json
+python -m advanced resume --db recovery.sqlite3
+python -m advanced resume --db recovery.sqlite3
+python -m advanced resume --db recovery.sqlite3
+python -m app --db recovery.sqlite3 show
+```
+
+The unknown principal exits 2 before calling MCP. The valid start reserves the only attempt, calls the local server and stops at `next: ["diagnose"]`. The substituted provider exits 2. Resume with the original inputs to verify the evidence and stop at `["handoff"]`. The next resume saves the proposal and returns an empty next list. Another resume exits 2. Compare checkpoint IDs and confirm attempts and calls remain one. Inspect the proposal in `show` and set the digest variable as above.
+
+```text
+python -m app --db recovery.sqlite3 apply --digest $digest
+python -m app --db recovery.sqlite3 review --digest $digest --reviewer demo-oncall --decision approve
+python -m app --db recovery.sqlite3 apply --digest $digest
+python -m app --db recovery.sqlite3 apply --digest $digest
+python -m app --db recovery.sqlite3 show
+```
+
+The first apply fails. Both later applies return the same receipt. The existing review and apply commands own the only queue effect.
+
+### Architecture and recovery limits
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:80f42bb1aa72d59672cc91ad13427d75a27a62f4a873f20b387261433c5a3919 -->
+
+- LangGraph uses SQLite checkpoints for lookup → diagnose → handoff. The [versioned policy](advanced/grants.json) allows one exact principal/tool/topic/runbook tuple. Principals and reviewers are synthetic labels. If any corpus row for the requested topic belongs to another runbook, lookup is denied before database creation or MCP dispatch. The client uses FastMCP over local memory streams and checks all returned rows against the complete topic before using the medium verifier. Medium preparation rereads the inputs. Advanced handoff checks the resulting proposal against the original runbook and provider hashes, incident, evidence and decision inside the ledger transaction. First medium review and first apply each call `require_current` to check the original runbook bytes.
+- Resume requires identical request values and original resolved paths and bytes for incident, runbooks, provider and policy. Restore the original bytes after an accidental edit; for an intentional change use a new workspace after inspecting the old ledger. A successful start and two resumes finish normally. If lookup fails after the reservation commits but before lookup completes its checkpoint, the one attempt is spent. This includes a process exit before MCP dispatch: the reservation persists with no invocation, proposal or queue row. Repeated resume reports an exhausted budget, and start cannot reset it. This assumes trusted local files and database, with no concurrent writers.
+
+<!-- /coderabbit-ai-generated:v1 -->
+- Run `python -m advanced compare` to time proposal preparation on the same grounded and altered-quote fixtures. Seconds exclude interpreter startup, human review and apply. Attempts count MCP reservations; calls count server entries. The baseline uses direct retrieval. Model quality and paid-provider cost are unmeasured.
+
+<!-- /coderabbit-ai-generated:v1 -->

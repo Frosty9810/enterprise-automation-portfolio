@@ -1,0 +1,89 @@
+name: Validate USGS PostgreSQL
+
+on:
+  pull_request:
+    paths:
+      - "demos/usgs-postgres/**"
+      - ".github/workflows/validate-usgs-postgres.yml"
+  push:
+    branches: [main]
+    paths:
+      - "demos/usgs-postgres/**"
+      - ".github/workflows/validate-usgs-postgres.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: demos/usgs-postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.14"
+      - run: python -m pip install -r requirements.txt
+      - name: Ruff
+        run: |
+          python -m ruff check .
+          python -m ruff format --check .
+      - name: Test the snapshot on PostgreSQL (Ubuntu)
+        if: runner.os == 'Linux'
+        env:
+          DATABASE_URL: postgresql://demo:demo@127.0.0.1:55432/usgs
+        run: |
+          docker compose up -d --wait
+          docker compose exec -T db psql -U demo -d usgs -Atc 'SELECT version()'
+          python -m pytest -q -ra --junitxml=results.xml
+      - name: Remove the disposable Compose database
+        if: always() && runner.os == 'Linux'
+        run: docker compose down -v
+      - name: Test the snapshot on PostgreSQL (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $cluster = Join-Path $env:RUNNER_TEMP "usgs-$([guid]::NewGuid())"
+          $ctl = Join-Path $env:PGBIN 'pg_ctl.exe'
+          try {
+            & (Join-Path $env:PGBIN 'initdb.exe') -D $cluster -U demo -A trust -E UTF8
+            Add-Content -Path (Join-Path $cluster 'postgresql.conf') -Value @"
+
+          listen_addresses = '127.0.0.1'
+          port = 55432
+          "@
+            & $ctl -D $cluster -l "$cluster/server.log" -w start
+            $env:DATABASE_URL = 'postgresql://demo@127.0.0.1:55432/postgres'
+            & (Join-Path $env:PGBIN 'psql.exe') $env:DATABASE_URL -Atc 'SELECT version()'
+            python -m pytest -q -ra --junitxml=results.xml
+          } finally {
+            if (Test-Path (Join-Path $cluster 'postmaster.pid')) {
+              & $ctl -D $cluster -m fast -w stop
+            }
+            if (Test-Path $cluster) { Remove-Item -Recurse -Force $cluster }
+          }
+      - name: Report numeric results
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+          path = Path("results.xml")
+          if not path.exists():
+              raise SystemExit("No pytest execution receipt was produced")
+          stats = ElementTree.parse(path).getroot().find("testsuite").attrib
+          tests, failures, errors, skipped = (int(stats[k]) for k in ("tests", "failures", "errors", "skipped"))
+          print(f"{tests - failures - errors - skipped} passed, {failures + errors} failed, {skipped} skipped")
+          if tests < 14 or failures or errors or skipped:
+              raise SystemExit(1)
+          PY

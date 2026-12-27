@@ -187,3 +187,9 @@ The [backend ingestion demo](demos/backend-ingestion/README.md) covers strict sy
 A sequential local CLI spends a durable reservation before crossing between two SQLite files. Fresh processes reconcile an operation-specific receipt and effect after crashes. Synthetic labels only; no hosted provider or distributed delivery guarantee.
 
 <!-- /coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated:v1 -->
+
+## Scoped evidence: USGS PostgreSQL ingestion and replay
+
+The [USGS ingest demo](demos/usgs-postgres/README.md) ingests a real historical catalog extract into PostgreSQL 17 and records a durable, reconciled receipt. The [claims and verification map](demos/usgs-postgres/CLAIMS.md) separates fetched source observations, simulated record faults, mocked refresh tests, and real database execution.

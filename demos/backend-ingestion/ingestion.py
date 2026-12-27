@@ -71,6 +71,10 @@ class Store:
         self.path = Path(path).resolve()
         with closing(self.connect()) as db:
             db.executescript((HERE / "schema.sql").read_text(encoding="utf-8"))
+        with self.write() as db:
+            # Original databases cannot reconstruct historical schema failures.
+            if "rejected" not in {row["name"] for row in db.execute("PRAGMA table_info(runs)")}:
+                db.execute("ALTER TABLE runs ADD COLUMN rejected INTEGER CHECK (rejected >= 0)")
 
     def connect(self) -> sqlite3.Connection:
         db = sqlite3.connect(self.path, timeout=5)
@@ -89,7 +93,8 @@ class Store:
         run_id = uuid4().hex
         with self.write() as db:
             db.execute(
-                "INSERT INTO runs(id,tenant,provider) VALUES (?,?,?)", (run_id, tenant, provider)
+                "INSERT INTO runs(id,tenant,provider,rejected) VALUES (?,?,?,0)",
+                (run_id, tenant, provider),
             )
         return run_id
 
@@ -168,14 +173,14 @@ class Store:
         with self.write() as db:
             db.execute("UPDATE runs SET pages=pages+1 WHERE id=?", (run_id,))
 
-    def finish(self, run_id: str, error: str | None) -> None:
+    def finish(self, run_id: str, error: str | None, rejected: int = 0) -> None:
         with self.write() as db:
             db.execute(
-                """UPDATE runs SET error=?, status=CASE
+                """UPDATE runs SET error=?, rejected=?, status=CASE
                        WHEN ? IS NULL THEN 'success'
                        WHEN applied+replayed+pages>0 THEN 'partial'
                        ELSE 'failure' END WHERE id=?""",
-                (error, error, run_id),
+                (error, rejected, error, run_id),
             )
 
     def report(self, tenant: str, run_id: str) -> dict | None:
@@ -208,10 +213,15 @@ class Store:
             ]
 
 
-def retry_delay(attempt: int, retry_after: str | None) -> int:
-    # Only ASCII delta seconds are supported. Bound before integer conversion.
+def retry_delay(attempt: int, retry_after: str | None) -> int | None:
+    # None means the provider asks us to wait longer than we can.
     if retry_after is not None and re.fullmatch(r"[0-9]+", retry_after):
-        return BACKOFF_CAP_MS if retry_after.strip("0") else 0
+        seconds = retry_after.lstrip("0")
+        if not seconds:
+            return 0
+        if seconds == "1":
+            return 1000
+        return None
     return min(BACKOFF_CAP_MS, 100 * 2 ** (attempt - 1))
 
 
@@ -250,10 +260,14 @@ def read_page(
                 raise ImportFailure("provider_http")
             reason = "http"
         status = None if reply is None else reply.status_code
+        delay = retry_delay(attempt, None if reply is None else reply.headers.get("Retry-After"))
+        if delay is None:
+            reason = "retry_after_exceeds_cap"
+            store.record_attempt(run_id, page, attempt, "permanent", status, reason, 0)
+            raise ImportFailure(reason)
         if attempt == MAX_ATTEMPTS:
             store.record_attempt(run_id, page, attempt, "exhausted", status, reason, 0)
             raise ImportFailure("retries_exhausted")
-        delay = retry_delay(attempt, None if reply is None else reply.headers.get("Retry-After"))
         store.record_attempt(run_id, page, attempt, "retry", status, reason, delay)
         sleep(delay / 1000)
     raise AssertionError("retry budget must be positive")
@@ -270,6 +284,7 @@ def run_import(
         raise TypeError("provider reads require MockTransport")
     run_id = store.start_run(tenant, provider)
     error = None
+    rejected = 0
     cursor = None
     seen = set()
     try:
@@ -289,10 +304,14 @@ def run_import(
                 cursor = page.next_cursor
                 if cursor in seen:
                     raise ImportFailure("repeated_cursor")
-                try:
-                    events = [SCHEMAS[provider].model_validate(obj) for obj in page.events]
-                except ValidationError as exc:
-                    raise ImportFailure("invalid_event") from exc
+                events = []
+                for obj in page.events:
+                    try:
+                        events.append(SCHEMAS[provider].model_validate(obj))
+                    except ValidationError:
+                        rejected += 1
+                if rejected:
+                    raise ImportFailure("invalid_event")
                 for event in events:
                     store.apply(tenant, provider, event, run_id)
                 store.complete_page(run_id)
@@ -307,7 +326,7 @@ def run_import(
         error = "conflict"
     except sqlite3.Error:
         error = "database_error"
-    store.finish(run_id, error)
+    store.finish(run_id, error, rejected)
     return store.report(tenant, run_id)
 
 

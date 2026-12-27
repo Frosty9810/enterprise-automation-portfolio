@@ -189,23 +189,74 @@ def test_import_pages_and_report_survive_reopening(tmp_path):
         ]
 
 
-def test_429_recovers_and_obeys_bounded_retry_after(tmp_path):
+@pytest.mark.parametrize(
+    ("header", "delay_ms"),
+    [
+        ("0", 0),
+        ("1", 1000),
+        ("0" * 5000 + "1", 1000),
+        ("1.5", 100),
+        ("Wed, 21 Oct 2015 07:28:00 GMT", 100),
+    ],
+    ids=["zero", "one", "leading-zeroes", "malformed", "http-date"],
+)
+def test_429_recovers_with_retry_after_or_fallback(tmp_path, header, delay_ms):
     calls = []
 
     def handler(request):
         calls.append(request.url)
         if len(calls) == 1:
-            return httpx.Response(429, headers={"Retry-After": "999"})
+            return httpx.Response(429, headers={"Retry-After": header})
         return page([BILLING])
 
     report, delays = run_with(tmp_path, handler)
     assert len(calls) == 2
     assert calls[0] == calls[1]
-    assert delays == [1]
+    assert delays == [delay_ms / 1000]
     assert (report["status"], report["retries"], report["applied"]) == ("success", 1, 1)
     assert [attempt["outcome"] for attempt in report["attempts"]] == ["retry", "ok"]
     assert [attempt["status_code"] for attempt in report["attempts"]] == [429, 200]
-    assert report["attempts"][0]["delay_ms"] == 1000
+    assert report["attempts"][0]["delay_ms"] == delay_ms
+
+
+@pytest.mark.parametrize(
+    ("header", "later_page"),
+    [("999", False), ("9" * 5000, False), ("999", True)],
+    ids=["first-page", "long-delta", "later-page"],
+)
+def test_retry_after_over_cap_stops_without_retry(tmp_path, header, later_page):
+    path = tmp_path / "ledger.db"
+    calls = []
+
+    def handler(request):
+        cursor = request.url.params.get("cursor")
+        calls.append(cursor)
+        if later_page and cursor is None:
+            return page([BILLING], "next")
+        return httpx.Response(429, headers={"Retry-After": header})
+
+    report, delays = run_with(tmp_path, handler, path=path)
+    applied = int(later_page)
+    assert calls == ([None, "next"] if later_page else [None])
+    assert delays == []
+    assert report["status"] == ("partial" if later_page else "failure")
+    assert (report["pages"], report["applied"], report["rejected"], report["retries"]) == (
+        applied,
+        applied,
+        0,
+        0,
+    )
+    assert report["error"] == "retry_after_exceeds_cap"
+    assert report["attempts"][-1] == {
+        "page": applied + 1,
+        "attempt": 1,
+        "outcome": "permanent",
+        "status_code": 429,
+        "reason": "retry_after_exceeds_cap",
+        "delay_ms": 0,
+    }
+    assert Store(path).report(TENANT, report["id"]) == report
+    assert table_counts(path) == (applied, applied, applied)
 
 
 @pytest.mark.parametrize("failure", ["429", "timeout"])
@@ -278,11 +329,85 @@ def test_permanent_provider_errors_do_not_retry(tmp_path, failure, error):
     assert delays == []
     assert (report["status"], report["retries"], report["applied"]) == ("failure", 0, 0)
     assert report["error"] == error
+    assert report["rejected"] == (1 if failure == "bad-event" else 0)
     if failure == "bad-encoding":
         assert [(row["outcome"], row["reason"]) for row in report["attempts"]] == [
             ("permanent", "decoding_error")
         ]
     assert table_counts(tmp_path / "ledger.db") == (0, 0, 0)
+
+
+@pytest.mark.parametrize(
+    ("payload", "later_page", "rejected", "error"),
+    [
+        ([BILLING, {"event_id": "bad"}], False, 1, "invalid_event"),
+        ([None, dict(BILLING, amount_minor=True)], False, 2, "invalid_event"),
+        ([dict(BILLING, event_id="withheld"), {}], True, 1, "invalid_event"),
+        ({"event_id": "not-an-event-list"}, False, 0, "invalid_page"),
+    ],
+    ids=["mixed", "two-invalid", "later-page", "malformed-page"],
+)
+def test_rejection_counts_persist_without_applying_invalid_pages(
+    tmp_path, payload, later_page, rejected, error
+):
+    path = tmp_path / "ledger.db"
+
+    def handler(request):
+        if later_page and request.url.params.get("cursor") is None:
+            return page([BILLING], "next")
+        return page(payload)
+
+    report, delays = run_with(tmp_path, handler, path=path)
+    applied = int(later_page)
+    status = "partial" if later_page else "failure"
+    assert delays == []
+    assert (
+        report["rejected"],
+        report["applied"],
+        report["pages"],
+        report["status"],
+        report["error"],
+    ) == (rejected, applied, applied, status, error)
+    assert table_counts(path) == (applied, applied, applied)
+    with closing(sqlite3.connect(path)) as conn:
+        assert conn.execute(
+            "SELECT rejected, applied, pages, status, error FROM runs WHERE id=?", (report["id"],)
+        ).fetchone() == (rejected, applied, applied, status, error)
+        assert conn.execute("SELECT event_id FROM receipts").fetchall() == (
+            [(BILLING["event_id"],)] if later_page else []
+        )
+    restarted = subprocess.run(
+        cli_command(path, "report", TENANT, report["id"]),
+        cwd=HERE,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert restarted.returncode == 0, restarted.stderr
+    assert json.loads(restarted.stdout) == report
+
+
+def test_original_schema_migrates_once_and_preserves_unknown_counts(tmp_path):
+    path = tmp_path / "ledger.db"
+    original, _ = run_with(tmp_path, lambda _: page([BILLING]), path=path)
+    with closing(sqlite3.connect(path)) as conn, conn:
+        conn.execute("ALTER TABLE runs DROP COLUMN rejected")
+
+    migrated = Store(path)
+    assert migrated.report(TENANT, original["id"]) == dict(original, rejected=None)
+    assert table_counts(path) == (1, 1, 1)
+    new, _ = run_with(tmp_path, lambda _: page([{}]), path=path)
+    assert new["rejected"] == 1
+
+    reopened = Store(path)
+    assert reopened.report(TENANT, original["id"]) == dict(original, rejected=None)
+    assert reopened.report(TENANT, new["id"]) == new
+    with closing(sqlite3.connect(path)) as conn:
+        assert conn.execute("SELECT rejected FROM runs ORDER BY rowid").fetchall() == [
+            (None,),
+            (1,),
+        ]
+        assert conn.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
 def test_repeated_cursor_saves_partial_run_and_prior_commit(tmp_path):
@@ -301,6 +426,7 @@ def test_repeated_cursor_saves_partial_run_and_prior_commit(tmp_path):
     assert delays == []
     assert (report["status"], report["pages"], report["applied"]) == ("partial", 1, 1)
     assert report["error"] == "repeated_cursor"
+    assert report["rejected"] == 0
     assert Store(path).report(TENANT, report["id"]) == report
     assert table_counts(path) == (1, 1, 1)
     with TestClient(create_app(path)) as client:

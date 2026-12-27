@@ -56,16 +56,24 @@ IDs, tenant labels and cursors use 1–64 ASCII letters, digits, underscores or 
 
 `create_app(db_path)` takes an explicit file path. Both entry points share the ledger. SQLite acquires its writer lock before reading the receipt; a new receipt, effect, audit and the import's applied counter commit together. Replay increments only the import's replay counter, when applicable. The audit records the time and originating import ID, if any. Provider I/O happens outside event transactions.
 
-Provider reads use HTTPX `MockTransport` and [authored fixtures](fixtures/pages.json). The synthetic `provider.invalid` origin never goes to the network in the demo. Each page supplies `events` (up to 50 entries) and `next_cursor` (a token or null). Invalid page contracts, invalid events and repeated cursors reject the page before applying any of its events. The five-page limit commits the fifth valid page before stopping if another page is advertised.
+<!-- coderabbit-ai-generated:v1 -->
 
-There are at most three read attempts per page, each with a 0.75-second HTTPX timeout setting. Timeouts, transport failures and HTTP 429/500/502/503/504 retry. Backoff starts at 100 ms and doubles; ASCII integer `Retry-After` delta seconds are supported and capped at one second. Date values and malformed values use the normal backoff. Other statuses (including redirects) and contract errors do not retry. Attempt outcomes, reasons and delays persist; the mock proves timeout handling via exceptions and does not model real provider timing.
+<!-- coderabbit-ai-generated-section:v1:bd4fdf2e442ba7ea46369759902be4d82afd06d757d829a6f00b28f6009b4eca -->
+
+Provider reads use HTTPX `MockTransport` and [authored fixtures](fixtures/pages.json). The synthetic `provider.invalid` origin never goes to the network in the demo. Each page supplies `events` (up to 50 entries) and `next_cursor` (a token or null). Invalid page contracts, invalid events and repeated cursors reject the page before applying any of its events. After the page contract and cursor checks pass, every entry is validated. If any entry fails its event schema, the report counts only those failures as `rejected` and withholds all valid siblings on that page without counting them as rejected. Invalid JSON, invalid page contracts, and repeated cursors contribute zero event rejections. The five-page limit commits the fifth valid page before stopping if another page is advertised.
+
+There are at most three read attempts per page, each with a 0.75-second HTTPX timeout setting. Timeouts, transport failures and HTTP 429/500/502/503/504 retry. Computed backoff starts at 100 ms, doubles and is capped at one second. On a retryable response, a `Retry-After` header containing only ASCII digits is read as delta seconds. Zero and one are honored exactly when the attempt budget allows a retry. Any larger delta stops the import with `retry_after_exceeds_cap` in the attempt and run report, without sleeping, issuing another request or incrementing `retries` for that decision. Date and malformed values use computed backoff. Other statuses (including redirects) and contract errors do not retry. Attempt outcomes, reasons and delays persist; the mock proves timeout handling via exceptions and does not model real provider timing.
 
 ## Operator recovery and limits
+
+Opening a database from the original demo adds the nullable `rejected` column in place and preserves existing ledger data. Existing reports show `rejected: null` because historical counts cannot be reconstructed. New reports start at zero and persist the final count together with the terminal status and error.
 
 - Inspect the tenant's saved report and its attempt outcomes. `pages` counts fully processed pages; `applied` and `replayed` count committed event outcomes, including events earlier on a page that later hits a conflict. `retries` counts persisted retry decisions. `success` means the last page ended normally; after an error, `partial` means a page or valid event was processed before the stop, otherwise the status is `failure`.
 - After a later failure, earlier per-event commits remain visible in the summary. Correct the fixture or resolve the source conflict before rerunning from page one using the same tenant, provider, and IDs. Already committed payloads replay without a second effect. Send corrections as new events with fresh IDs. No cursor checkpoint or automatic resume is provided.
 - A process killed mid-import can leave a `running` report. Once you establish the old process is stopped, start a fresh import and retain the old report as evidence. If SQLite is unavailable even for report finalization, the operation returns an error; inspect storage or locks before retrying with the same IDs. SQLite uses a five-second connection lock timeout. Keep the server on loopback and retain the DB file for restart verification.
 - Effects are append-only synthetic invoice and lifecycle observations, with no invoice state machine, remote write, source watermark, currency conversion, or out-of-order lifecycle adjudication. This is a local fixture demonstration with no authentication, rate limits for callers, retention policy, or production deployment claims.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## Reuse and ownership
 

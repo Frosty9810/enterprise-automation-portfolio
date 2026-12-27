@@ -1,0 +1,22 @@
+{
+  "billing": {
+    "first": {
+      "events": [{"event_id": "invoice-1", "kind": "invoice_issued", "currency": "USD", "amount_minor": 1250}],
+      "next_cursor": "second"
+    },
+    "second": {
+      "events": [{"event_id": "invoice-2", "kind": "invoice_paid", "currency": "EUR", "amount_minor": 1800}],
+      "next_cursor": null
+    }
+  },
+  "crm": {
+    "first": {
+      "events": [{"event_id": "contact-1", "kind": "lifecycle_changed", "contact_id": "demo-contact", "lifecycle": "lead"}],
+      "next_cursor": "second"
+    },
+    "second": {
+      "events": [{"event_id": "contact-2", "kind": "lifecycle_changed", "contact_id": "demo-contact", "lifecycle": "salesqualifiedlead"}],
+      "next_cursor": null
+    }
+  }
+}

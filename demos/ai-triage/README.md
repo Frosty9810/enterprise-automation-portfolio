@@ -111,8 +111,14 @@ The first apply fails. Both later applies return the same receipt. The existing 
 
 ### Architecture and recovery limits
 
-- LangGraph uses SQLite checkpoints for lookup → diagnose → handoff. The [versioned policy](advanced/grants.json) allows one exact principal/tool/topic/runbook tuple. Principals and reviewers are synthetic labels, not authenticated identities. The client validates arguments before calling FastMCP over local memory streams. It checks all returned rows against the complete topic before using the medium verifier. Handoff runs medium preparation in isolation and checks agreement inside the ledger transaction.
-- Resume requires identical request values and original resolved paths and bytes for incident, runbooks, provider and policy. Restore the original bytes after an accidental edit; for an intentional change use a new workspace after inspecting the old ledger. Only a pending graph node can resume. Lookup can proceed only with an unused reservation slot. Failure after reservation consumes the attempt even if the server never answers. Missing checkpoints, exhausted attempts and completed runs cannot be restarted in place. This assumes trusted local files and database, with no concurrent writers.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:80f42bb1aa72d59672cc91ad13427d75a27a62f4a873f20b387261433c5a3919 -->
+
+- LangGraph uses SQLite checkpoints for lookup → diagnose → handoff. The [versioned policy](advanced/grants.json) allows one exact principal/tool/topic/runbook tuple. Principals and reviewers are synthetic labels. If any corpus row for the requested topic belongs to another runbook, lookup is denied before database creation or MCP dispatch. The client uses FastMCP over local memory streams and checks all returned rows against the complete topic before using the medium verifier. Medium preparation rereads the inputs. Advanced handoff checks the resulting proposal against the original runbook and provider hashes, incident, evidence and decision inside the ledger transaction. First medium review and first apply each call `require_current` to check the original runbook bytes.
+- Resume requires identical request values and original resolved paths and bytes for incident, runbooks, provider and policy. Restore the original bytes after an accidental edit; for an intentional change use a new workspace after inspecting the old ledger. A successful start and two resumes finish normally. If lookup fails after the reservation commits but before lookup completes its checkpoint, the one attempt is spent. This includes a process exit before MCP dispatch: the reservation persists with no invocation, proposal or queue row. Repeated resume reports an exhausted budget, and start cannot reset it. This assumes trusted local files and database, with no concurrent writers.
+
+<!-- /coderabbit-ai-generated:v1 -->
 - Run `python -m advanced compare` to time proposal preparation on the same grounded and altered-quote fixtures. Seconds exclude interpreter startup, human review and apply. Attempts count MCP reservations; calls count server entries. The baseline uses direct retrieval. Model quality and paid-provider cost are unmeasured.
 
 <!-- /coderabbit-ai-generated:v1 -->

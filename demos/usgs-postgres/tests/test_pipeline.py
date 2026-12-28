@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 from copy import deepcopy
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
@@ -14,6 +15,7 @@ from psycopg import sql
 from psycopg.conninfo import make_conninfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import event_time as et  # noqa: E402
 import pipeline as p  # noqa: E402
 
 
@@ -319,3 +321,129 @@ def test_mock_refresh_success_preserves_exact_source_bytes(tmp_path):
     source = p.refresh(tmp_path, lambda: (raw, expected["retrieved_at"]))
     assert (tmp_path / "snapshot.geojson").read_bytes() == raw
     assert p.load_snapshot(tmp_path)[1] == source == expected
+
+
+def test_february_preview_validates_real_snapshot_without_database_or_provider(monkeypatch):
+    def denied(*args, **kwargs):
+        pytest.fail("preview touched PostgreSQL or the provider")
+
+    monkeypatch.setattr(p, "connect", denied)
+    monkeypatch.setattr(p, "build_opener", denied)
+    start, end, directory, url = et.WINDOWS["february"]
+    records, source = p.load_snapshot(directory, url=url)
+    assert {r["id"] for r in records} == {"us7000pcdl", "us7000pfmk", "us6000pvgx"}
+    assert et.backfill("february") == {
+        "mode": "preview",
+        "start_inclusive": start.isoformat(),
+        "end_exclusive": end.isoformat(),
+        "source": source,
+    }
+    assert source["feature_count"] == 3
+
+
+def test_cli_applies_late_january_after_february_and_replays(db):
+    def run(*args):
+        cli = [sys.executable, str(p.ROOT / "event_time.py")]
+        return json.loads(subprocess.check_output([*cli, *args], timeout=20))
+
+    feb = run("backfill", "february", "--apply")
+    assert counts(feb["receipt"]) == (3, 0, 0, 0, 0)
+    report_args = ("report", "2025-01-01", "2025-03-01")
+    assert run(*report_args)["events"] == 3
+    jan = run("backfill", "january", "--apply")
+    assert counts(jan["receipt"]) == (7, 0, 0, 0, 0)
+    persisted = state()
+    assert run("backfill", "january", "--apply") == jan
+    assert run("backfill", "february", "--apply") == feb
+    assert state() == persisted
+
+    report = run(*report_args)
+    assert report["events"] == 10
+    assert len(report["days"]) == 59
+    feb_days = [r for r in report["days"] if r["events"] and r["day"].startswith("2025-02")]
+    assert [(r["day"], r["events"], r["max_magnitude"]) for r in feb_days] == [
+        ("2025-02-08", 1, "7.6"),
+        ("2025-02-23", 1, "6"),
+        ("2025-02-25", 1, "6.1"),
+    ]
+
+
+def test_backfill_rejects_wrong_manifest_and_utc_end_before_writes(monkeypatch, db, tmp_path):
+    et.backfill("february", apply=True)
+    saved = state()
+    start, end, directory, url = et.WINDOWS["february"]
+    records = json.loads((directory / "snapshot.geojson").read_bytes())["features"]
+    records[0]["properties"]["time"] = et.day_number(end) * et.DAY_MS
+    bad = fault(tmp_path, records)
+    monkeypatch.setitem(et.WINDOWS, "february", (start, end, bad, url))
+    with pytest.raises(ValueError, match="provenance mismatch"):
+        et.backfill("february", apply=True)
+
+    manifest = bad / "SOURCE.json"
+    approved = json.loads(manifest.read_bytes())
+    approved["url"] = url
+    manifest.write_text(json.dumps(approved), encoding="utf-8")
+    with pytest.raises(ValueError, match="outside the UTC occurrence window"):
+        et.backfill("february", apply=True)
+    assert state() == saved
+
+
+def test_report_moves_a_corrected_event_and_preserves_original_receipts(db, samples, tmp_path):
+    january = et.backfill("january", apply=True)
+    february = et.backfill("february", apply=True)
+    begin, boundary, end = date(2025, 1, 1), date(2025, 2, 1), date(2025, 3, 1)
+    midnight = et.day_number(boundary) * et.DAY_MS
+    modified = samples[0]
+    modified["properties"]["updated"] += 1
+    modified["properties"]["time"] = midnight
+    modified["properties"]["mag"] = None
+    corrected = p.seed(fault(tmp_path, [modified]))
+    assert counts(corrected) == (0, 1, 0, 0, 0)
+
+    assert et.daily_report(begin, boundary)["events"] == 6
+    current = et.daily_report(boundary, end)
+    assert current["events"] == 4
+    assert current["days"][0] == {
+        "day": "2025-02-01",
+        "events": 1,
+        "measured": 0,
+        "max_magnitude": None,
+    }
+    assert et.backfill("january", apply=True) == january
+    assert et.backfill("february", apply=True) == february
+    assert et.daily_report(boundary, end) == current
+
+
+def test_report_groups_negative_epoch_by_utc_floor(db, samples, tmp_path):
+    samples[0]["properties"]["time"] = -1
+    p.seed(fault(tmp_path, samples[:1]))
+    report = et.daily_report(date(1969, 12, 31), date(1970, 1, 2))
+    assert [day["events"] for day in report["days"]] == [1, 0]
+
+
+def test_refresh_checks_source_window_before_replacing_pair(monkeypatch, tmp_path):
+    start, end, directory, url = et.WINDOWS["february"]
+    for name in ("snapshot.geojson", "SOURCE.json"):
+        (tmp_path / name).write_bytes((directory / name).read_bytes())
+    monkeypatch.setitem(et.WINDOWS, "february", (start, end, tmp_path, url))
+    _, source = p.load_snapshot(tmp_path, url=url)
+    # Use the committed January bytes as a valid response outside the requested window.
+    raw = (p.ROOT / "snapshot.geojson").read_bytes()
+
+    def fetch_wrong_window(supplied):
+        assert supplied == url
+        return raw, source["retrieved_at"]
+
+    monkeypatch.setattr(p, "fetch", fetch_wrong_window)
+    with pytest.raises(ValueError, match="outside the UTC occurrence window"):
+        et.refresh_window("february")
+    assert p.load_snapshot(tmp_path, url=url)[1] == source
+
+
+def test_report_limits_window_before_opening_database(monkeypatch):
+    def denied(*args, **kwargs):
+        pytest.fail("invalid report opened PostgreSQL")
+
+    monkeypatch.setattr(p, "connect", denied)
+    with pytest.raises(ValueError, match="between 1 and 62"):
+        et.daily_report(date(2025, 1, 1), date(2025, 4, 1))

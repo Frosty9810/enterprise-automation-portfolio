@@ -193,3 +193,9 @@ A sequential local CLI spends a durable reservation before crossing between two 
 ## Scoped evidence: USGS PostgreSQL ingestion and replay
 
 The [USGS ingest demo](demos/usgs-postgres/README.md) ingests a real historical catalog extract into PostgreSQL 17 and records a durable, reconciled receipt. The [claims and verification map](demos/usgs-postgres/CLAIMS.md) separates fetched source observations, simulated record faults, mocked refresh tests, and real database execution.
+
+## USGS snapshot backfill and event-time reporting
+
+[Demo and commands](demos/usgs-postgres/README.md#event-time-reporting-and-controlled-backfill) · [Claim-to-test map](demos/usgs-postgres/CLAIMS.md#event-time-and-backfill-extension)
+
+Apply the two versioned USGS catalog snapshots to one local PostgreSQL ledger, including the earlier month after the later month. Compare current UTC day totals with historical batch receipts. Source revisions engineered for tests are labeled fault injection.

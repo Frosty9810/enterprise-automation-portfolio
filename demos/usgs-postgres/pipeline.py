@@ -95,9 +95,9 @@ def envelope(raw):
     return records
 
 
-def source_for(raw, count, retrieved_at):
+def source_for(raw, count, retrieved_at, *, url=URL):
     return dict(
-        url=URL,
+        url=url,
         retrieved_at=retrieved_at,
         feature_count=count,
         sha256=sha(raw),
@@ -107,7 +107,7 @@ def source_for(raw, count, retrieved_at):
     )
 
 
-def load_snapshot(directory):
+def load_snapshot(directory, *, url=URL):
     with (directory / "snapshot.geojson").open("rb") as stream:
         raw = stream.read(LIMIT + 1)
     provenance = decode((directory / "SOURCE.json").read_bytes())
@@ -119,7 +119,7 @@ def load_snapshot(directory):
     if "T" not in timestamp or parsed.utcoffset() != timedelta(0):
         raise ValueError("SOURCE.json retrieval timestamp must be UTC")
     if type(provenance.get("feature_count")) is not int or provenance != source_for(
-        raw, len(records), timestamp
+        raw, len(records), timestamp, url=url
     ):
         raise ValueError("SOURCE.json provenance mismatch")
     return records, provenance
@@ -276,6 +276,11 @@ def apply_record(db, record):
 
 def seed(directory):
     records, source = load_snapshot(directory)
+    return seed_verified(records, source)
+
+
+def seed_verified(records, source):
+    """Apply a batch after its caller verifies the source and envelope."""
     batch = source["sha256"]
     with connect() as db:
         if not db.execute("SELECT to_regclass('batches') AS name").fetchone()["name"]:
@@ -312,13 +317,13 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def fetch():
+def fetch(url=URL):
     # A socket timeout alone does not bound total time for a slowly streaming body.
     result = queue.Queue(maxsize=1)
 
     def download():
         try:
-            with build_opener(NoRedirect()).open(URL, timeout=TIMEOUT) as response:
+            with build_opener(NoRedirect()).open(url, timeout=TIMEOUT) as response:
                 if response.status != 200:
                     raise ValueError(f"unexpected HTTP status: {response.status}")
                 raw = response.read(LIMIT + 1)
@@ -336,18 +341,18 @@ def fetch():
     return received
 
 
-def refresh(directory, transport=fetch):
-    raw, timestamp = transport()
+def refresh(directory, transport=None, *, url=URL):
+    raw, timestamp = fetch(url) if transport is None else transport()
     records = envelope(raw)
     for record in records:
         projection(record)
-    source = source_for(raw, len(records), timestamp)
+    source = source_for(raw, len(records), timestamp, url=url)
     # Stage both files first. A crash between replacements is detectable on seed.
     with tempfile.TemporaryDirectory(dir=directory) as staging:
         stage = Path(staging)
         (stage / "snapshot.geojson").write_bytes(raw)
         (stage / "SOURCE.json").write_text(json.dumps(source, indent=2) + "\n", encoding="utf-8")
-        load_snapshot(stage)
+        load_snapshot(stage, url=url)
         for name in ("snapshot.geojson", "SOURCE.json"):
             (stage / name).replace(directory / name)
     return source
@@ -377,3 +382,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

@@ -25,3 +25,18 @@ All test names are from [tests/test_pipeline.py](tests/test_pipeline.py). Run `p
 Ubuntu 26.04.1, Python 3.14.4, real PostgreSQL **17.12** from the pinned Debian image: **29 passed, 0 failed, 0 skipped**. Ruff lint and format passed. The CLI seed/replay/inspect report matched across separate processes. An explicit refresh to a temporary directory fetched a real response; the bundled extract retains its original retrieval date and bytes.
 
 The automated suite is snapshot only. Tests that change source records create temporary **fault injection** cases; they are not USGS revisions or extra observations. The refresh tests use mock transport. Database tests execute real SQL; the rollback test uses a temporary SQL constraint. Windows uses the hosted PostgreSQL 17 binaries and reports the actual version and counts in CI; no Windows result is claimed for this local run.
+
+## Event-time and backfill extension
+
+The [February response and manifest](february/SOURCE.json) identify the USGS Earthquake Catalog query retrieved **2026-12-28 at 09:26:16 UTC**, three features, raw SHA-256 and license. Credit: U.S. Geological Survey. USGS-produced data are U.S. public domain under the [USGS credit and copyright policy](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits). January's original bytes remain unchanged. This section uses the same hosted Ubuntu and Windows PostgreSQL suite.
+
+| Claim | Evidence |
+| --- | --- |
+| Preview verifies the original February snapshot without SQL or provider access. | `test_february_preview_validates_real_snapshot_without_database_or_provider` |
+| A late January backfill adds seven stored events after the three February records. Exact batch replay preserves both receipts and tables. | `test_cli_applies_late_january_after_february_and_replays` |
+| Applying a batch with the wrong query or an occurrence on the exclusive end leaves populated tables unchanged. | `test_backfill_rejects_wrong_manifest_and_utc_end_before_writes` |
+| A newer revision can move one event between UTC days and preserve the previous receipts. Null magnitude leaves the event counted but unmeasured. The correction is fault injection. | `test_report_moves_a_corrected_event_and_preserves_original_receipts` |
+| UTC grouping handles the day before the epoch and fills an empty day with zero. | `test_report_groups_negative_epoch_by_utc_floor` |
+| Explicit February refresh requests the February URL and rejects an out-of-window payload before replacing files. This test uses mock transport. | `test_refresh_checks_source_window_before_replacing_pair` |
+| Overlong report windows fail before opening PostgreSQL. | `test_report_limits_window_before_opening_database` |
+

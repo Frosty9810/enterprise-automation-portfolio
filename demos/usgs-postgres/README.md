@@ -68,3 +68,23 @@ On an empty database, the bundled batch above returned: **7 input, 7 inserted, 0
 - If a seed stops before a receipt is returned, run the same seed again. A committed batch returns its saved receipt; an uncommitted batch is rolled back and retried. The rollback test forces a real SQL constraint failure after event writes and verifies that all tables remain unchanged.
 - For quarantine, inspect the saved receipt and source values. A valid correction must arrive as a new batch. A conflict with an accepted row needs a strictly greater revision to change accepted state. A corrected item with no accepted row inserts normally. Original receipts and quarantine entries remain available.
 - To completely reset the disposable Compose database, run `docker compose down -v` and then `docker compose up -d --wait`. The first command removes the volume and its receipts. Restore the bundled snapshot and provenance together if you also want to undo a local refresh.
+
+## Event-time reporting and controlled backfill
+
+The backfill also uses a [February 2025 USGS catalog response](february/snapshot.geojson), retrieved on **2026-12-28 at 09:26:16 UTC**. The [February manifest](february/SOURCE.json) records the exact query, three features, retrieval timestamp, hash and license. Credit: U.S. Geological Survey. Both inputs are snapshots of the revisions returned at retrieval under the [USGS copyright and credits policy](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits).
+
+Start with an empty demo database using the Compose setup above. Preview needs no database. Apply verifies the named month's manifest, occurrence window and magnitude filter before calling the existing transactional loader.
+
+```bash
+python event_time.py backfill february
+python event_time.py backfill february --apply
+python event_time.py report 2025-01-01 2025-03-01
+python event_time.py backfill january --apply
+python event_time.py report 2025-01-01 2025-03-01
+python event_time.py backfill january --apply
+```
+
+The two reports show **3 and 10 current events**, respectively. The last command returns January's original batch receipt. The reporting interval is start inclusive and end exclusive, in UTC, and must span 1 to 62 days. Empty days show zero events and a null maximum. The report reads the current accepted event rows. The existing receipt records the batch's historical outcomes. A newer source revision that changes occurrence time changes which report day owns the event. The tests inject a revision to exercise that case. Querying an empty day is a count of stored events, not a claim that none occurred.
+
+Backfill runs from the committed files. To refresh a named snapshot explicitly, run `python event_time.py refresh february` or substitute `january`. A response outside the selected window fails before replacement. After interruption, use the same backfill command to verify and replay the batch. If the source files mismatch, restore the matched pair from Git or refresh; if the receipt exists, rerunning apply returns it. A fresh database needs its first applied snapshot before reporting. This is a sequential backfill demonstration on catalog snapshots.
+

@@ -447,4 +447,3 @@ def test_report_limits_window_before_opening_database(monkeypatch):
     monkeypatch.setattr(p, "connect", denied)
     with pytest.raises(ValueError, match="between 1 and 62"):
         et.daily_report(date(2025, 1, 1), date(2025, 4, 1))
-

@@ -120,26 +120,22 @@ def execute_n8n(node, n8n, directory, port, booking_id):
             check=False,
         )
         if completed.returncode:
-            raise RuntimeError(f"n8n {args[0]} exited {completed.returncode}: {completed.stdout}")
-        return completed.stdout
+            raise RuntimeError(
+                f"n8n {args[0]} exited {completed.returncode}: {completed.stdout[-4000:]}"
+            )
 
     cli("import:workflow", f"--input={path}")
-    raw = cli("execute", f"--id={workflow['id']}", "--rawOutput")
-    for location in re.finditer(r"(?m)^\{", raw):
-        try:
-            execution, _ = json.JSONDecoder().raw_decode(raw[location.start() :])
-        except json.JSONDecodeError:
-            continue
-        result = execution.get("data", {}).get("resultData") or execution.get("resultData")
-        if result is not None:
-            if result.get("error"):
-                raise RuntimeError(f"n8n reported a workflow error: {result['error']}")
-            outputs = {
-                name: result["runData"][name][0]["data"]["main"][0][0]["json"] for name in STEPS
-            }
-            assert all(report["booking_id"] == booking_id for report in outputs.values())
-            return outputs["Save local CRM receipt"]
-    raise RuntimeError("n8n did not return a workflow execution receipt")
+    cli("execute", f"--id={workflow['id']}", "--rawOutput")
+
+
+def verify_http_steps(directory):
+    # The access log is written by the coordinator, independently of CLI output.
+    content = (directory / "server.log").read_text(encoding="utf-8")
+    successful = re.findall(
+        r'"POST (/(?:enqueue|deliver)) HTTP/[\d.]+" 200 (?:-|\d+)$', content, re.MULTILINE
+    )
+    expected = list(STEPS.values())
+    assert successful == expected, f"expected native HTTP steps {expected}, got {successful}"
 
 
 def ledger_counts(db_url, booking_id):
@@ -157,7 +153,8 @@ def smoke(node, n8n, db_url, directory):
     booking_id = f"lab-n8n-{uuid4().hex}"
     held_id = f"{booking_id}-held"
     fresh_runs = 0
-    with coordinator(directory / "first-server") as port:
+    first_server = directory / "first-server"
+    with coordinator(first_server) as port:
         request(port, "/cases", {"booking_id": held_id, "agency_code": "012"})
         request(port, "/review", {"booking_id": held_id, "decision": "hold"})
         request(port, "/enqueue", {"booking_id": held_id}, accepted=(409,))
@@ -170,8 +167,7 @@ def smoke(node, n8n, db_url, directory):
 
         request(port, "/cases", {"booking_id": booking_id, "agency_code": "012"})
         request(port, "/review", {"booking_id": booking_id, "decision": "approve"})
-        first_result = execute_n8n(node, n8n, directory / "first-profile", port, booking_id)
-        fresh_runs += 1
+        execute_n8n(node, n8n, directory / "first-profile", port, booking_id)
         first = request(port, f"/cases/{booking_id}")
         source_sha256 = hashlib.sha256((HERE / "data" / "agencies.json").read_bytes()).hexdigest()
         assert first["agency_code"] == "012"
@@ -180,18 +176,20 @@ def smoke(node, n8n, db_url, directory):
         assert first["queued"] and first["delivered"] and isinstance(first["receipt"], dict)
         assert first["receipt"]["agency_code"] == "012"
         assert first["receipt"]["source_sha256"] == source_sha256
-        assert first_result["receipt"] == first["receipt"]
         assert ledger_counts(db_url, booking_id) == (1, 1)
+    verify_http_steps(first_server)
+    fresh_runs += 1
 
-    with coordinator(directory / "second-server") as port:
+    second_server = directory / "second-server"
+    with coordinator(second_server) as port:
         assert request(port, f"/cases/{booking_id}") == first
-        second_result = execute_n8n(node, n8n, directory / "second-profile", port, booking_id)
-        fresh_runs += 1
+        execute_n8n(node, n8n, directory / "second-profile", port, booking_id)
         second = request(port, f"/cases/{booking_id}")
         assert second == first
-        assert second_result["receipt"] == first["receipt"]
         outbox, receipts = ledger_counts(db_url, booking_id)
         assert (outbox, receipts) == (1, 1)
+    verify_http_steps(second_server)
+    fresh_runs += 1
 
     return {
         "booking_id": booking_id,

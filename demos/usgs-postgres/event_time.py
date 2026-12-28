@@ -6,9 +6,8 @@ from datetime import date, timedelta
 from decimal import Decimal
 from http.client import HTTPException
 
-import psycopg
-
 import pipeline as p
+import psycopg
 
 DAY_MS = 86_400_000
 EPOCH = date(1970, 1, 1)

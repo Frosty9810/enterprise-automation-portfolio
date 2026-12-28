@@ -1,0 +1,56 @@
+{
+  "id": "AgencyOnboarding1",
+  "name": "Agency onboarding local handoff",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "c783265d-bf29-46d6-8fd6-4a52fb225f4b",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "6768df59-69cc-41b5-9ffc-bdb3a81e276e",
+      "name": "Queue local handoff",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:__PORT__/enqueue",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"booking_id\":\"__BOOKING_ID__\"}",
+        "options": {"timeout": 10000}
+      }
+    },
+    {
+      "id": "5bd9a30a-2756-4079-b4d3-1a2b9bef1cc5",
+      "name": "Save local CRM receipt",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:__PORT__/deliver",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"booking_id\":\"__BOOKING_ID__\"}",
+        "options": {"timeout": 10000}
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{"node": "Queue local handoff", "type": "main", "index": 0}]]
+    },
+    "Queue local handoff": {
+      "main": [[{"node": "Save local CRM receipt", "type": "main", "index": 0}]]
+    }
+  }
+}

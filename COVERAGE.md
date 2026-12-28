@@ -199,3 +199,9 @@ The [USGS ingest demo](demos/usgs-postgres/README.md) ingests a real historical 
 [Demo and commands](demos/usgs-postgres/README.md#event-time-reporting-and-controlled-backfill) · [Claim-to-test map](demos/usgs-postgres/CLAIMS.md#event-time-and-backfill-extension)
 
 Apply the two versioned USGS catalog snapshots to one local PostgreSQL ledger, including the earlier month after the later month. Compare current UTC day totals with historical batch receipts. Source revisions engineered for tests are labeled fault injection.
+
+## Approval-gated agency onboarding
+
+[Workflow and runbook](demos/agency-onboarding/README.md) · [Evidence map](demos/agency-onboarding/CLAIMS.md)
+
+Five U.S. Treasury agency reference records establish organization identity for an explicitly simulated booking and local operator approval. Native n8n queues and delivers a PostgreSQL handoff. Replay preserves one receipt. The demo uses local evidence and effects.

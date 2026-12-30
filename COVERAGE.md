@@ -205,3 +205,9 @@ Apply the two versioned USGS catalog snapshots to one local PostgreSQL ledger, i
 [Workflow and runbook](demos/agency-onboarding/README.md) · [Evidence map](demos/agency-onboarding/CLAIMS.md)
 
 Five U.S. Treasury agency reference records establish organization identity for an explicitly simulated booking and local operator approval. Native n8n queues and delivers a PostgreSQL handoff. Replay preserves one receipt. The demo uses local evidence and effects.
+
+## Restartable LangGraph analytics
+
+[Analyst walkthrough](demos/langgraph-analytics/README.md) · [Evidence map](demos/langgraph-analytics/CLAIMS.md)
+
+A local analytics workflow routes bounded requests to read-only SQL tools for the verified January USGS catalog. A broader daily breakdown pauses for review, and PostgreSQL preserves the thread across processes. This adds testable query routing, a daily subgraph, and restartable approval to the portfolio.

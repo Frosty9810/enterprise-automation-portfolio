@@ -211,3 +211,9 @@ Five U.S. Treasury agency reference records establish organization identity for 
 [Analyst walkthrough](demos/langgraph-analytics/README.md) · [Evidence map](demos/langgraph-analytics/CLAIMS.md)
 
 A local analytics workflow routes bounded requests to read-only SQL tools for the verified January USGS catalog. A broader daily breakdown pauses for review, and PostgreSQL preserves the thread across processes. This adds testable query routing, a daily subgraph, and restartable approval to the portfolio.
+
+## Analytics Run Desk
+
+[Operator walkthrough](demos/analytics-console/README.md)
+
+Read-only React and TypeScript viewer for exported LangGraph reports. Browser checks load actual pending and approved results from a PostgreSQL checkpoint, inspect trace and totals, and verify rejection of an invalid report.

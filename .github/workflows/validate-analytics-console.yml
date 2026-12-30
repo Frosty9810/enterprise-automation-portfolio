@@ -1,0 +1,52 @@
+name: Validate analytics console
+
+on:
+  pull_request:
+    paths:
+      - "demos/analytics-console/**"
+      - "demos/langgraph-analytics/**"
+      - "demos/usgs-postgres/SOURCE.json"
+      - "demos/usgs-postgres/snapshot.geojson"
+      - ".github/workflows/validate-analytics-console.yml"
+  push:
+    branches: [main]
+    paths:
+      - "demos/analytics-console/**"
+      - ".github/workflows/validate-analytics-console.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: demos/analytics-console
+    env:
+      DATABASE_URL: postgresql://demo:demo@127.0.0.1:55434/analytics
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: "24"
+      - name: Export real workflow checkpoints
+        run: |
+          python -m pip install -r ../langgraph-analytics/requirements.txt
+          python -m ruff check capture.py
+          python -m ruff format --check capture.py
+          docker compose -f ../langgraph-analytics/compose.yaml up -d --wait
+          python capture.py
+      - name: Execute Chromium checks
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          npm test
+      - name: Remove disposable database
+        if: always()
+        run: docker compose -f ../langgraph-analytics/compose.yaml down -v
+

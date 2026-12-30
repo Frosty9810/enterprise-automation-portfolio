@@ -11,6 +11,7 @@ import pytest
 from psycopg import sql
 from psycopg.conninfo import make_conninfo
 
+# isort: split
 import analytics as a
 
 HERE = Path(__file__).resolve().parents[1]

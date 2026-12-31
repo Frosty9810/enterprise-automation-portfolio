@@ -6,8 +6,67 @@ import {JSDOM} from 'jsdom';
 import {extendedProjects,reviewBench,shelfSense,compareRuns,recommend,trainTiny} from './workbench-extended.mjs';
 import evidence from './repair-evidence.mjs';
 import {mountWorkbench} from './workbench-ui.mjs';
+import {receive} from './repair-example/candidate.mjs';
 import {createLabServer,openStore} from './server.mjs';
 const fixture=id=>structuredClone(extendedProjects.find(p=>p.id===id).fixture);
+test('frozen cases preserve distinct Unicode IDs in any order, including earlier exports', () => {
+ const input = fixture('ENG-04');
+ const ids = ['\u00e9', 'e\u0301'];
+ input.cases = input.cases.slice(0, 2).map((row, i) => ({ ...row, id: ids[i] }));
+ const current = reviewBench(input).datasetSnapshot;
+ assert.deepEqual(JSON.parse(current).map(row => row.id), [...ids].reverse());
+ // Earlier locale sorting could leave canonically equivalent strings in input order.
+ const legacy = JSON.stringify(input.cases.map(({id, output}) => ({id, output})));
+ input.cases.reverse();
+ for (const reference of [current, legacy]) {
+  input.frozenSnapshot = reference;
+  assert.equal(reviewBench(input).datasetSnapshot, current);
+  assert.equal(reviewBench(input).changed, false);
+ }
+ input.cases[0].output += ' edited';
+ assert.equal(reviewBench(input).changed, true);
+ input.frozenSnapshot = 'malformed reference';
+ assert.equal(reviewBench(input).changed, true);
+});
+
+test('a replay is paired only with a peer covering all the same cases and trials', () => {
+ const input = fixture('ENG-06');
+ let report = compareRuns(input);
+ assert.deepEqual(report.decisions.map(row => row.status), ['paired replay', 'paired replay']);
+ assert.match(report.summary, /2 paired, 0 incomplete/);
+ input.runs.pop();
+ report = compareRuns(input);
+ assert.deepEqual(report.decisions.map(row => row.status), ['incomplete', 'incomplete']);
+ assert.match(report.summary, /0 paired, 2 incomplete/);
+ input.runs = input.runs.filter(row => row.model === 'baseline-fixture');
+ report = compareRuns(input);
+ const [onlyModel] = report.decisions;
+ assert.equal(onlyModel.status, 'incomplete');
+ assert.equal(onlyModel.passed, 1);
+ assert.equal(onlyModel.expected, 2);
+ assert.match(onlyModel.reason, /two models/);
+ assert.match(report.summary, /0 paired, 1 incomplete/);
+});
+
+test('inventory replay requires nonnegative whole starting stock before processing any event', () => {
+ const events = [{id:'local', quantity:1}];
+ for (const stock of [1.5, '20', NaN, Infinity, -1, Number.MAX_SAFE_INTEGER + 1]) {
+  assert.throws(() => receive(events, stock), /Starting stock/);
+  assert.throws(() => receive([], stock), /Starting stock/);
+ }
+ assert.equal(receive(events), 19);
+ assert.equal(receive([...events, ...events], 1), 0);
+ assert.equal(receive([], 0), 0);
+ assert.throws(() => receive(events, 0), /Insufficient stock/);
+});
+
+test('published repair diagnostics keep the fixture filename, line and original failure', () => {
+ const baseline = evidence.runs[0].output;
+ assert.match(baseline, /not ok 1 - duplicate event deducts stock once/);
+ assert.match(baseline, /location: ['"]\.\/acceptance\.mjs:\d+:\d+['"]/);
+ assert.doesNotMatch(baseline, /file:\/\/\/[^\n]*acceptance\.mjs|[A-Za-z]:\\[^\n]*acceptance\.mjs/);
+});
+
 test('project deep links and hash navigation select the matching source',()=>{const dom=new JSDOM(readFileSync(new URL('./workbench.html',import.meta.url),'utf8'),{url:'http://localhost/engineering#ENG-08'}),d=dom.window.document;mountWorkbench(d);assert.match(d.getElementById('headline').textContent,/neuron/);dom.window.location.hash='ENG-05';dom.window.dispatchEvent(new dom.window.HashChangeEvent('hashchange'));assert.match(d.getElementById('headline').textContent,/source beside/);assert.match(d.getElementById('project-source').href,/workbench-extended/);dom.window.close();});
 test('recorded review is available through the local server with its separate timestamps',async()=>{const db=openStore(':memory:'),server=createLabServer(db);await new Promise(r=>server.listen(0,'127.0.0.1',r));try{const response=await fetch(`http://127.0.0.1:${server.address().port}/build-review.json`),report=await response.json();assert.equal(response.status,200);assert.ok(report.reviewedAt&&report.n8n.recordedAt);assert.equal(report.n8n.projects,27);assert.equal(report.checks.length,3);}finally{await new Promise(r=>server.close(r));db.close();}});
 test('review excludes missing labels, detects overlap and frozen-data edits',()=>{const x=fixture('ENG-04'),r=reviewBench(x);assert.equal(r.acceptanceRate,.5);x.frozenSnapshot=r.datasetSnapshot;assert.equal(reviewBench(x).changed,false);x.cases.reverse();assert.equal(reviewBench(x).changed,false);x.cases[0].output+=' changed';assert.equal(reviewBench(x).changed,true);x.trainingIds=['pack'];assert.deepEqual(reviewBench(x).overlap,['pack']);for(const c of x.cases)c.label=null;assert.equal(reviewBench(x).acceptanceRate,null);});

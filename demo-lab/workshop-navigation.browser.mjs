@@ -24,11 +24,51 @@ test('workshop links open the selected project in Chromium', async t => {
     db.close();
   });
   const base = 'http://127.0.0.1:' + server.address().port;
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH });
   t.after(() => browser.close());
   const projects = portfolioInventory().filter(row => row.collection === 'automation');
   assert.equal(projects.length, 27);
   assert.equal(new Set(projects.map(row => row.id)).size, 27);
+
+  const engineering = portfolioInventory().filter(row => row.collection === 'engineering');
+  assert.equal(engineering.length, 9);
+  for (const project of engineering) {
+    await t.test('one Back from the inventory entry for ' + project.id, async () => {
+      const page = await browser.newPage();
+      try {
+        await page.goto(base + '/projects');
+        await page.locator(`a[href="${project.href}"]`).click();
+        await expect(page.locator(`[data-project="${project.id}"]`)).toHaveAttribute('aria-pressed', 'true');
+        assert.equal(page.url(), base + project.href);
+        await page.goBack();
+        await expect(page).toHaveURL(base + '/projects');
+      } finally {
+        await page.close();
+      }
+    });
+  }
+
+  await t.test('sidebar changes support Back and Forward from query and fragment links', async () => {
+    const page = await browser.newPage();
+    try {
+      for (const original of ['/engineering?project=ENG-04', '/engineering#ENG-04']) {
+        await page.goto(base + original);
+        const initial = page.locator('[data-project="ENG-04"]');
+        const next = page.locator('[data-project="ENG-06"]');
+        await expect(initial).toHaveAttribute('aria-pressed', 'true');
+        await next.click();
+        await expect(next).toHaveAttribute('aria-pressed', 'true');
+        assert.equal(new URL(page.url()).hash, '#ENG-06');
+        await page.goBack();
+        await expect(initial).toHaveAttribute('aria-pressed', 'true');
+        assert.equal(page.url(), base + original);
+        await page.goForward();
+        await expect(next).toHaveAttribute('aria-pressed', 'true');
+      }
+    } finally {
+      await page.close();
+    }
+  });
 
   const headerLinks = [
     ['GABRIEL ACOSTA / AUTOMATION LAB', '/', 'Gabriel Acosta · Build Studio'],

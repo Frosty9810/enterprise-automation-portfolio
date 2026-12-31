@@ -1,18 +1,43 @@
 """Exercise the guards with actual PostgreSQL tools and fresh destination clusters."""
 
 import hashlib
+import json
 import unittest
 
 from drill import (
     Cluster,
     CommandFailure,
     backup,
+    is_postgres_17,
     reconcile,
     restore,
     source_snapshot,
     user_relations,
     workspace,
 )
+from fetch_snapshot import DATA, verify_csv
+
+
+class InputContractTests(unittest.TestCase):
+    def test_version_uses_server_identity_before_vendor_suffix(self):
+        for text, expected in [
+            ("postgres (PostgreSQL) 17.12", True),
+            ("postgres (PostgreSQL) 17.12 (Homebrew)", True),
+            ("postgres (PostgreSQL) 17.12 (Ubuntu 17.12-1.pgdg26.04+1)", True),
+            ("postgres (PostgreSQL) 16.4 (vendor package 17.12)", False),
+            ("pg_restore (PostgreSQL) 17.12", False),
+            ("", False),
+        ]:
+            with self.subTest(version=text):
+                self.assertEqual(is_postgres_17(text), expected)
+
+    def test_source_verifier_rejects_wrong_months_with_unchanged_csv_and_total(self):
+        data = (DATA / "events.csv").read_bytes()
+        expected = json.loads((DATA / "EXPECTED.json").read_bytes())
+        expected["month_counts"]["2025-01"] -= 1
+        expected["month_counts"]["2025-02"] += 1
+        with self.assertRaisesRegex(ValueError, "month"):
+            verify_csv(data, expected)
 
 
 class RestoreTests(unittest.TestCase):

@@ -32,6 +32,8 @@ The receipt records the server, dump and restore versions, OS, Python version, a
 
 ## Check the restored state
 
+Before starting PostgreSQL, the source verifier checks the CSV byte count, row count and digest, then groups its timestamps by UTC month in an in-memory SQLite database. One regression moves an expected observation from January to February while preserving both the CSV and the six-month total. Another checks that the version guard accepts PostgreSQL 17 with a vendor suffix and rejects a different server major.
+
 The loader maps UTC epoch milliseconds to `BIGINT`, preserves the source network and stores magnitudes as exact thousandths. Reconciliation checks the five column names, order, PostgreSQL types, nullability and primary key on `event_id`. It exports every projected field in byte-sorted event-ID order and compares the complete CSV, including the header, to the source bytes (normalizing Windows stdout line endings). On a value discrepancy the verifier reports the observation and field. Counts alone cannot detect a changed revision timestamp.
 
 | Fault in a disposable cluster | Expected result |

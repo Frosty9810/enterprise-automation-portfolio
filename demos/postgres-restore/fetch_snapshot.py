@@ -6,6 +6,8 @@ import hashlib
 import io
 import json
 import re
+import sqlite3
+from contextlib import closing
 from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -80,7 +82,43 @@ def verify_csv(data, expected):
         or count != expected["row_count"]
     ):
         raise ValueError(f"projection differs from frozen snapshot: rows={count}, sha256={digest}")
-    return {"rows": count, "csv_bytes": len(data), "csv_sha256": digest}
+
+    rows = csv.reader(io.StringIO(data.decode("utf-8"), newline=""), strict=True)
+    if next(rows, None) != COLUMNS or expected["columns"] != COLUMNS:
+        raise ValueError("snapshot column names or order differ from the frozen contract")
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.execute("""
+            CREATE TABLE events (
+                event_id TEXT PRIMARY KEY, occurred_ms INTEGER NOT NULL, updated_ms INTEGER NOT NULL,
+                source_network TEXT NOT NULL, magnitude_milli INTEGER
+            )
+        """)
+        db.executemany("INSERT INTO events VALUES (?, ?, ?, ?, NULLIF(?, ''))", rows)
+        parsed, missing = db.execute(
+            "SELECT count(*), count(*) - count(magnitude_milli) FROM events"
+        ).fetchone()
+        if parsed != count:
+            raise ValueError(f"parsed row count differs from frozen snapshot: {parsed}")
+        months = dict(
+            db.execute("""
+            SELECT strftime('%Y-%m', occurred_ms / 1000, 'unixepoch') AS utc_month, count(*)
+            FROM events GROUP BY utc_month ORDER BY utc_month
+        """)
+        )
+        networks = dict(
+            db.execute("SELECT source_network, count(*) FROM events GROUP BY source_network")
+        )
+    controls = {
+        "month_counts": months,
+        "network_counts": networks,
+        "missing_magnitude_count": missing,
+    }
+    for name, actual in controls.items():
+        if actual != expected[name]:
+            raise ValueError(
+                f"{name} differs from frozen snapshot: expected {expected[name]}, observed {actual}"
+            )
+    return {"rows": parsed, "csv_bytes": len(data), "csv_sha256": digest, **controls}
 
 
 def main():
@@ -120,5 +158,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (KeyError, OSError, ValueError) as error:
+    except (KeyError, OSError, ValueError, csv.Error, sqlite3.Error) as error:
         raise SystemExit(str(error)) from error

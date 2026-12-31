@@ -39,6 +39,10 @@ class CommandFailure(RuntimeError):
     """A PostgreSQL command returned a failure status."""
 
 
+def is_postgres_17(version_output: str) -> bool:
+    return re.match(r"postgres \(PostgreSQL\) 17\.[0-9]+\b", version_output.strip()) is not None
+
+
 def run_tool(name, *args, env, data=None):
     exe = Path(os.environ["PGBIN"]) / name if os.environ.get("PGBIN") else name
     command = [str(exe), *map(str, args)]
@@ -141,7 +145,7 @@ class Cluster:
     @contextmanager
     def running(self):
         self.directory.mkdir()
-        if not self.command("postgres", "--version").decode().split()[-1].startswith("17."):
+        if not is_postgres_17(self.command("postgres", "--version").decode()):
             raise ValueError("the drill requires PostgreSQL 17 binaries")
         password_file = self.directory / "initial-password"
         password_file.write_text(self.env["PGPASSWORD"] + "\n", encoding="utf-8")

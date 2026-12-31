@@ -1,0 +1,2 @@
+events.csv -text
+*.json text eol=lf

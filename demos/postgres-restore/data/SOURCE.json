@@ -1,0 +1,26 @@
+{
+  "dataset": "USGS Comprehensive Earthquake Catalog, US catalog earthquake events, January through June 2025 UTC",
+  "publisher": "U.S. Geological Survey",
+  "attribution": "Credit: U.S. Geological Survey. The five-column CSV is a derived projection from the US catalog.",
+  "license": "U.S. public domain for USGS-produced data",
+  "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "api_documentation": "https://earthquake.usgs.gov/fdsnws/event/1/",
+  "field_definitions": "https://earthquake.usgs.gov/data/comcat/data-eventterms.php",
+  "query_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&catalog=us&starttime=2025-01-01T00%3A00%3A00&endtime=2025-06-30T23%3A59%3A59.999&eventtype=earthquake&orderby=time-asc&limit=20000",
+  "source_generated_utc": "2026-12-31T21:37:46Z",
+  "retrieval_date_utc": "2026-12-31",
+  "raw_bytes": 9433652,
+  "raw_sha256": "74a17b76f1e16ecbb989b3ace2e948f0d5308a83c23ec7745018d93870c6f73d",
+  "feature_count": 13252,
+  "result_limit": 20000,
+  "window": "2025-01-01T00:00:00.000Z through 2025-06-30T23:59:59.999Z inclusive",
+  "source_fields": {
+    "event_id": "feature.id",
+    "occurred_ms": "properties.time, integer Unix epoch milliseconds",
+    "updated_ms": "properties.updated, integer Unix epoch milliseconds at capture",
+    "source_network": "properties.net, us for every event",
+    "magnitude_milli": "properties.mag multiplied by 1000 exactly, or empty for null"
+  },
+  "projection": "All returned features. Sort by ASCII event_id ascending. Emit header and rows as UTF-8 CSV with LF delimiters and a final LF. Magnitudes use decimal arithmetic without rounding.",
+  "revisions": "USGS may revise historical events. The full response also includes a generation timestamp. A refetch can have a different raw hash even if the canonical event projection is unchanged. EXPECTED.json identifies the frozen projection used by the restore drill."
+}

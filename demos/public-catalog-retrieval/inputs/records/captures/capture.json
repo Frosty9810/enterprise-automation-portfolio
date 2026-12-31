@@ -1,0 +1,34 @@
+{
+  "treasury.json": {
+    "url": "https://api.usaspending.gov/api/v2/references/toptier_agencies/?format=json",
+    "effective_url": "https://api.usaspending.gov/api/v2/references/toptier_agencies/?format=json",
+    "observed_at": "2026-12-31T22:19:16.328391+00:00",
+    "content_type": "application/json",
+    "bytes": 53067,
+    "sha256": "7b8ac89f6097cc7072ce17fadd03dcf58c0b763eb9cc00dac79bb54d0706cda2"
+  },
+  "census.txt": {
+    "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+    "effective_url": "https://www2.census.gov/geo/docs/reference/state.txt",
+    "observed_at": "2026-12-31T22:19:16.888882+00:00",
+    "content_type": "text/plain",
+    "bytes": 1485,
+    "sha256": "bea4e03f71a1fa0045ae732aabad11fa541e5932b071c2369bb0d325e8cba5a0"
+  },
+  "ecb-2025-01-06.csv": {
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP+JPY+USD.EUR.SP00.A?startPeriod=2025-01-06&endPeriod=2025-01-06&format=csvdata&detail=dataonly",
+    "effective_url": "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP+JPY+USD.EUR.SP00.A?startPeriod=2025-01-06&endPeriod=2025-01-06&format=csvdata&detail=dataonly",
+    "observed_at": "2026-12-31T22:19:20.079005+00:00",
+    "content_type": "text/csv",
+    "bytes": 248,
+    "sha256": "44e2ed4c4450740be14c124a5eb2d4a57e5c9fbc829e45e0f7a3d33fb5507e77"
+  },
+  "ecb-2025-06-30.csv": {
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP+JPY+USD.EUR.SP00.A?startPeriod=2025-06-30&endPeriod=2025-06-30&format=csvdata&detail=dataonly",
+    "effective_url": "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP+JPY+USD.EUR.SP00.A?startPeriod=2025-06-30&endPeriod=2025-06-30&format=csvdata&detail=dataonly",
+    "observed_at": "2026-12-31T22:19:23.875666+00:00",
+    "content_type": "text/csv",
+    "bytes": 246,
+    "sha256": "7391585157761e63c3c0b50c0460af819d7fa9f0e2208f087fb254e64104a840"
+  }
+}

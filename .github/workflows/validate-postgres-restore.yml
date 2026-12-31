@@ -1,0 +1,48 @@
+name: Validate PostgreSQL backup restore
+
+on:
+  pull_request:
+    paths:
+      - 'demos/postgres-restore/**'
+      - '.github/workflows/validate-postgres-restore.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'demos/postgres-restore/**'
+      - '.github/workflows/validate-postgres-restore.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  restore:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: demos/postgres-restore
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14'
+      - name: Locate or install PostgreSQL 17 on Ubuntu
+        if: runner.os == 'Linux'
+        run: |
+          if [[ ! -x /usr/lib/postgresql/17/bin/pg_ctl ]]; then
+            sudo apt-get update -qq
+            sudo apt-get install --yes postgresql-common
+            sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+            sudo apt-get install --yes postgresql-17
+          fi
+          echo "PGBIN=/usr/lib/postgresql/17/bin" >> "$GITHUB_ENV"
+      - name: Verify the pinned CSV
+        run: python fetch_snapshot.py
+      - name: Measure backup, restore and full reconciliation
+        run: python drill.py
+      - name: Check transactional rollback, drift and destination guards
+        run: python -m unittest -v test_drill

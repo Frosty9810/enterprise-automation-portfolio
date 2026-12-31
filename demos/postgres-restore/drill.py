@@ -6,6 +6,7 @@ import io
 import json
 import os
 import platform
+import re
 import secrets
 import shutil
 import socket
@@ -51,8 +52,23 @@ def run_tool(name, *args, env, data=None):
 
 @contextmanager
 def workspace():
-    directory = Path(tempfile.mkdtemp(prefix="portfolio-pg-restore-"))
+    parent = os.environ.get("RUNNER_TEMP") if os.name == "nt" else None
+    directory = Path(tempfile.mkdtemp(prefix="portfolio-pg-restore-", dir=parent))
     try:
+        if os.name == "nt":
+            # initdb drops the Administrators SID. Give its user a direct, inheritable grant.
+            identity = subprocess.run(
+                ["whoami.exe", "/user", "/fo", "csv", "/nh"],
+                check=True, capture_output=True, timeout=15,
+            )
+            [(_name, sid)] = csv.reader(identity.stdout.decode(errors="replace").splitlines())
+            if not re.fullmatch(r"S-1-\d+(?:-\d+)+", sid):
+                raise RuntimeError("could not resolve the current Windows user SID")
+            subprocess.run(
+                ["icacls.exe", str(directory), "/inheritance:r", "/grant:r",
+                 f"*{sid}:(OI)(CI)M", "*S-1-5-18:(OI)(CI)F"],
+                check=True, capture_output=True, timeout=15,
+            )
         yield directory
     finally:
         if any(directory.glob("*/pgdata/postmaster.pid")):

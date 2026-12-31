@@ -19,6 +19,8 @@ In PowerShell, set `$env:PGBIN` to your installation's `bin` directory. The two 
 
 ## Interpret the JSON receipt
 
+On Windows, the drill grants the invoking account access to its new scratch directory by SID so `initdb` can use its restricted process token. Hosted Windows runs place this directory under `RUNNER_TEMP`.
+
 | Measurement | Starts | Ends |
 | --- | --- | --- |
 | `dump_seconds` | Immediately before `pg_dump --format=custom` | The dump tool exits successfully |

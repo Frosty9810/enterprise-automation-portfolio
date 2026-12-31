@@ -1,0 +1,3 @@
+before.csv -text
+after.csv -text
+*.json text eol=lf

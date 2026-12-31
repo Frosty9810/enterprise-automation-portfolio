@@ -1,0 +1,65 @@
+name: Validate public catalog evidence
+
+on:
+  pull_request:
+    paths:
+      - 'demos/public-catalog-retrieval/**'
+      - 'demos/postgres-restore/*.py'
+      - 'demo-lab/flagship-decisions.mjs'
+      - 'demo-lab/engineering-evals.mjs'
+      - 'demo-lab/support-*'
+      - '.github/workflows/validate-public-catalog.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'demos/public-catalog-retrieval/**'
+      - 'demos/postgres-restore/*.py'
+      - 'demo-lab/flagship-decisions.mjs'
+      - 'demo-lab/engineering-evals.mjs'
+      - 'demo-lab/support-*'
+      - '.github/workflows/validate-public-catalog.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.14.0'
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14'
+      - name: Reconstruct both frozen corpora
+        run: |
+          python -B demos/public-catalog-retrieval/inputs/usgs/verify.py
+          python -B demos/public-catalog-retrieval/inputs/records/verify.py
+      - name: Exercise the original support policies and evaluation contracts
+        run: node --test demo-lab/support-evaluation.test.mjs demo-lab/support-intent-policy.test.mjs demos/public-catalog-retrieval/evaluation.test.mjs demos/public-catalog-retrieval/provenance.test.mjs
+      - name: Reproduce the committed case decisions
+        run: node demos/public-catalog-retrieval/evaluate.mjs --verify
+      - name: Recalculate the results independently and exercise the audit controls
+        working-directory: demos/public-catalog-retrieval
+        run: |
+          python -B -m unittest discover -s audit -p "test_*.py"
+          python -B audit/independent_score.py scorecard.json
+      - name: Locate or install PostgreSQL 17 on Ubuntu
+        if: runner.os == 'Linux'
+        run: |
+          if [[ ! -x /usr/lib/postgresql/17/bin/pg_ctl ]]; then
+            sudo apt-get update -qq
+            sudo apt-get install --yes postgresql-common
+            sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+            sudo apt-get install --yes postgresql-17
+          fi
+          echo "PGBIN=/usr/lib/postgresql/17/bin" >> "$GITHUB_ENV"
+      - name: Restore and challenge all three record tables
+        run: python -B demos/public-catalog-retrieval/record_restore.py

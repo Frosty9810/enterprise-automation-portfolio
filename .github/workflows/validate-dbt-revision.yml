@@ -1,0 +1,42 @@
+name: Validate published dbt correction
+
+on:
+  pull_request:
+    paths:
+      - 'demos/dbt-analytics/published-revision/**'
+      - 'demos/dbt-analytics/profiles.yml'
+      - 'demos/dbt-analytics/requirements.txt'
+      - '.github/workflows/validate-dbt-revision.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'demos/dbt-analytics/published-revision/**'
+      - 'demos/dbt-analytics/profiles.yml'
+      - 'demos/dbt-analytics/requirements.txt'
+      - '.github/workflows/validate-dbt-revision.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: demos/dbt-analytics/published-revision
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          version: '0.10.8'
+          enable-cache: false
+      - run: uv python install 3.12.13
+      - run: uv venv --managed-python --python 3.12.13 .venv
+      - run: uv pip sync --python .venv ../requirements.txt
+      - run: uv run --no-project --python .venv python -m unittest -v test_release
+      - run: uv run --no-project --python .venv python verify.py

@@ -1,0 +1,108 @@
+{
+  "frozen_at": "2026-12-31T21:13:42Z",
+  "scope": "Basel-Stadt, March 28–31, 2020 inclusive. Last observation in each observed ISO week fragment. Reference values transcribed before dbt execution.",
+  "before": {
+    "observations": [
+      {
+        "canton": "BS",
+        "observed_on": "2020-03-28",
+        "cumulative_cases": 573
+      },
+      {
+        "canton": "BS",
+        "observed_on": "2020-03-29",
+        "cumulative_cases": 609
+      },
+      {
+        "canton": "BS",
+        "observed_on": "2020-03-30",
+        "cumulative_cases": 621
+      },
+      {
+        "canton": "BS",
+        "observed_on": "2020-03-31",
+        "cumulative_cases": 628
+      }
+    ],
+    "weeks": [
+      {
+        "canton": "BS",
+        "week_start": "2020-03-23",
+        "last_observed_on": "2020-03-29",
+        "observation_count": 2,
+        "closing_cases": 609
+      },
+      {
+        "canton": "BS",
+        "week_start": "2020-03-30",
+        "last_observed_on": "2020-03-31",
+        "observation_count": 2,
+        "closing_cases": 628
+      }
+    ]
+  },
+  "after": {
+    "observations": [
+      {
+        "canton": "BS",
+        "observed_on": "2020-03-28",
+        "cumulative_cases": 573
+      },
+      {
+        "canton": "BS",
+        "observed_on": "2020-03-29",
+        "cumulative_cases": 609
+      },
+      {
+        "canton": "BS",
+        "observed_on": "2020-03-30",
+        "cumulative_cases": 621
+      },
+      {
+        "canton": "BS",
+        "observed_on": "2020-03-31",
+        "cumulative_cases": 657
+      }
+    ],
+    "weeks": [
+      {
+        "canton": "BS",
+        "week_start": "2020-03-23",
+        "last_observed_on": "2020-03-29",
+        "observation_count": 2,
+        "closing_cases": 609
+      },
+      {
+        "canton": "BS",
+        "week_start": "2020-03-30",
+        "last_observed_on": "2020-03-31",
+        "observation_count": 2,
+        "closing_cases": 657
+      }
+    ]
+  },
+  "changes": {
+    "observations": [
+      {
+        "canton": "BS",
+        "observed_on": "2020-03-31",
+        "from": 628,
+        "to": 657,
+        "delta": 29
+      }
+    ],
+    "weeks": [
+      {
+        "canton": "BS",
+        "week_start": "2020-03-30",
+        "from": 628,
+        "to": 657,
+        "delta": 29
+      }
+    ],
+    "unchanged_observations": 3,
+    "unchanged_weeks": 1,
+    "new_observations": 0,
+    "removed_observations": 0
+  }
+}

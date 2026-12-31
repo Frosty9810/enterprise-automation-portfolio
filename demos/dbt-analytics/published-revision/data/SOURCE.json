@@ -1,0 +1,46 @@
+{
+  "dataset": "Basel-Stadt daily reported cumulative confirmed counts",
+  "credit": "Health Department of the Canton of Basel-Stadt and Open Data Basel-Stadt, distributed in the openZH Swiss cantonal COVID-19 collection.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_blob": "2f244ac814036ecd9ba9f69782e89ce6b1dca9eb",
+  "retrieved_at": "2026-12-31T21:13:42Z",
+  "publisher_metadata": "https://data.bs.ch/explore/dataset/100073/information/",
+  "repository_metadata": "https://github.com/openZH/covid_19/blob/0942c67f01f4ddb2f55ae6d8a65acd83d8b0d764/README.md",
+  "correction_commit": "https://github.com/openZH/covid_19/commit/0942c67f01f4ddb2f55ae6d8a65acd83d8b0d764",
+  "corrected_release_parent": "69f2186f5b82d8b262c34d78c70c6e244a98d48a",
+  "correction_notice": "https://www.bs.ch/medienmitteilungen/gd/2020-tagesbulletin-coronavirus-691-bestaetigte-faelle-im-kanton-basel-stadt",
+  "correction_reason": "The April 1 bulletin identifies 29 late laboratory notifications. The published CSV corrects March 31 from 628 to 657 and adds April 1.",
+  "selection": {
+    "canton": "BS",
+    "start_inclusive": "2020-03-28",
+    "end_inclusive": "2020-03-31",
+    "measure": "ncumul_conf",
+    "grouping": "ISO week starting Monday, using the last observed cumulative count in the selected window."
+  },
+  "modifications": "The two CSV files preserve the original Git blob bytes, including their different final newline conventions. Analytic outputs select four dates and three fields and derive weekly closing observations. The April 1 observation is outside the fixed comparison window.",
+  "releases": {
+    "before": {
+      "filename": "before.csv",
+      "commit": "69f2186f5b82d8b262c34d78c70c6e244a98d48a",
+      "committed_at": "2020-04-01T10:00:53Z",
+      "raw_url": "https://raw.githubusercontent.com/openZH/covid_19/69f2186f5b82d8b262c34d78c70c6e244a98d48a/fallzahlen_kanton_total_csv/COVID19_Fallzahlen_Kanton_BS_total.csv",
+      "git_blob": "316bde16830355a3c4a480eaae4fab557373a8bc",
+      "sha256": "8fc060fe7d47b0619f06673553a39b15796df06976a4a3ef4f9323aa8e92d65a",
+      "bytes": 4930,
+      "records": 33,
+      "license_url": "https://github.com/openZH/covid_19/blob/69f2186f5b82d8b262c34d78c70c6e244a98d48a/LICENSE"
+    },
+    "after": {
+      "filename": "after.csv",
+      "commit": "0942c67f01f4ddb2f55ae6d8a65acd83d8b0d764",
+      "committed_at": "2020-04-01T10:28:04Z",
+      "raw_url": "https://raw.githubusercontent.com/openZH/covid_19/0942c67f01f4ddb2f55ae6d8a65acd83d8b0d764/fallzahlen_kanton_total_csv/COVID19_Fallzahlen_Kanton_BS_total.csv",
+      "git_blob": "d2c81e197b6f2594d576567a8d6ef9e72a395fbf",
+      "sha256": "1f720c7e5a438f82e15c7224a97750075995cd2e3e6be2263eb41acf31a4e226",
+      "bytes": 5209,
+      "records": 34,
+      "license_url": "https://github.com/openZH/covid_19/blob/0942c67f01f4ddb2f55ae6d8a65acd83d8b0d764/LICENSE"
+    }
+  }
+}

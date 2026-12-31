@@ -30,6 +30,7 @@ import { portfolioInventory } from './project-inventory.mjs';
 import { atlasGraph } from './atlasgraph-core.mjs';
 import { atlasMarkdown } from './atlasgraph-markdown.mjs';
 import { trustGate } from './trustgate-core.mjs';
+import { crmHandoffFunnel } from './crm-handoff-funnel.mjs';
 import { createGtmAgent, isGtmCommand } from './gtm-agent.mjs';
 import { getTrustGateChallengeCatalog, runTrustGateChallenge } from './trustgate-challenge.mjs';
 import { chronosRank } from './chronosrank-core.mjs';
@@ -159,6 +160,7 @@ export function createLabServer(db = openStore(), executeWorkflow = runN8n) {
   const research = atlasGraph(db);
   const markdown = atlasMarkdown(db);
   const gateway = trustGate(db);
+  const crmFunnel = crmHandoffFunnel(db);
   const gtm = createGtmAgent(gateway);
   const memory = chronosRank(db);
   const dock = dockside(db);
@@ -279,7 +281,7 @@ export function createLabServer(db = openStore(), executeWorkflow = runN8n) {
       if (url.pathname === '/flagships') {
         response.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"});return response.end(readFileSync(join(directory,'flagships.html')));
       }
-      if (['/flagships.css','/flagships-ui.mjs'].includes(url.pathname)) {
+      if (['/flagships.css','/flagships-ui.mjs','/crm-duplicate-fixture.mjs'].includes(url.pathname)) {
         response.writeHead(200,{'Content-Type':url.pathname.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'});return response.end(readFileSync(join(directory,url.pathname.slice(1))));
       }
       if (url.pathname === '/api/salesforce/config') return send(response,200,{scenarios:salesforceScenarios,scope:salesforceScope});
@@ -412,6 +414,15 @@ export function createLabServer(db = openStore(), executeWorkflow = runN8n) {
     if (request.headers['x-demo-client'] !== 'local-showcase') return send(response, 403, { error: 'Demo client header required' });
     try {
       const body = await readBody(request);
+      if (url.pathname === '/api/crm-funnel/ingest' || url.pathname === '/api/crm-funnel/report') {
+        const ingest = url.pathname.endsWith('/ingest');
+        const field = ingest ? 'events' : 'asOf';
+        if (!body || Array.isArray(body) || Object.keys(body).length !== 1 || !Object.hasOwn(body, field)) {
+          return send(response, 400, { error: 'Supply exactly: ' + field });
+        }
+        const result = ingest ? crmFunnel.ingest(body.events) : crmFunnel.report(body.asOf);
+        return send(response, 200, result);
+      }
       if (url.pathname.startsWith('/api/gtm/')) {
         const operation = url.pathname.slice('/api/gtm/'.length);
         if (!['plan', 'review', 'execute', 'inspect'].includes(operation)) {

@@ -1,2 +1,15 @@
 # These sources are hashed byte-for-byte by the recorded repair evidence.
 /demo-lab/repair-example/*.mjs text eol=lf
+
+# reports/billing-recovery.json identifies these exact source bytes.
+/demo-lab/billing/event.json text eol=lf
+/demo-lab/billing/intake.json text eol=lf
+/demo-lab/billing/metrics.sql text eol=lf
+/demo-lab/billing/procedures.json text eol=lf
+/demo-lab/billing/receiver.mjs text eol=lf
+/demo-lab/billing/recovery.py text eol=lf
+/demo-lab/billing/requirements.txt text eol=lf
+/demo-lab/billing/service.py text eol=lf
+/demo-lab/billing/smoke.py text eol=lf
+/demo-lab/billing/test_recovery.py text eol=lf
+/demo-lab/salesforce-core.mjs text eol=lf

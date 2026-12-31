@@ -7,6 +7,9 @@ reviews:
         FastAPI, LangChain, LlamaIndex, LangGraph, n8n webhook receiver,
         SQL query/migration, GraphQL schema/resolver, Salesforce REST/Bulk API.
         Missing coverage = CRITICAL.
+        For demos/public-catalog-retrieval/ only, check this coverage at the demo
+        level. Its record_restore.py is the runnable PostgreSQL example; capture
+        scripts, verifiers, audit modules, and tests need no standalone example.
     - path: "**/*.ts"
       instructions: |
         Verify TypeScript files include n8n node definitions, GraphQL clients,

@@ -1,5 +1,6 @@
 """Exercise both refresh commands without making network requests."""
 
+import errno
 import importlib.util
 import io
 import json
@@ -70,6 +71,37 @@ class CaptureTests(unittest.TestCase):
             self.capture_records()
         self.assertEqual(
             set(json.loads((self.destination / "capture.json").read_bytes())), set(records.QUERIES)
+        )
+
+    def test_partial_marker_write_is_rolled_back_and_capture_can_retry(self):
+        original_open = Path.open
+        marker = self.destination / "capture.json"
+        writes = 0
+
+        class InterruptedFile(io.FileIO):
+            def write(self, data):
+                nonlocal writes
+                writes += 1
+                if writes == 1:
+                    return super().write(data[:1])
+                if writes == 2:
+                    raise OSError(errno.ENOSPC, "simulated full disk")
+                return super().write(data)
+
+        def open_with_interruption(path, mode="r", buffering=-1, **kwargs):
+            if path == marker and mode == "xb":
+                raw = InterruptedFile(path, mode)
+                return raw if buffering == 0 else io.BufferedWriter(raw)
+            return original_open(path, mode, buffering=buffering, **kwargs)
+
+        with patch.object(records.subprocess, "run", self.offline_record):
+            with patch.object(Path, "open", open_with_interruption), self.assertRaises(OSError) as raised:
+                self.capture_records()
+            self.assertEqual(raised.exception.errno, errno.ENOSPC)
+            self.assertFalse(self.destination.exists())
+            self.capture_records()
+        self.assertEqual(
+            set(json.loads(marker.read_bytes())), set(records.QUERIES)
         )
 
     def test_failed_usgs_capture_cleans_owned_workspace_and_retries(self):

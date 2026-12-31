@@ -47,8 +47,8 @@ def example():
             {
                 **deepcopy(label),
                 "methods": {
-                    "f03": {**result, "ranked_ids": None},
-                    "bm25": {**result, "ranked_ids": ranks},
+                    "f03": {**deepcopy(result), "ranked_ids": None},
+                    "bm25": {**deepcopy(result), "ranked_ids": ranks},
                 },
             }
         )
@@ -101,9 +101,12 @@ class ScoreAudit(unittest.TestCase):
             self.audit()
 
     def test_edited_quote_with_frozen_hash_fails(self):
-        self.result["cases"][0]["methods"]["f03"]["citation"]["quote"] += "."
-        with self.assertRaisesRegex(ValueError, "changed citation text"):
-            self.audit()
+        for method in ("f03", "bm25"):
+            with self.subTest(method=method):
+                corpus, labels, result = example()
+                result["cases"][0]["methods"][method]["citation"]["quote"] += "."
+                with self.assertRaisesRegex(ValueError, "changed citation text"):
+                    score(corpus, labels, result)
 
     def test_changed_source_with_stale_citation_fails(self):
         self.corpus["passages"][1]["text"] += "."
@@ -112,9 +115,12 @@ class ScoreAudit(unittest.TestCase):
             self.audit()
 
     def test_borrowed_link_fails(self):
-        self.result["cases"][0]["methods"]["bm25"]["citation"]["url"] = "https://example.org/#c"
-        with self.assertRaisesRegex(ValueError, "changed citation URL"):
-            self.audit()
+        for method in ("f03", "bm25"):
+            with self.subTest(method=method):
+                corpus, labels, result = example()
+                result["cases"][0]["methods"][method]["citation"]["url"] = "https://example.org/#c"
+                with self.assertRaisesRegex(ValueError, "changed citation URL"):
+                    score(corpus, labels, result)
 
     def test_duplicate_top_three_cannot_inflate_recall(self):
         self.result["cases"][0]["methods"]["bm25"]["ranked_ids"] = ["b", "b"]

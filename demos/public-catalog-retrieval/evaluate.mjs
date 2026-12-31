@@ -1,4 +1,4 @@
-import { closeSync, openSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { closeSync, fstatSync, lstatSync, openSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
@@ -114,9 +114,25 @@ export function writeNewFiles(files) {
     }
     for (const entry of opened) writeFileSync(entry.fd, entry.value);
   } catch (error) {
-    for (const entry of opened) {
-      closeSync(entry.fd);
-      unlinkSync(entry.destination);
+    const cleanupErrors = [];
+    for (const { destination, fd } of opened) {
+      try {
+        // Keep the descriptor open so the original file's identity cannot be reused.
+        const original = fstatSync(fd, { bigint: true });
+        const current = lstatSync(destination, { bigint: true });
+        if (current.dev === original.dev && current.ino === original.ino) unlinkSync(destination);
+      } catch (cleanupError) {
+        if (cleanupError.code !== 'ENOENT') cleanupErrors.push(cleanupError);
+      } finally {
+        try {
+          closeSync(fd);
+        } catch (closeError) {
+          cleanupErrors.push(closeError);
+        }
+      }
+    }
+    if (cleanupErrors.length) {
+      throw new AggregateError([error, ...cleanupErrors], 'Receipt publication and rollback failed');
     }
     throw error;
   }

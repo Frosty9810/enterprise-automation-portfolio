@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -129,4 +129,26 @@ test('an occupied timing path preserves existing evidence and leaves no partial 
   assert.throws(() => writeNewFiles([[scorecard, 'score'], [timing, 'new timing']]), /EEXIST/);
   assert.equal(existsSync(scorecard), false);
   assert.equal(readFileSync(timing, 'utf8'), 'old timing');
+});
+
+test('receipt rollback preserves a replacement and removes other owned outputs', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'catalog-receipts-'));
+  t.after(() => rmSync(dir, { recursive: true }));
+  const scorecard = join(dir, 'scorecard.json');
+  const extra = join(dir, 'extra.json');
+  const timing = join(dir, 'times.json');
+  writeFileSync(timing, 'old timing');
+
+  function* destinations() {
+    yield [scorecard, 'score'];
+    yield [extra, 'extra'];
+    renameSync(scorecard, join(dir, 'moved.json'));
+    writeFileSync(scorecard, 'replacement');
+    yield [timing, 'new timing'];
+  }
+
+  assert.throws(() => writeNewFiles(destinations()), { code: 'EEXIST' });
+  assert.equal(readFileSync(scorecard, 'utf8'), 'replacement');
+  assert.equal(readFileSync(timing, 'utf8'), 'old timing');
+  assert.equal(existsSync(extra), false);
 });

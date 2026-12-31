@@ -35,6 +35,13 @@ flowchart LR
 
 **Should a missing Salesforce Account be recreated?** A Treasury agency appears in an earlier Account export and disappears from the next one. The preview flags the disappearance for review. The Treasury records are real and both CRM exports are synthetic. [Reconciliation walkthrough](demos/salesforce-reconciliation/README.md) · [Decision tests](demos/salesforce-reconciliation/test_preview.py)
 
+### Reproduce a recovery with public data
+
+| Interview question | Run the example | Check the result |
+| --- | --- | --- |
+| Can a historical report survive a schema upgrade? | [Resume the PostgreSQL backfill](demos/usgs-postgres/README.md) after the first seven USGS earthquakes. | [Verify with SQLite](demos/usgs-postgres/verify_sqlite.py). All ten published observations, revisions and significance scores must agree with the frozen GeoJSON. |
+| What happens if an agency import stops halfway or a stored name changes? | [Recover the MongoDB directory](demos/mongodb/README.md#treasury-agency-directory) built from five USAspending agency records. | [Run the recovery tests](demos/mongodb/test_treasury_directory.py). A failure after two inserts leaves three to recover. A changed document blocks the import and appears in the reconciliation report. |
+
 **[Complete project inventory and missing work](PROJECT-INVENTORY.md)** — open the local `/projects` page to search all 73 named entries: 27 automation demos, 20 life/data tools, nine engineering prototypes, twelve-system views and five research tracks. The collections share components; all five research entries have partial local builds. The unified catalog, all five partial research builds and PM-01 maintenance operations are integrated into main; the wider blueprints remain unfinished.
 
 **[CON-01 compliance and change-order ledger](demo-lab/CONSTRUCTION.md)** - open `http://127.0.0.1:5680/construction?project=CON-01` for supplied synthetic document provenance, expiry/readiness holds, independent version-bound change reviews and actual local budget commitments. No PDF parsing, issuer verification, payment or authority to start site work is claimed. The full industry flagship remains partial.

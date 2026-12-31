@@ -4,6 +4,8 @@ A complete local Salesforce-focused flagship: lead assignment, opportunity follo
 
 This is a working local reconstruction, not an integration with a Salesforce org. No client records, credentials, hosted CRM writes, live API success or production outcome are implied.
 
+The [n8n integration workshop](SALESFORCE-INTEGRATION-WORKSHOP.md) prepares three local proposals, verifies event replay, and maps the demo to Salesforce sandbox acceptance.
+
 ## Business workflows
 
 | Object | Triggering evidence | Proposed update | Explicit boundary |
@@ -22,12 +24,22 @@ Each proposal reads its record from the local store. Input events cannot provide
 4. On another fresh run, simulate an operator change after approval. The existing review cannot overwrite the new record; reevaluate current evidence.
 5. Explore missing consent, denied field permission and stale event evidence. They hold updates. Inspect the current source and receipt hashes.
 
+## Operator queue
+
+The control room now groups each saved decision by its suggested next action. Inspect a row to load its original proposal and history. A pending proposal needs review, a reviewed proposal can be applied, and a confirmed pre-write failure can be retried within the two-attempt cap. Lost acknowledgements require reconciliation. Changed evidence and policy holds call for reevaluation or investigation.
+
+The queue includes completed history and shows attempts and local effect counts. It summarizes only the selected synthetic run. These are workflow counts, with no inferred pipeline value or revenue forecast.
+
+Inspecting an old proposal cannot reenable review or apply when the queue calls for reevaluation. A fresh evaluation clears the acknowledgement, so the operator must inspect the new fields. Refreshed policy drift also holds reconciliation, completed replay and export. Completed receipts remain available for harmless replay and historical export after later record edits when their policy is still current. The server independently checks these boundaries on each request; the queue is not authorization.
+
 ## Salesforce foundations and deliberate differences
 
 - [CDC change-event structure](https://developer.salesforce.com/docs/platform/change-data-capture/guide/cdc-message-structure.html): real CDC uses ChangeEventHeader and decoded record fields. This lab uses a small normalized synthetic envelope with org, transaction key, sequence and record identity; it does not decode Avro, handle gap/overflow events or subscribe to Pub/Sub.
 - [Event durability](https://developer.salesforce.com/docs/platform/pub-sub-api/guide/event-message-durability.html): replay IDs are opaque stream positions, not business identities. This demonstration stores the supplied position without arithmetic and deduplicates by org/transaction/sequence/object/record. Duplicate receipts never advance the cursor. This is local consumer behavior, not verified Salesforce subscription acceptance. Real retained events have a limited retention window; production recovery needs a resynchronization path.
 - [Conditional REST requests](https://developer.salesforce.com/docs/platform/api-rest/guide/intro-rest-conditional-requests.html): a live adapter must protect updates against intervening changes using supported conditional requests and handle failed preconditions. The local integer revision models that intent; it is not a Salesforce field, ETag or claim about real REST behavior. Account-specific ETags should not be assumed for Lead, Opportunity or Case.
 - Reviewer profiles demonstrate least privilege and field-write checks. They are server-side local fixtures, not authenticated Salesforce users, OAuth scopes, CRUD/FLS enforcement or production authorization. Live Describe metadata and authenticated user permissions must replace these fixtures.
+
+The [Python operator](SALESFORCE-PYTHON-OPERATOR.md) provides a repeatable local proposal and recovery client with explicit scripted approval.
 
 ## Run and verify
 

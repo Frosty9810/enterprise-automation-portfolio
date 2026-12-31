@@ -7,7 +7,6 @@ import io
 import json
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parent
 AGENCIES = ("012", "068", "069", "089", "097")
 AREAS = ("02", "06", "11", "15", "72", "78")
@@ -35,8 +34,13 @@ def read_sources(folder):
 
 def card(key, title, source, url, locator, text):
     return {
-        "id": key, "title": title, "source": source, "url": url,
-        "locator": locator, "text": text, "sha256": sha(text.encode("utf-8")),
+        "id": key,
+        "title": title,
+        "source": source,
+        "url": url,
+        "locator": locator,
+        "text": text,
+        "sha256": sha(text.encode("utf-8")),
     }
 
 
@@ -58,17 +62,31 @@ def project(folder):
     cards = []
     for row in select(json.loads(data["treasury.json"])["results"], "toptier_code", AGENCIES):
         code, name, abbr = row["toptier_code"], row["agency_name"], row["abbreviation"]
-        cards.append(card(f"treasury.{code}", name, "treasury", meta["treasury.json"]["url"],
-                          f"results[toptier_code={code}]",
-                          f"The USAspending top-tier agency code for {name} is {code}. "
-                          f"The agency abbreviation is {abbr}."))
+        cards.append(
+            card(
+                f"treasury.{code}",
+                name,
+                "treasury",
+                meta["treasury.json"]["url"],
+                f"results[toptier_code={code}]",
+                f"The USAspending top-tier agency code for {name} is {code}. "
+                f"The agency abbreviation is {abbr}.",
+            )
+        )
     areas = csv.DictReader(io.StringIO(data["census.txt"].decode("utf-8")), delimiter="|")
     for row in select(areas, "STATE", AREAS):
         code, abbr, name, ns = (row[k] for k in ("STATE", "STUSAB", "STATE_NAME", "STATENS"))
-        cards.append(card(f"census.{code}", name, "census", meta["census.txt"]["url"],
-                          f"row[STATE={code}]",
-                          f"The Census state or state-equivalent record for {name} has "
-                          f"FIPS code {code}, postal abbreviation {abbr}, and GNIS identifier {ns}."))
+        cards.append(
+            card(
+                f"census.{code}",
+                name,
+                "census",
+                meta["census.txt"]["url"],
+                f"row[STATE={code}]",
+                f"The Census state or state-equivalent record for {name} has "
+                f"FIPS code {code}, postal abbreviation {abbr}, and GNIS identifier {ns}.",
+            )
+        )
     for day in DATES:
         name = f"ecb-{day}.csv"
         rates = list(csv.DictReader(io.StringIO(data[name].decode("utf-8"))))
@@ -77,13 +95,26 @@ def project(folder):
         for row in select(rates, "CURRENCY", CURRENCIES):
             currency, rate = row["CURRENCY"], row["OBS_VALUE"]
             series = f"EXR.D.{currency}.EUR.SP00.A"
-            if (row["KEY"], row["FREQ"], row["CURRENCY_DENOM"], row["EXR_TYPE"],
-                row["EXR_SUFFIX"], row["TIME_PERIOD"]) != (series, "D", "EUR", "SP00", "A", day):
+            if (
+                row["KEY"],
+                row["FREQ"],
+                row["CURRENCY_DENOM"],
+                row["EXR_TYPE"],
+                row["EXR_SUFFIX"],
+                row["TIME_PERIOD"],
+            ) != (series, "D", "EUR", "SP00", "A", day):
                 raise ValueError(f"unexpected observation identity: {row}")
-            cards.append(card(f"ecb.{currency}.{day}", f"{currency} per EUR on {day}", "ecb",
-                              meta[name]["url"], f"row[KEY={series},TIME_PERIOD={day}]",
-                              f"On {day} the ECB daily reference exchange rate was {rate} "
-                              f"{CURRENCIES[currency]} ({currency}) per euro (EUR)."))
+            cards.append(
+                card(
+                    f"ecb.{currency}.{day}",
+                    f"{currency} per EUR on {day}",
+                    "ecb",
+                    meta[name]["url"],
+                    f"row[KEY={series},TIME_PERIOD={day}]",
+                    f"On {day} the ECB daily reference exchange rate was {rate} "
+                    f"{CURRENCIES[currency]} ({currency}) per euro (EUR).",
+                )
+            )
     return {"version": "three-publisher-public-records-v1", "passages": cards}
 
 

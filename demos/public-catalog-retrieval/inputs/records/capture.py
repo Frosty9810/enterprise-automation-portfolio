@@ -8,7 +8,6 @@ import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
-
 TREASURY = "https://api.usaspending.gov/api/v2/references/toptier_agencies/?format=json"
 CENSUS = "https://www2.census.gov/geo/docs/reference/state.txt"
 ECB = "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP+JPY+USD.EUR.SP00.A"
@@ -36,11 +35,32 @@ def main():
         for name, url in QUERIES.items():
             path = staged / name
             result = subprocess.run(
-                ["curl", "--fail", "--silent", "--show-error", "--location", "--proto", "=https",
-                 "--proto-redir", "=https", "--max-time", "45", "--max-filesize", "1000000",
-                 "--header", "Accept-Encoding: identity", "--output", str(path),
-                 "--write-out", "%{url_effective}\\n%{content_type}", url],
-                check=True, stdout=subprocess.PIPE, text=True, timeout=50,
+                [
+                    "curl",
+                    "--fail",
+                    "--silent",
+                    "--show-error",
+                    "--location",
+                    "--proto",
+                    "=https",
+                    "--proto-redir",
+                    "=https",
+                    "--max-time",
+                    "45",
+                    "--max-filesize",
+                    "1000000",
+                    "--header",
+                    "Accept-Encoding: identity",
+                    "--output",
+                    str(path),
+                    "--write-out",
+                    "%{url_effective}\\n%{content_type}",
+                    url,
+                ],
+                check=True,
+                stdout=subprocess.PIPE,
+                text=True,
+                timeout=50,
             )
             effective, content_type = result.stdout.splitlines()
             raw = path.read_bytes()

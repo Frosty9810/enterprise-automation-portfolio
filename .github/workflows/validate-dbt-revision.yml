@@ -21,6 +21,7 @@ permissions:
 jobs:
   reproduce:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-2025]
     runs-on: ${{ matrix.os }}
@@ -30,9 +31,12 @@ jobs:
         working-directory: demos/dbt-analytics/published-revision
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
         with:
-          python-version: '3.12.13'
-      - run: python -m pip install -r ../requirements.txt
-      - run: python -m unittest -v test_release
-      - run: python verify.py
+          version: '0.10.8'
+          enable-cache: false
+      - run: uv python install 3.12.13
+      - run: uv venv --managed-python --python 3.12.13 .venv
+      - run: uv pip sync --python .venv ../requirements.txt
+      - run: uv run --no-project --python .venv python -m unittest -v test_release
+      - run: uv run --no-project --python .venv python verify.py

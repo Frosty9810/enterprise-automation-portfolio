@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "event_id",
+    "occurred_ms",
+    "updated_ms",
+    "source_network",
+    "magnitude_milli"
+  ],
+  "row_count": 13252,
+  "csv_bytes": 622884,
+  "csv_sha256": "1a16208d137f5e0b63f4d550b2815d7c7843e241887d7c10652eb7aa57d4fa94",
+  "network_counts": {
+    "us": 13252
+  },
+  "month_counts": {
+    "2025-01": 2350,
+    "2025-02": 2276,
+    "2025-03": 2277,
+    "2025-04": 2168,
+    "2025-05": 2110,
+    "2025-06": 2071
+  },
+  "missing_magnitude_count": 0
+}

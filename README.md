@@ -29,7 +29,7 @@ flowchart LR
 
 ## Three decisions you can inspect on GitHub
 
-**Did the first write succeed?** The CRM simulator saves a case update, but the caller loses the acknowledgement. A blind retry could update the case twice. The receipt shows two deliveries and one update to the fixture case. [Duplicate-write recovery tests](demo-lab/billing/test_recovery.py) · [Recorded receipt](reports/billing-recovery.json)
+**Did the first write succeed?** The CRM simulator saves a case update, but the caller loses the acknowledgement. A blind retry could update the case twice. The receipt shows two deliveries and one update to the fixture case. [Lost acknowledgement and restart test](https://github.com/Frosty9810/enterprise-automation-portfolio/blob/6358608662c649e6d8820581598bef25c5360af6/demo-lab/billing/test_recovery.py#L75-L97) · [Recorded receipt](reports/billing-recovery.json)
 
 **What happens to a report while it waits for approval?** An analyst requests a daily breakdown of seven historical USGS events. A longer query pauses, a new process resumes the PostgreSQL checkpoint, and the React console shows which steps ran. [LangGraph walkthrough](demos/langgraph-analytics/README.md) · [Query and approval tests](demos/langgraph-analytics/tests/test_analytics.py) · [Operator console](demos/analytics-console/README.md)
 
@@ -39,9 +39,10 @@ flowchart LR
 
 | Interview question | Run the example | Check the result |
 | --- | --- | --- |
-| Can a historical report survive a schema upgrade? | [Resume the PostgreSQL backfill](demos/usgs-postgres/README.md) after the first seven USGS earthquakes. | [Verify with SQLite](demos/usgs-postgres/verify_sqlite.py). All ten published observations, revisions and significance scores must agree with the frozen GeoJSON. |
+| Can a historical report survive a schema upgrade? | [Resume the PostgreSQL backfill](demos/usgs-postgres/README.md) after the first seven USGS earthquakes. | [Test the restart against a clean PostgreSQL rebuild](https://github.com/Frosty9810/enterprise-automation-portfolio/blob/6358608662c649e6d8820581598bef25c5360af6/demos/usgs-postgres/tests/test_projection_upgrade.py#L87-L103). [Compare all ten observations with the source in SQLite](demos/usgs-postgres/verify_sqlite.py). |
 | What happens if an agency import stops halfway or a stored name changes? | [Recover the MongoDB directory](demos/mongodb/README.md#treasury-agency-directory) built from five USAspending agency records. | [Run the recovery tests](demos/mongodb/test_treasury_directory.py). A failure after two inserts leaves three to recover. A changed document blocks the import and appears in the reconciliation report. |
 | What changes downstream when a publisher corrects one observation? | [Replay a Basel-Stadt correction with dbt and DuckDB](demos/dbt-analytics/published-revision/README.md). The publisher revised the March 31 count from 628 to 657. | Compare the incremental result with a clean rebuild and the [expected changes recorded before the first run](demos/dbt-analytics/published-revision/data/EXPECTED.json). |
+| Can an operator prove a restored database contains the right records? | [Time a PostgreSQL backup and restore](demos/postgres-restore/README.md) using a frozen USGS catalog extract. | Compare the restored rows with the source, then change a single value and check whether reconciliation catches it even though the row count stays the same. |
 
 **[Complete project inventory and missing work](PROJECT-INVENTORY.md)** — open the local `/projects` page to search all 73 named entries: 27 automation demos, 20 life/data tools, nine engineering prototypes, twelve-system views and five research tracks. The collections share components; all five research entries have partial local builds. The unified catalog, all five partial research builds and PM-01 maintenance operations are integrated into main; the wider blueprints remain unfinished.
 

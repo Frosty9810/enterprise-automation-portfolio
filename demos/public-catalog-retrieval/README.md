@@ -43,4 +43,6 @@ The database drill loads native source rows, dumps PostgreSQL, stops the source,
 
 ## Ownership and scope
 
+The [requested-field review experiment](field_review/README.md) tests the next question raised by the original results. If an analyst explicitly selects the fact, period and unit, can the indexed record support a reviewable proposal on a fresh 24-case release?
+
 The public agencies publish the underlying material. This AI-assisted portfolio reference implements the evaluation, the database drill and the repeatable checks. A separate agent reviewed the labels and used a separate scoring implementation. This small, purposively selected set supports a discussion of failure diagnosis in an interview. It supplies no estimate of customer support accuracy on live traffic. Any change to retrieval, thresholds or release rules needs a new held-out panel to measure improvement. [Claim ledger](CLAIMS.md)

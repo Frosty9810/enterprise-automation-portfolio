@@ -1,0 +1,6 @@
+extend = "../../../../ruff.toml"
+
+[format]
+# This one input is archived verbatim in the checksum list published before scoring.
+# The normal lint checks and the executable label verification still run on it.
+exclude = ["check_labels.py"]

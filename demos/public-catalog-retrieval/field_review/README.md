@@ -49,3 +49,13 @@ python -B replay.py
 ```
 
 The example produces `Tokyo`, with the native pointer `/1/0/capitalCity`, record `wb.JPN` and `proposal_pending_review`. Inspect the emitted native source, original units, context and pointer before using any value. A `review` disposition carries the reason the request could not be grounded. Keep the manual lookup route available.
+
+### Replaying the original code and the maintained version
+
+The first score used the byte-exact [method pins](method-pins.json). Repository-wide CI subsequently caught Python import ordering, formatting and a broad-exception lint finding. The scorer deliberately records a raised error as a failed case so it stays in the denominator. The four original Python source and test files are preserved as [archived source text](first-python-sources.json). Replay verifies every original hash before running those files in a disposable directory, then reproduces the original score byte for byte. It runs the maintained CLI and scorer separately and compares every substantive decision, citation, baseline and aggregate. The two allowed differences identify the engine bytes and the prediction file that actually ran.
+
+### Inspect the frozen evidence with SQL
+
+From this directory, run `python -B -m unittest -v test_sql_examples` to execute the SQLite examples in the maintained modules. The engine example counts the records and original files available to each publisher. The scoring examples inspect the saved first-run decisions.
+
+The [original label checker](frozen/check_labels.py) is preserved at the digest in the [first release](frozen/SHA256SUMS). Its [companion SQLite example](test_sql_examples.py) runs in the same test command. It groups the archived labels by answerability and checks that all 12 supported labels name a native pointer and all 12 unsupported labels describe the missing fact. Run `python -B frozen/check_labels.py` to resolve the accepted values against the native bytes.

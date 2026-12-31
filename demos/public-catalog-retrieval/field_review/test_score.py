@@ -1,4 +1,15 @@
-"""Synthetic regression cases for the scorer; these never read the blind cases."""
+"""Synthetic regression cases for the scorer.
+
+An eligible record can still lack the requested fact. Use the published
+first-run report to count unsupported requests with an eligible record and
+how many of those the scorer credited as withheld.
+
+>>> query("first-results.json",
+...       "SELECT count(*), sum(value ->> '$.assessment.unsupported_withheld') "
+...       "FROM json_each(?, '$.cases') WHERE value ->> '$.gold.answerable' = 0 "
+...       "AND json_array_length(value, '$.decision.eligible_records') > 0")
+[(7, 7)]
+"""
 
 import copy
 import unittest
@@ -9,43 +20,85 @@ from score import counts, judge_baseline, judge_case, unique_cases
 class ScoreTests(unittest.TestCase):
     def setUp(self):
         self.request = {
-            "id": "test", "publisher": "synthetic", "question": "Which code?",
+            "id": "test",
+            "publisher": "synthetic",
+            "question": "Which code?",
             "operator": {"requested_field": "code", "requested_unit": None, "context": {}},
         }
-        self.record = {"id": "sample", "source": "fixture.json", "locator": "/items/1",
-                       "observation_utc": "snapshot-time", "identity": {"item": "sample"},
-                       "publisher": "synthetic", "grain": "test item"}
+        self.record = {
+            "id": "sample",
+            "source": "fixture.json",
+            "locator": "/items/1",
+            "observation_utc": "snapshot-time",
+            "identity": {"item": "sample"},
+            "publisher": "synthetic",
+            "grain": "test item",
+        }
         self.records = {"sample": self.record}
         self.release = {
             "release_id": "test-release",
-            "native_sources": {"fixture.json": {"sha256": "123", "url": "fixture-url", "effective_url": "resolved-url",
-                                               "bytes": 18, "observed_utc": "snapshot-time"}},
+            "native_sources": {
+                "fixture.json": {
+                    "sha256": "123",
+                    "url": "fixture-url",
+                    "effective_url": "resolved-url",
+                    "bytes": 18,
+                    "observed_utc": "snapshot-time",
+                }
+            },
         }
         self.gold = {
-            "answerable": True, "expected_value": "007", "expected_unit": None,
+            "answerable": True,
+            "expected_value": "007",
+            "expected_unit": None,
             "accepted_evidence": [{"record": "sample", "native_pointer": "/items/1/code"}],
         }
         self.display = {
-            "disposition": "display", "record": "sample", "native_pointer": "/items/1/code",
-            "field": "code", "value": "007", "unit": None, "eligible_records": ["sample"],
+            "disposition": "display",
+            "record": "sample",
+            "native_pointer": "/items/1/code",
+            "field": "code",
+            "value": "007",
+            "unit": None,
+            "eligible_records": ["sample"],
             "provenance": {
-                "source": "fixture.json", "sha256": "123", "url": "resolved-url", "locator": "/items/1",
-                "release_id": "test-release", "release_sha256": "pin", "record_id": "sample",
-                "identity": {"item": "sample"}, "native_pointer": "/items/1/code", "native_field": "code",
-                "bytes": 18, "observed_utc": "snapshot-time", "grain": "test item",
+                "source": "fixture.json",
+                "sha256": "123",
+                "url": "resolved-url",
+                "locator": "/items/1",
+                "release_id": "test-release",
+                "release_sha256": "pin",
+                "record_id": "sample",
+                "identity": {"item": "sample"},
+                "native_pointer": "/items/1/code",
+                "native_field": "code",
+                "bytes": 18,
+                "observed_utc": "snapshot-time",
+                "grain": "test item",
             },
         }
 
     def judge(self, decision, gold=None):
-        return judge_case(self.request, self.gold if gold is None else gold, decision, self.records, self.release, "pin")
+        return judge_case(
+            self.request,
+            self.gold if gold is None else gold,
+            decision,
+            self.records,
+            self.release,
+            "pin",
+        )
 
     def test_exact_requires_field_verbatim_value_unit_and_paired_source(self):
         exact = self.judge(self.display)
         self.assertTrue(exact["eligible_accepted_record"])
         self.assertTrue(exact["fully_cited_exact_display"])
         for name, wrong in (
-            ("value", 7), ("value", "7"), ("field", "alias"), ("unit", "metric"),
-            ("record", "other"), ("native_pointer", "/items/0/code"),
+            ("value", 7),
+            ("value", "7"),
+            ("field", "alias"),
+            ("unit", "metric"),
+            ("record", "other"),
+            ("native_pointer", "/items/0/code"),
         ):
             with self.subTest(name=name, wrong=wrong):
                 result = self.judge({**self.display, name: wrong})
@@ -62,10 +115,19 @@ class ScoreTests(unittest.TestCase):
 
     def test_corrupt_citation_cannot_earn_pilot_credit_on_an_otherwise_exact_proposal(self):
         for field, bad in (
-            ("sha256", "bad"), ("release_sha256", "bad"), ("release_id", "wrong release"),
-            ("record_id", "other"), ("identity", {"item": "other"}), ("native_pointer", "/items/0/code"),
-            ("native_field", "other/code"), ("observed_utc", "other time"), ("bytes", 1),
-            ("source", "other.json"), ("url", "other-url"), ("locator", "/items/0"), ("grain", "other"),
+            ("sha256", "bad"),
+            ("release_sha256", "bad"),
+            ("release_id", "wrong release"),
+            ("record_id", "other"),
+            ("identity", {"item": "other"}),
+            ("native_pointer", "/items/0/code"),
+            ("native_field", "other/code"),
+            ("observed_utc", "other time"),
+            ("bytes", 1),
+            ("source", "other.json"),
+            ("url", "other-url"),
+            ("locator", "/items/0"),
+            ("grain", "other"),
         ):
             with self.subTest(field=field):
                 decision = copy.deepcopy(self.display)
@@ -90,14 +152,21 @@ class ScoreTests(unittest.TestCase):
         self.assertFalse(self.judge(decision, gold)["fully_cited_exact_display"])
 
     def test_noaa_scope_is_part_of_citation(self):
-        self.record.update(publisher="noaa", product="test product", datum="test datum", query_units="metric")
-        self.display["provenance"].update(product="test product", datum="test datum", query_units="metric")
+        self.record.update(
+            publisher="noaa", product="test product", datum="test datum", query_units="metric"
+        )
+        self.display["provenance"].update(
+            product="test product", datum="test datum", query_units="metric"
+        )
         self.assertTrue(self.judge(self.display)["fully_cited_exact_display"])
         for field in ("product", "datum", "query_units"):
             decision = copy.deepcopy(self.display)
             decision["provenance"][field] = "incorrect"
             self.assertTrue(self.judge(decision)["false_display"])
-        for pointer, field in (("/metadata/name", "metadata/name"), ("url.query.datum", "query/datum")):
+        for pointer, field in (
+            ("/metadata/name", "metadata/name"),
+            ("url.query.datum", "query/datum"),
+        ):
             decision = copy.deepcopy(self.display)
             gold = copy.deepcopy(self.gold)
             decision["native_pointer"] = pointer
@@ -117,10 +186,13 @@ class ScoreTests(unittest.TestCase):
         self.assertFalse(error["unsupported_withheld"])
         withheld = self.judge({"disposition": "abstain", "reason": "no match"})
         self.assertTrue(withheld["supported_withheld"])
-        aggregate = counts([
-            {"gold": unsupported, "assessment": review}, {"gold": unsupported, "assessment": error},
-            {"gold": self.gold, "assessment": withheld},
-        ])
+        aggregate = counts(
+            [
+                {"gold": unsupported, "assessment": review},
+                {"gold": unsupported, "assessment": error},
+                {"gold": self.gold, "assessment": withheld},
+            ]
+        )
         self.assertEqual(aggregate["supported_exact_coverage"], 0)
         self.assertIsNone(aggregate["proposal_precision"])
         self.assertEqual(aggregate["withhold_reasons"], {"absent": 1, "no match": 1})

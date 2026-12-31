@@ -27,6 +27,14 @@ flowchart LR
 
 <!-- /coderabbit-ai-generated:v1 -->
 
+## Three decisions you can inspect on GitHub
+
+**Did the first write succeed?** The CRM simulator saves a case update, but the caller loses the acknowledgement. A blind retry could update the case twice. The receipt shows two deliveries and one update to the fixture case. [Duplicate-write recovery tests](demo-lab/billing/test_recovery.py) · [Recorded receipt](reports/billing-recovery.json)
+
+**What happens to a report while it waits for approval?** An analyst requests a daily breakdown of seven historical USGS events. A longer query pauses, a new process resumes the PostgreSQL checkpoint, and the React console shows which steps ran. [LangGraph walkthrough](demos/langgraph-analytics/README.md) · [Query and approval tests](demos/langgraph-analytics/tests/test_analytics.py) · [Operator console](demos/analytics-console/README.md)
+
+**Should a missing Salesforce Account be recreated?** A Treasury agency appears in an earlier Account export and disappears from the next one. The preview flags the disappearance for review. The Treasury records are real and both CRM exports are synthetic. [Reconciliation walkthrough](demos/salesforce-reconciliation/README.md) · [Decision tests](demos/salesforce-reconciliation/test_preview.py)
+
 **[Complete project inventory and missing work](PROJECT-INVENTORY.md)** — open the local `/projects` page to search all 73 named entries: 27 automation demos, 20 life/data tools, nine engineering prototypes, twelve-system views and five research tracks. The collections share components; all five research entries have partial local builds. The unified catalog, all five partial research builds and PM-01 maintenance operations are integrated into main; the wider blueprints remain unfinished.
 
 **[CON-01 compliance and change-order ledger](demo-lab/CONSTRUCTION.md)** - open `http://127.0.0.1:5680/construction?project=CON-01` for supplied synthetic document provenance, expiry/readiness holds, independent version-bound change reviews and actual local budget commitments. No PDF parsing, issuer verification, payment or authority to start site work is claimed. The full industry flagship remains partial.

@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { extractAnswer, validateAnswer } from './engineering-evals.mjs';
+import { extractScopedSupportAnswer, scopedIntentPolicy } from './support-intent-policy.mjs';
 const hash = x => createHash('sha256').update(JSON.stringify(x)).digest('hex');
 export const text = (x, n) => { if (typeof x !== 'string' || !x.trim() || x.length > 2000)
     throw Error(n + ' must be nonempty text'); return x.trim(); };
@@ -36,10 +37,15 @@ export function supportDesk(x) {
         list(d.topics, 'Topics');
         d.topics.forEach(t => text(t, 'Topic'));
     }
-    const eligible = x.documents.filter(d => !d.instructionLike), result = extractAnswer(x.query, x.tenant, eligible);
+    if (x.retrievalPolicy !== undefined && x.retrievalPolicy !== scopedIntentPolicy)
+        throw Error('Unknown support retrieval policy');
+    const eligible = x.documents.filter(d => !d.instructionLike);
+    const { result, policy } = x.retrievalPolicy === scopedIntentPolicy
+        ? extractScopedSupportAnswer(x.query, x.tenant, eligible)
+        : { result: extractAnswer(x.query, x.tenant, eligible) };
     if (!validateAnswer(result, x.tenant, eligible))
         throw Error('Evidence verification failed');
-    return { ...result, action: result.status === 'abstain' ? 'escalation_review' : 'answer_review', citationEvidence: result.citations.map(id => { const d = eligible.find(d => d.id === id); return { id, quote: d.text, sha256: hash(d.text) }; }), excluded: x.documents.filter(d => d.tenant !== x.tenant || !d.approved || d.instructionLike).map(d => ({ id: d.id, reason: d.tenant !== x.tenant ? 'tenant_mismatch' : !d.approved ? 'not_approved' : 'flagged_instruction_text' })), externalActions: 0, scope: 'Exact approved excerpts and lexical retrieval. Instruction markers are supplied fixtures, not a general injection detector or semantic truth test.' };
+    return { ...result, action: result.status === 'abstain' ? 'escalation_review' : 'answer_review', citationEvidence: result.citations.map(id => { const d = eligible.find(d => d.id === id); return { id, quote: d.text, sha256: hash(d.text) }; }), excluded: x.documents.filter(d => d.tenant !== x.tenant || !d.approved || d.instructionLike).map(d => ({ id: d.id, reason: d.tenant !== x.tenant ? 'tenant_mismatch' : !d.approved ? 'not_approved' : 'flagged_instruction_text' })), ...(policy && { retrievalPolicy: policy }), externalActions: 0, scope: policy ? 'Exact approved excerpts and explicitly scoped question forms. Topic tags and instruction markers are supplied fixtures.' : 'Exact approved excerpts and lexical retrieval. Instruction markers are supplied fixtures, not a general injection detector or semantic truth test.' };
 }
 export function routingLab(x) {
     text(x.datasetVersion, 'Dataset version');
@@ -101,11 +107,10 @@ export function routingLab(x) {
     const sorted = [...latencies].sort((a, b) => a - b), accepted = trials.filter(t => t.selected).length;
     return { action: trials.every(t => t.passed) ? 'fixture_gate_passed' : 'evaluation_review', datasetHash: hash({ version: x.datasetVersion, cases: x.cases, trainingIds: x.trainingIds }), trials, passed: trials.filter(t => t.passed).length, total: trials.length, spentScenarioUnits: spent, budgetUnits: x.budgetUnits, scenarioUnitsPerVerifiedResult: accepted ? spent / accepted : null, p50LocalMs: sorted.length ? sorted[Math.ceil(sorted.length * .5) - 1] : null, p95LocalMs: sorted.length ? sorted[Math.ceil(sorted.length * .95) - 1] : null, sampleCount: latencies.length, externalActions: 0, scope: 'Proposals and unit costs are synthetic fixtures. Instruction markers are caller supplied; absent markers are not a safety guarantee. Durations measure the local verifier, not model latency. No paid inference, empirical provider cost, blind holdout or general semantic grounding claim.' };
 }
-export function mergePreview(x) {
-    text(x.tenant, 'Tenant');
-    list(x.records, 'Records');
-    unique(x.records);
-    for (const r of x.records) {
+export function validateMergeRecords(records) {
+    list(records, 'Records');
+    unique(records);
+    for (const r of records) {
         text(r.tenant, 'Record tenant');
         text(r.name, 'Name');
         text(r.owner, 'Owner');
@@ -117,6 +122,10 @@ export function mergePreview(x) {
             if (typeof r[field] !== 'string' || r[field].length > 200)
                 throw Error('Invalid merge field');
     }
+}
+export function mergePreview(x) {
+    text(x.tenant, 'Tenant');
+    validateMergeRecords(x.records);
     if (!['preview', 'simulate_apply_undo', 'simulate_undo_conflict'].includes(x.mode))
         throw Error('Unknown merge mode');
     const keep = x.records.find(r => r.id === x.keepId), duplicate = x.records.find(r => r.id === x.duplicateId);

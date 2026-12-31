@@ -1,17 +1,17 @@
 # Complete portfolio inventory and missing work
 
-Updated October 27, 2026 against checked public main `21cc5dabd22f39fe0f6767ed2d0e73105076010d`. **The portfolio is not complete.** This inventory separates available local implementations from remaining flagship/research scope. PRs #37–#45 are merged into that commit; no pull requests were open when this snapshot was checked. Recheck GitHub before starting another delivery because branch and review states can change. Catalog presence is not provider acceptance, deployment, a recorded video or a production result.
+The local catalog has 73 entries across five collections. Use this page to find the underlying projects and their operating limits. The [coverage map](COVERAGE.md) also describes runnable demos outside the catalog. Check the exact repository revision and its CI receipt before using an example in an application.
 
 ## Why projects appear missing
 
-1. Public main includes the unified catalog, all five partial research builds, all six bounded industry desks below and the AtlasGraph synthetic comparison. PRs #31–#45 are merged into the checked main commit. Use `/projects` for the full discovery surface; the six industry desks are existing implementations, not missing projects or new catalog entries.
+1. The unified catalog includes five partially implemented research tracks and six bounded industry desks. Open `/projects` to find them by name and follow their local routes.
 2. Build Studio starts with selected automation cases. Its **All projects** filter covers the 27 automation demos, not the other collections. Life and data, AI engineering and Twelve systems have their own navigation.
 3. All five research tracks have partial local implementations; none completes its full research blueprint. The six industry entries also have durable local workflows. Their remaining gaps concern wider business scope, authentication, real integrations and acceptance, not absence of those local desks.
 4. Open the local `/projects` page for a searchable inventory with direct project selection across all collections. It lists 73 entries: the original 68 catalog views plus five research tracks. All five research entries are partial local builds; counts are not completion claims.
 
 ## Recent merged depth, not additional projects
 
-The following improvements are available on the checked main commit. The PR links record merge history, not pending work. These slices strengthen existing entries; none completes a research blueprint or the wider industry flagship. CI and local tests do not establish external/provider or production acceptance.
+The entries below record the scope of earlier merged pull requests. Each adds depth to an existing catalog entry. Local tests exercise the documented scenario; live provider, research and deployment claims require separate evidence.
 
 | Merged pull request | Available bounded improvement and evidence | Scope still open |
 |---|---|---|
@@ -25,7 +25,20 @@ The following improvements are available on the checked main commit. The PR link
 | [#44 — Executive calendar snapshot](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/44) | [Freshly checked single-case calendar export for active reviewed local tasks](demo-lab/EXECUTIVE-CALENDAR.md) | Authenticated actors, real calendar booking/sync/cancellation, inbox connectors and provider acceptance |
 | [#45 — Construction full reversal](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/45) | [Fresh independent review and one linked exact-cents negative entry with atomic local budget credit](demo-lab/CONSTRUCTION-REVERSAL.md) | Partial credits, real contract amendments, payments/refunds, external accounting and authenticated roles |
 
-There are no proposed-but-unmerged slices in this dated snapshot. Future improvements belong in their own review evidence; do not treat this merge-history table as a permanent open-work queue or count these depth additions as new projects.
+The next group extended local acceptance, intake, reporting and citation evaluation.
+
+| Merged pull request | Available bounded improvement | Remaining boundary |
+| --- | --- | --- |
+| [#47 — Executive completion](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/47) | Terminal operator-reported completion of reviewed synthetic tasks | Actual work verification and provider/calendar synchronization remain open |
+| [#48 — Construction text intake](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/48) | Bounded text evidence intake into the existing construction queue | Source/issuer verification and genuine email/PDF processing remain open |
+| [#49 — ChronosRank audit](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/49) | Independently checked local temporal evaluation and evidence handling | External datasets, trained reranking and calibrated confidence remain open |
+| [#50 — Construction email preview](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/50) | Synthetic plain-text email export adapter | Authentic sources, attachments and authenticated integration remain open |
+| [#51 — Marketing n8n fixtures](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/51) | Native deterministic ad-review fixture workflow | Actual ad-platform ingestion and spend mutation acceptance remain open |
+| [#52 — CRM funnel](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/52) | Replay-safe local campaign-to-intake SQL reporting | Real attribution sources and observed business outcomes remain open |
+| [#53 — AtlasGraph citations](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/53) | Source-citation evaluation against supplied approved evidence | Semantic extraction, external evaluation and provider acceptance remain open |
+| [#54 — Governed GTM demo](https://github.com/Frosty9810/enterprise-automation-portfolio/pull/54) | Reviewed local CRM action with source and replay controls | Authenticated external tool execution remains open |
+
+For later CRM, Salesforce and evaluation work, inspect the implementation and acceptance commands at the revision under review. The [coverage map](COVERAGE.md) and [review harness](demo-lab/PORTFOLIO-REVIEW-HARNESS.md) provide separate views of technical evidence and catalog-review coverage.
 
 Dockside's text parser derives fields from a documented line format and saves the original source through the existing validation/review queue. Parser spans are local reproduction evidence; saved core receipts retain source text and extracted values, not an authenticated parser attestation.
 
@@ -153,7 +166,7 @@ TrustGate depth update: the [separately AI-authored synthetic tool-policy challe
 
 ## Six industry flagships still partial
 
-All six desks below are available on the checked main commit. Each uses actual local SQLite effects with synthetic fixtures, while the broader end-to-end requirements in [COMPLETION-ROADMAP.md](COMPLETION-ROADMAP.md) remain open. Actor/reviewer labels are demonstration selectors, not authenticated people or professional approval.
+The six industry desks below operate locally. Each uses actual local SQLite effects with synthetic fixtures, while the broader end-to-end requirements in [COMPLETION-ROADMAP.md](COMPLETION-ROADMAP.md) remain open. Actor/reviewer labels are demonstration selectors, not authenticated people or professional approval.
 
 The [CON-01 full local reversal](demo-lab/CONSTRUCTION-REVERSAL.md) preserves an original posted cost and adds one linked negative entry after fresh independent manager and finance reviews. Exact-cents budget credit, immutable intent replay, current revision/fingerprint checks and append-only reconciliation prevent repeated credit. This reverses only a synthetic local ledger commitment; current compliance holds remain visible. Real contract amendments, payments/refunds, partial credits, source/issuer verification, authenticated actors, external accounting integration and recorded acceptance remain open.
 
@@ -195,9 +208,12 @@ Other partial sections still need platform-specific adapters, canonical prompt/s
 
 ## Reconciliation and next work
 
+- The November 27 multi-agent source audit found implementation/test associations for all 27 automation, 20 life/data, nine engineering, 12 business-system and five research entries. Several use shared engines; shared contact-handoff tests do not prove the original domain policy. The 20 life/data examples remain local calculators/prototypes rather than durable data pipelines.
+- Use the [catalog review harness](demo-lab/PORTFOLIO-REVIEW-HARNESS.md) to assign the 73 entries, assess independent reports and detect source changes. Generating a plan leaves all review slots incomplete.
+
 - The original presence audit matched the collection registries, automation source/wrapper paths and all 20 human fixture files. This update retains the 73-entry count and maps the six existing industry desks to their actual runbooks and routes.
 - The October 26 reconciliation recorded successful runs of all six standalone industry acceptance CLIs: `run-maintenance.mjs`, `run-construction.mjs`, `run-referral.mjs`, `run-legal.mjs`, `run-insurance.mjs` and `run-executive.mjs` under `demo-lab`. They exercise local synthetic effects, not provider acceptance or professional decisions. Exact results belong in the delivery log and PR evidence.
-- The unified inventory, all five bounded research builds, six industry desks and merged depth slices above are on the checked main commit. This reconciliation changes documentation only; it performs no merge or deployment. Counts remain 73 catalog entries, not completed production systems.
+- The unified inventory counts the five research builds and six industry desks once each. Review standalone demos using their own runbooks, tests and scope statements.
 - Next: recheck current main, open PRs, CI and review feedback, then select a bounded remaining industry, integration or evaluation dependency from the linked runbooks. Continue an existing delivery when present rather than duplicating a merged slice. Authentication, trusted source ingestion, external/model or hardware measurements, platform-native acceptance and recorded walkthroughs require their own evidence.
 
 ## Other GitHub projects and privacy

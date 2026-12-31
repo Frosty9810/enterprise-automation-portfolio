@@ -40,3 +40,14 @@ The [February response and manifest](february/SOURCE.json) identify the USGS Ear
 | Explicit February refresh requests the February URL and rejects an out-of-window payload before replacing files. This test uses mock transport. | `test_refresh_checks_source_window_before_replacing_pair` |
 | Overlong report windows fail before opening PostgreSQL. | `test_report_limits_window_before_opening_database` |
 
+
+## Historical significance projection
+
+| Observable claim | Reproduction |
+| --- | --- |
+| Upgrading both previously receipted monthly batches preserves v1 events, immutable receipts and the daily report. | `test_upgrade_preserves_existing_v1_receipts_events_and_report` |
+| After the seven-row January checkpoint the incomplete report is refused. Separate processes finish February and return the same ordered ten observations as a clean PostgreSQL build, the raw source features and SQLite's independent JSON query. | `test_checkpoint_resume_across_processes_matches_clean_rebuild` |
+| A failure at February's checkpoint rolls back all three February rows and preserves January. The operator can retry. | `test_failed_second_checkpoint_rolls_back_only_second_batch` |
+| A missing snapshot, a substituted batch with its own valid manifest, or an unsupported stored contract causes no additional writes. | `test_persisted_plan_rejects_changed_source_or_unknown_contract` |
+| Completed repeats return the same two checkpoints and report. Both v1 receipts must already exist. | `test_completed_resume_and_report_are_idempotent`, `test_requires_both_v1_receipts` |
+| Missing or null significance remains unknown. Zero is a distinct integer. Malformed scores identify the batch and record in the error. | `test_significance_contract_keeps_unknown_distinct_from_zero` |

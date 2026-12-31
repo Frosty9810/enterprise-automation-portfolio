@@ -88,3 +88,29 @@ The two reports show **3 and 10 current events**, respectively. The last command
 
 Backfill runs from the committed files. To refresh a named snapshot explicitly, run `python event_time.py refresh february` or substitute `january`. A response outside the selected window fails before replacement. After interruption, use the same backfill command to verify and replay the batch. If the source files mismatch, restore the matched pair from Git or refresh; if the receipt exists, rerunning apply returns it. A fresh database needs its first applied snapshot before reporting. This is a sequential backfill demonstration on catalog snapshots.
 
+
+## Recover a field omitted by the original report
+
+The v1 import already holds seven January and three February earthquake observations. Replaying a receipted batch returns its original receipt. An analyst now needs the USGS significance score (`properties.sig`) for the same ten historical observations. Contract 2 adds PostgreSQL tables for the frozen source plan, per-record observations and two monthly checkpoints. The existing v1 events, receipts and daily report stay available throughout the upgrade.
+
+With the disposable PostgreSQL 17 database and Python environment from the setup above, run these commands from this directory. Each command starts a fresh Python process.
+
+```sh
+python event_time.py backfill february --apply
+python event_time.py backfill january --apply
+python projection_upgrade.py step
+python projection_upgrade.py status
+python projection_upgrade.py resume
+python projection_upgrade.py report
+python projection_upgrade.py report | python verify_sqlite.py
+```
+
+After `step`, January has seven rows and one checkpoint. At this point `report` exits with an incomplete-report error. Stop here to simulate an operator interruption. `resume` commits February's three rows and checkpoint in one transaction. Repeating it returns the completed plan. SQLite independently projects the two GeoJSON files with `json_each` and compares their values, types, order and source references with the PostgreSQL report. All ten observations must agree.
+
+If PostgreSQL or the operator interrupts a transaction, run `status` to see committed months and `resume` to finish. If source verification fails, restore both original file/manifest pairs from the revision used for the demo and retry. To verify a rebuild, use a second empty PostgreSQL schema, seed v1 from the same snapshots, and run `resume` directly. The integration test below automates both builds, compares their full ordered reports and checks the original source values.
+
+```sh
+python -m pytest -q tests/test_projection_upgrade.py
+```
+
+Credit: U.S. Geological Survey. The manifests in [January](SOURCE.json) and [February](february/SOURCE.json) identify the original catalog queries, retrieval times, attribution and exact file hashes. Each observation carries its source batch, record index, event ID and USGS update timestamp. Missing or null significance stays null. Values such as 2787 are preserved as published. This is a local portfolio demo of a historical projection, scoped to these two revisions and a trusted workspace operator. A refreshed source or a different reporting definition needs its own versioned plan.

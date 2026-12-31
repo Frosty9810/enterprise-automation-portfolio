@@ -12,6 +12,7 @@ from pathlib import Path
 from uuid import uuid4
 
 import treasury_directory as treasury
+from bson.code import Code
 from ledger import local_client
 
 CLI = Path(__file__).resolve().with_name("treasury_directory.py")
@@ -102,9 +103,13 @@ class TreasuryAcceptance(unittest.TestCase):
         self.assertEqual(self.docs(), before)
 
     def test_unexpected_integer_and_string_ids_remain_distinguishable(self):
-        self.collection.insert_many([{"_id": 42}, {"_id": "42"}])
+        self.collection.insert_many([{"_id": 42}, {"_id": "42"}, {"_id": Code("42")}])
+        before = self.docs()
         result = self.cli("reconcile", code=1)
-        self.assertEqual(result["unexpected"], ["42", {"$numberInt": "42"}])
+        self.assertIsInstance(result, dict)
+        self.assertEqual(result["unexpected"], ["42", {"$code": "42"}, {"$numberInt": "42"}])
+        self.assertIn("existing directory conflict", self.cli("apply", code=1))
+        self.assertEqual(self.docs(), before)
 
     def test_simultaneous_loaders_converge(self):
         with ThreadPoolExecutor(max_workers=3) as pool:

@@ -35,7 +35,8 @@ def compare(collection, expected):
     unexpected = []
     for document in collection.find():
         key = document["_id"]
-        if not isinstance(key, str) or key not in expected:
+        # BSON Code also subclasses str. Only plain BSON strings identify an agency.
+        if type(key) is not str or key not in expected:
             unexpected.append(json.loads(dumps(key, json_options=CANONICAL_JSON_OPTIONS)))
             continue
         missing.discard(key)

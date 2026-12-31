@@ -41,13 +41,28 @@ class CommandFailure(RuntimeError):
 
 def run_tool(name, *args, env, data=None):
     exe = Path(os.environ["PGBIN"]) / name if os.environ.get("PGBIN") else name
-    result = subprocess.run(
-        [str(exe), *map(str, args)], input=data, capture_output=True, env=env, timeout=120
-    )
+    command = [str(exe), *map(str, args)]
+    if os.name == "nt" and name == "pg_ctl" and args[-1] == "start":
+        # The Windows launcher leaves its CMD child alive for the lifetime of postgres.
+        # Capturing with a pipe would wait for that child to release its inherited handles.
+        with tempfile.TemporaryFile() as log:
+            result = subprocess.run(
+                command,
+                stdin=subprocess.DEVNULL,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                env=env,
+                timeout=120,
+            )
+            log.seek(0)
+            diagnostic = log.read() if result.returncode else b""
+    else:
+        result = subprocess.run(command, input=data, capture_output=True, env=env, timeout=120)
+        diagnostic = result.stderr
     if result.returncode:
-        detail = result.stderr.decode("utf-8", errors="replace").strip()
+        detail = diagnostic.decode("utf-8", errors="replace").strip()
         raise CommandFailure(f"{name} exited {result.returncode}: {detail}")
-    return result.stdout
+    return result.stdout or b""
 
 
 @contextmanager

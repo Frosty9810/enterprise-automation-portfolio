@@ -30,6 +30,26 @@ test('workshop links open the selected project in Chromium', async t => {
   assert.equal(projects.length, 27);
   assert.equal(new Set(projects.map(row => row.id)).size, 27);
 
+  const headerLinks = [
+    ['GABRIEL ACOSTA / AUTOMATION LAB', '/', 'Gabriel Acosta · Build Studio'],
+    ['Product governance', '/product-governance', 'Product Governance · Gabriel Acosta'],
+    ['Engineering bench', '/engineering', 'AI Engineering Workbench · Gabriel Acosta'],
+  ];
+  for (const [name, path, title] of headerLinks) {
+    await t.test(name, async () => {
+      const page = await browser.newPage();
+      try {
+        await page.goto(base + '/workshop');
+        await expect(page.locator('header a')).toHaveCount(headerLinks.length);
+        await page.getByRole('link', { name, exact: true }).click();
+        assert.equal(page.url(), base + path);
+        await expect(page).toHaveTitle(title);
+      } finally {
+        await page.close();
+      }
+    });
+  }
+
   for (const project of projects) {
     await t.test(project.id, async () => {
       const page = await browser.newPage();

@@ -1,0 +1,21 @@
+version: 2
+sources:
+  - name: landing
+    schema: landing
+    tables:
+      - name: release_window
+models:
+  - name: daily_cases
+    description: One cumulative case count per Basel-Stadt reporting date in the frozen window.
+    columns:
+      - name: observed_on
+        data_tests: [not_null, unique]
+      - name: cumulative_cases
+        data_tests: [not_null]
+  - name: weekly_close
+    description: Last reported cumulative value within each ISO week's selected dates.
+    columns:
+      - name: week_start
+        data_tests: [not_null, unique]
+      - name: closing_cases
+        data_tests: [not_null]

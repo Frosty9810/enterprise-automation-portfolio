@@ -1,0 +1,90 @@
+{
+  "benchmark": "public-catalog-retrieval",
+  "snapshot_date_utc": "2026-12-31",
+  "source_commit": "6e26d52bac517cb7884409f5a22168349b68ee16",
+  "held_out_commit": "99c5d31185872350f2785eeaf68a6fe46966359e",
+  "publishers": [
+    {
+      "name": "U.S. Geological Survey, Earthquake Hazards Program",
+      "count": 18,
+      "grain": "one published field definition or API parameter passage",
+      "fields": [
+        "section identifier",
+        "title",
+        "description",
+        "URL fragment"
+      ],
+      "manifest": "inputs/usgs/sources.json",
+      "license": "U.S. public domain for USGS-authored information; credit USGS",
+      "terms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+    },
+    {
+      "name": "U.S. Department of the Treasury, USAspending",
+      "count": 5,
+      "grain": "one top-tier agency",
+      "fields": [
+        "toptier_code",
+        "agency_name",
+        "abbreviation"
+      ],
+      "manifest": "inputs/records/captures/capture.json",
+      "source_key": "treasury.json",
+      "license": "Public U.S. federal agency directory data; credit USAspending",
+      "terms": "https://www.usaspending.gov/about?section=data-quality"
+    },
+    {
+      "name": "U.S. Census Bureau",
+      "count": 6,
+      "grain": "one state or state equivalent",
+      "fields": [
+        "STATE",
+        "STUSAB",
+        "STATE_NAME",
+        "STATENS"
+      ],
+      "manifest": "inputs/records/captures/capture.json",
+      "source_key": "census.txt",
+      "license": "Public U.S. federal geographic reference data; credit U.S. Census Bureau",
+      "terms": "https://www.census.gov/about/policies/citation.html"
+    },
+    {
+      "name": "European Central Bank",
+      "count": 6,
+      "grain": "one currency and observation date; quoted units per euro",
+      "fields": [
+        "KEY",
+        "TIME_PERIOD",
+        "CURRENCY",
+        "CURRENCY_DENOM",
+        "EXR_TYPE",
+        "EXR_SUFFIX",
+        "OBS_VALUE"
+      ],
+      "manifest": "inputs/records/captures/capture.json",
+      "source_keys": [
+        "ecb-2025-01-06.csv",
+        "ecb-2025-06-30.csv"
+      ],
+      "license": "ECB statistics reuse policy; source ECB statistics, reproduce accurately",
+      "terms": "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html"
+    }
+  ],
+  "files": {
+    "inputs/records/captures/capture.json": "59c8878d17f74aeadb754b1a0749624fec68c003878c97a89802b66789252e1f",
+    "inputs/records/captures/census.txt": "bea4e03f71a1fa0045ae732aabad11fa541e5932b071c2369bb0d325e8cba5a0",
+    "inputs/records/captures/ecb-2025-01-06.csv": "44e2ed4c4450740be14c124a5eb2d4a57e5c9fbc829e45e0f7a3d33fb5507e77",
+    "inputs/records/captures/ecb-2025-06-30.csv": "7391585157761e63c3c0b50c0460af819d7fa9f0e2208f087fb254e64104a840",
+    "inputs/records/captures/treasury.json": "7b8ac89f6097cc7072ce17fadd03dcf58c0b763eb9cc00dac79bb54d0706cda2",
+    "inputs/records/corpus.json": "725d22ea419e86019eb4d1be472ef7c887e3543f35cac529096a52541c4dd3dc",
+    "inputs/records/evaluation-labels.json": "aac6bfea92ad352cb1ff5b8c789ac8a90c4e7826cab1e814f0dab3d45892dd96",
+    "inputs/records/expected-rows.json": "f56bbfdec88f5cc05fde96971488e1bc32f930cd78f229cf14b0fe675114962c",
+    "inputs/usgs/corpus.json": "e13cc13599aa2b516e814408f17b4822f2003ba856fc72513884df60355a6cf6",
+    "inputs/usgs/development-labels.json": "7d65f40f5bddf73c35e4424e64f8f890b57a2fb144b30381ea6d7895f5a3b579",
+    "inputs/usgs/evaluation-labels.json": "2d4cd07c73ca616eb09e727a283f3d9cb144ee21fe2fc1855d98ffb17368aecd",
+    "inputs/usgs/receipt.json": "cfe0e7a48f493d7359e151383fdd430f10011c15dbc5b6e76962252d45606fab",
+    "inputs/usgs/snapshots/api.html": "e9e076844ffab0026673db7d930e27ab5f8fbbec604192f098f5e56bda34b3b3",
+    "inputs/usgs/snapshots/comcat.html": "0bdff084a06dc092ffea1463f2bd33986e21adfcb8266a1e9f7195c5ccab5c0a",
+    "inputs/usgs/sources.json": "b817d73c56842b1d6accf61d7292820db322af9d90350a1b419ea9f92d13047c",
+    "protocol.json": "345404c1217cf21d88eac83ab588bf2c5c96b811065349dec9e3abb9553a18f6"
+  }
+}

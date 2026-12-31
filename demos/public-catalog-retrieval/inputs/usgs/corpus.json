@@ -1,0 +1,167 @@
+{
+  "version": "usgs-catalog-metadata-v1",
+  "passages": [
+    {
+      "id": "comcat.id",
+      "title": "id",
+      "source": "comcat",
+      "url": "https://earthquake.usgs.gov/data/comcat/data-eventterms.php#id",
+      "locator": "dt[id=id] + dd / dl / dt[Description] + dd",
+      "text": "A unique identifier for the event. This is the current preferred id for the event, and may change over time. See the \"ids\" GeoJSON format property.",
+      "sha256": "f6971c31ffaa897f90539c0fceb997d73d79e0d524e674fa7c4cb0b8743fecf0"
+    },
+    {
+      "id": "comcat.ids",
+      "title": "ids",
+      "source": "comcat",
+      "url": "https://earthquake.usgs.gov/data/comcat/data-eventterms.php#ids",
+      "locator": "dt[id=ids] + dd / dl / dt[Description] + dd",
+      "text": "A comma-separated list of event ids that are associated to an event.",
+      "sha256": "fcb22bb857001b7db8b4637e830c22f8dac68eaa08019bb3f1bbf951f62a955d"
+    },
+    {
+      "id": "comcat.locationSource",
+      "title": "locationSource",
+      "source": "comcat",
+      "url": "https://earthquake.usgs.gov/data/comcat/data-eventterms.php#locationSource",
+      "locator": "dt[id=locationSource] + dd / dl / dt[Description] + dd",
+      "text": "The network that originally authored the reported location of this event.",
+      "sha256": "16bcef57c28047cdc169b3a5964a5dcca74461385c1179a0aadb2e4127d1fc2b"
+    },
+    {
+      "id": "comcat.magSource",
+      "title": "magSource",
+      "source": "comcat",
+      "url": "https://earthquake.usgs.gov/data/comcat/data-eventterms.php#magSource",
+      "locator": "dt[id=magSource] + dd / dl / dt[Description] + dd",
+      "text": "Network that originally authored the reported magnitude for this event.",
+      "sha256": "6163971c1f18f9bcc4b20635af17afc527f2536920280b6068852e9373fad597"
+    },
+    {
+      "id": "comcat.net",
+      "title": "net",
+      "source": "comcat",
+      "url": "https://earthquake.usgs.gov/data/comcat/data-eventterms.php#net",
+      "locator": "dt[id=net] + dd / dl / dt[Description] + dd",
+      "text": "The ID of a data contributor. Identifies the network considered to be the preferred source of information for this event.",
+      "sha256": "e4622e5c521818b0ade077f3cc0c62378c1fb9d70efb008a449a4c8786081a56"
+    },
+    {
+      "id": "comcat.sources",
+      "title": "sources",
+      "source": "comcat",
+      "url": "https://earthquake.usgs.gov/data/comcat/data-eventterms.php#sources",
+      "locator": "dt[id=sources] + dd / dl / dt[Description] + dd",
+      "text": "A comma-separated list of network contributors.",
+      "sha256": "1baf528d4fb9f1535e27ea9e80aa01375bee1901b7a0fd304210e931b9642b87"
+    },
+    {
+      "id": "comcat.status",
+      "title": "status",
+      "source": "comcat",
+      "url": "https://earthquake.usgs.gov/data/comcat/data-eventterms.php#status",
+      "locator": "dt[id=status] + dd / dl / dt[Description] + dd",
+      "text": "Indicates whether the event has been reviewed by a human.",
+      "sha256": "3d4cda27e2a1e16b2af4cc21caebe6f1296cabf4ba897fc5cec68d733aa4d32d"
+    },
+    {
+      "id": "comcat.time",
+      "title": "time",
+      "source": "comcat",
+      "url": "https://earthquake.usgs.gov/data/comcat/data-eventterms.php#time",
+      "locator": "dt[id=time] + dd / dl / dt[Description] + dd",
+      "text": "Time when the event occurred. Times are reported in milliseconds since the epoch ( 1970-01-01T00:00:00.000Z), and do not include leap seconds. In certain output formats, the date is formatted for readability.",
+      "sha256": "8cbc31cd17adabdd28be03486bd782f9b3aa170713bf2f5491d3e9cd82a9bed8"
+    },
+    {
+      "id": "comcat.updated",
+      "title": "updated",
+      "source": "comcat",
+      "url": "https://earthquake.usgs.gov/data/comcat/data-eventterms.php#updated",
+      "locator": "dt[id=updated] + dd / dl / dt[Description] + dd",
+      "text": "Time when the event was most recently updated. Times are reported in milliseconds since the epoch. In certain output formats, the date is formatted for readability.",
+      "sha256": "17b38b3c8ba10611cafb00c80f6486e3c3d2ed321e88b22b8722faa82a421cc7"
+    },
+    {
+      "id": "api.catalog",
+      "title": "catalog",
+      "source": "api",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/#catalog",
+      "locator": "tr[td[1]/code=catalog] / td[4]",
+      "text": "Limit to events from a specified catalog. Use the Catalogs Method to find available catalogs. NOTE: when catalog and contributor are omitted, the most preferred information from any catalog or contributor for the event is returned.",
+      "sha256": "bcfa73f86407d922120eb830902db69ad8b4ba01e2b6b50e9047a204734729a4"
+    },
+    {
+      "id": "api.contributor",
+      "title": "contributor",
+      "source": "api",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/#contributor",
+      "locator": "tr[td[1]/code=contributor] / td[4]",
+      "text": "Limit to events contributed by a specified contributor. Use the Contributors Method to find available contributors. NOTE: when catalog and contributor are omitted, the most preferred information from any catalog or contributor for the event is returned.",
+      "sha256": "7fd0a4276475b9257a930de14fd0ba44699126b73ca070ad81969d00867e2b6b"
+    },
+    {
+      "id": "api.endtime",
+      "title": "endtime",
+      "source": "api",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/#parameters",
+      "locator": "tr[td[1]/code=endtime] / td[4]",
+      "text": "Limit to events on or before the specified end time. NOTE: All times use ISO8601 Date/Time format. Unless a timezone is specified, UTC is assumed.",
+      "sha256": "3b1938012ba5084021d20a1ef117860d4012fafbb3e2b3ccbf81f269b541fb85"
+    },
+    {
+      "id": "api.eventid",
+      "title": "eventid",
+      "source": "api",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/#eventid",
+      "locator": "tr[td[1]/code=eventid] / td[4]",
+      "text": "Select a specific event by ID; event identifiers are data center specific. NOTE: Selecting a specific event implies includeallorigins, includeallmagnitudes, and, additionally, associated moment tensor and focal-mechanisms are included.",
+      "sha256": "05a23eff13ae9d31311cd8ff99f528ceac54973ea59ea9de27018f8ccd62574d"
+    },
+    {
+      "id": "api.limit",
+      "title": "limit",
+      "source": "api",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/#limit",
+      "locator": "tr[td[1]/code=limit] / td[4]",
+      "text": "Limit the results to the specified number of events. NOTE: The service limits queries to 20000, and any that exceed this limit will generate a HTTP response code “400 Bad Request”.",
+      "sha256": "488f1cc3756f0b0fd02d2ac1621e2a7bd33ea5c39bbe4fa9aee930b150a6d83c"
+    },
+    {
+      "id": "api.offset",
+      "title": "offset",
+      "source": "api",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/#offset",
+      "locator": "tr[td[1]/code=offset] / td[4]",
+      "text": "Return results starting at the event count specified, starting at 1.",
+      "sha256": "ed7fe52ac963a3c22a4f1b383d76d479a39e748a2c57ca5eda7c15940c3e4cf7"
+    },
+    {
+      "id": "api.orderby",
+      "title": "orderby",
+      "source": "api",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/#orderby",
+      "locator": "tr[td[1]/code=orderby] / td[4]",
+      "text": "Order the results. The allowed values are: orderby=time order by origin descending time orderby=time-asc order by origin ascending time orderby=magnitude order by descending magnitude orderby=magnitude-asc order by ascending magnitude",
+      "sha256": "1fc33ee91885f23c073f299277db68b2fbcc5294d390b9a4fd40a07b4be98991"
+    },
+    {
+      "id": "api.starttime",
+      "title": "starttime",
+      "source": "api",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/#parameters",
+      "locator": "tr[td[1]/code=starttime] / td[4]",
+      "text": "Limit to events on or after the specified start time. NOTE: All times use ISO8601 Date/Time format. Unless a timezone is specified, UTC is assumed.",
+      "sha256": "d504f5323b6bd3b71204a63742239506144d94fc32201095303b357239a9b912"
+    },
+    {
+      "id": "api.updatedafter",
+      "title": "updatedafter",
+      "source": "api",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/#parameters",
+      "locator": "tr[td[1]/code=updatedafter] / td[4]",
+      "text": "Limit to events updated after the specified time. NOTE: All times use ISO8601 Date/Time format. Unless a timezone is specified, UTC is assumed.",
+      "sha256": "bd5c4ee06d846da8c306ba81f16e80fdea8ac4a5af6ac008db89622eb827b705"
+    }
+  ]
+}

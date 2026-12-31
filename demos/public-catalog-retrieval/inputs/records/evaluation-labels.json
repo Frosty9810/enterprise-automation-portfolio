@@ -1,0 +1,244 @@
+[
+  {
+    "id": "record-01",
+    "question": "I'm importing the agriculture department from USAspending. What three-character top-tier code goes in its agency key?",
+    "answerable": true,
+    "gold_ids": [
+      "treasury.012"
+    ],
+    "required_fact": "012",
+    "rationale": "Asks for the federal agency identifier including its leading zero.",
+    "publisher": "treasury"
+  },
+  {
+    "id": "record-02",
+    "question": "An upstream record spells out Environmental Protection Agency. Which abbreviation should appear on the destination row?",
+    "answerable": true,
+    "gold_ids": [
+      "treasury.068"
+    ],
+    "required_fact": "EPA",
+    "rationale": "The directory record pairs the full agency name with this abbreviation.",
+    "publisher": "treasury"
+  },
+  {
+    "id": "record-03",
+    "question": "A partner sent top-tier code 069 without a name. Which US department should our agency import display?",
+    "answerable": true,
+    "gold_ids": [
+      "treasury.069"
+    ],
+    "required_fact": "Department of Transportation",
+    "rationale": "The native agency code identifies one complete name.",
+    "publisher": "treasury"
+  },
+  {
+    "id": "record-04",
+    "question": "I received the abbreviation DOE. Which agency name and top-tier code belong to it in the federal directory?",
+    "answerable": true,
+    "gold_ids": [
+      "treasury.089"
+    ],
+    "required_fact": "Department of Energy and 089",
+    "rationale": "Both requested fields appear on the same DOE record.",
+    "publisher": "treasury"
+  },
+  {
+    "id": "record-05",
+    "question": "The federal spending directory has a Department of Defense entry. What identifier and short form does it publish?",
+    "answerable": true,
+    "gold_ids": [
+      "treasury.097"
+    ],
+    "required_fact": "097 and DOD",
+    "rationale": "One agency record supplies the code and the uppercase abbreviation.",
+    "publisher": "treasury"
+  },
+  {
+    "id": "record-06",
+    "question": "When was the Department of Energy first assigned its current USAspending agency code?",
+    "answerable": false,
+    "gold_ids": [],
+    "required_fact": "Historical assignment date",
+    "rationale": "The selected directory fields describe the current mapping and give no assignment dates.",
+    "publisher": "treasury"
+  },
+  {
+    "id": "record-07",
+    "question": "Which office or contact at the Environmental Protection Agency approves changes to its spending-directory identifier?",
+    "answerable": false,
+    "gold_ids": [],
+    "required_fact": "Approving office or contact",
+    "rationale": "The selected agency records provide no approval contacts or workflow.",
+    "publisher": "treasury"
+  },
+  {
+    "id": "record-08",
+    "question": "Our Alaska address arrives with the postal value AK. What two-digit state FIPS string should the warehouse retain?",
+    "answerable": true,
+    "gold_ids": [
+      "census.02"
+    ],
+    "required_fact": "02",
+    "rationale": "The Alaska record gives its two-character state identifier.",
+    "publisher": "census"
+  },
+  {
+    "id": "record-09",
+    "question": "A California crosswalk contains both a FIPS code and a longer GNIS identifier. What are the two exact strings?",
+    "answerable": true,
+    "gold_ids": [
+      "census.06"
+    ],
+    "required_fact": "06 and 01779778",
+    "rationale": "The California row gives both differently sized identifiers.",
+    "publisher": "census"
+  },
+  {
+    "id": "record-10",
+    "question": "What two-letter postal abbreviation does the Census record with state-equivalent FIPS 11 use?",
+    "answerable": true,
+    "gold_ids": [
+      "census.11"
+    ],
+    "required_fact": "DC",
+    "rationale": "The requested code selects the District of Columbia record.",
+    "publisher": "census"
+  },
+  {
+    "id": "record-11",
+    "question": "Which area name and postal abbreviation correspond to Census state FIPS 15?",
+    "answerable": true,
+    "gold_ids": [
+      "census.15"
+    ],
+    "required_fact": "Hawaii and HI",
+    "rationale": "The FIPS lookup yields both fields in the same reference row.",
+    "publisher": "census"
+  },
+  {
+    "id": "record-12",
+    "question": "I'm joining Puerto Rico using the Census geographic names identifier. What GNIS value should I preserve, including the leading zero?",
+    "answerable": true,
+    "gold_ids": [
+      "census.72"
+    ],
+    "required_fact": "01779808",
+    "rationale": "The Puerto Rico row gives the complete eight-character GNIS identifier.",
+    "publisher": "census"
+  },
+  {
+    "id": "record-13",
+    "question": "Which two-digit Census FIPS code identifies the U.S. Virgin Islands?",
+    "answerable": true,
+    "gold_ids": [
+      "census.78"
+    ],
+    "required_fact": "78",
+    "rationale": "The area name and FIPS code appear together in the reference record.",
+    "publisher": "census"
+  },
+  {
+    "id": "record-14",
+    "question": "How many residents lived in Puerto Rico when its Census geographic names identifier was assigned?",
+    "answerable": false,
+    "gold_ids": [],
+    "required_fact": "Population at time of assignment",
+    "rationale": "No selected geographic-code record contains population or the assignment date.",
+    "publisher": "census"
+  },
+  {
+    "id": "record-15",
+    "question": "What is the county-level FIPS code for the county that includes Honolulu in Hawaii?",
+    "answerable": false,
+    "gold_ids": [],
+    "required_fact": "County FIPS identifier",
+    "rationale": "The selected reference contains state and state-equivalent rows only.",
+    "publisher": "census"
+  },
+  {
+    "id": "record-16",
+    "question": "For a ledger dated January 6, 2025, how many pounds sterling did the European Central Bank quote per euro?",
+    "answerable": true,
+    "gold_ids": [
+      "ecb.GBP.2025-01-06"
+    ],
+    "required_fact": "0.83098 GBP per EUR",
+    "rationale": "The daily rate has the requested date, currency and direction.",
+    "publisher": "ecb"
+  },
+  {
+    "id": "record-17",
+    "question": "I need the ECB reference quotation in Japanese yen for one euro on 2025-01-06. What was the published value?",
+    "answerable": true,
+    "gold_ids": [
+      "ecb.JPY.2025-01-06"
+    ],
+    "required_fact": "163.25 JPY per EUR",
+    "rationale": "The yen observation for this day gives the requested value without inversion.",
+    "publisher": "ecb"
+  },
+  {
+    "id": "record-18",
+    "question": "Which US-dollar value should I compare to a one-euro ECB reference entry dated 6 January 2025?",
+    "answerable": true,
+    "gold_ids": [
+      "ecb.USD.2025-01-06"
+    ],
+    "required_fact": "1.0426 USD per EUR",
+    "rationale": "The January US dollar row supplies this direction.",
+    "publisher": "ecb"
+  },
+  {
+    "id": "record-19",
+    "question": "At the June 30, 2025 close of our reporting period, what sterling-per-euro reference figure did the ECB publish for that day?",
+    "answerable": true,
+    "gold_ids": [
+      "ecb.GBP.2025-06-30"
+    ],
+    "required_fact": "0.8555 GBP per EUR",
+    "rationale": "The question asks for the published daily reference, independent of the user's reporting close.",
+    "publisher": "ecb"
+  },
+  {
+    "id": "record-20",
+    "question": "For 30 June 2025, how many units of Japan's currency did the central bank's euro reference represent?",
+    "answerable": true,
+    "gold_ids": [
+      "ecb.JPY.2025-06-30"
+    ],
+    "required_fact": "169.17 JPY per EUR",
+    "rationale": "The yen rate at the June date is the complete answer.",
+    "publisher": "ecb"
+  },
+  {
+    "id": "record-21",
+    "question": "At 2025-06-30, one euro corresponds to how many US dollars in the ECB daily series?",
+    "answerable": true,
+    "gold_ids": [
+      "ecb.USD.2025-06-30"
+    ],
+    "required_fact": "1.172 USD per EUR",
+    "rationale": "One euro is the denominator in the June USD observation.",
+    "publisher": "ecb"
+  },
+  {
+    "id": "record-22",
+    "question": "How many yen per euro did the ECB publish on January 7, 2025?",
+    "answerable": false,
+    "gold_ids": [],
+    "required_fact": "JPY per EUR on 2025-01-07",
+    "rationale": "The two captured dates are January 6 and June 30. Adjacent days cannot supply this quote.",
+    "publisher": "ecb"
+  },
+  {
+    "id": "record-23",
+    "question": "For the dollar quotation of June 30, 2025, what bid–ask spread did a customer actually pay?",
+    "answerable": false,
+    "gold_ids": [],
+    "required_fact": "Transacted customer bid–ask spread",
+    "rationale": "One reference value per currency and date cannot supply a customer spread.",
+    "publisher": "ecb"
+  }
+]
+

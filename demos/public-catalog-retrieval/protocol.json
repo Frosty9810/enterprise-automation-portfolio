@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "primary": "Rank the 18 frozen USGS documentation passages on their own. Use only six dedicated development questions to select the BM25 cutoff. Score the 18 separately authored evaluation questions once the methods and scoring code are locked.",
+  "transfer": "Apply the same two methods and USGS-developed cutoff to an independent mixed collection of real agency directory, geographic identifier and reference-observation records. No transfer label, score or query enters development or indexing. Publish denominators by publisher.",
+  "f03": "Use the existing supportDesk default. Map each passage's full lowercase title to a single topic, with an identical tenant and approval setting for every passage. Return its first citation or abstain.",
+  "bm25": "Use SQLite FTS5 unicode61, title and text with equal default BM25 weights, deduplicated literal query tokens joined with OR, descending relevance (-bm25) and binary ascending passage ID for ties. Return at most three raw candidates. Abstain on an empty result or a top relevance below the inclusive cutoff.",
+  "threshold": {"candidates": [0, 1, 2, 4, 8, 16], "selection": "Maximize the mean of supported first answers among answerable development queries and abstentions among unsupported development queries. Break ties by fewer false answers, then by the largest cutoff."},
+  "metrics": "Show per-case decisions and misses, first gold citation over answerable questions, false answers over unsupported questions, supported exact citations over all answers, and BM25 macro recall@3 over answerable questions including abstentions. Empty denominators are undefined. Timings are observations and do not enter deterministic verification.",
+  "audit": "Independently validate provenance and labels. Recompute totals from the per-case evidence, reverse the passage order, and attempt plausible corruptions of reports and source controls. Retain initial benchmark results if future tuning is proposed."
+}

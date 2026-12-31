@@ -37,6 +37,8 @@ flowchart LR
 
 ### Reproduce a recovery with public data
 
+An agency directory can confirm a code and still fail to answer when it was assigned. [Inspect the first retrieval scorecard and restore three publishers’ records](demos/public-catalog-retrieval/README.md). The walkthrough shows the exact Treasury citation, the missing fact, and what an operator should check before using the answer.
+
 | Interview question | Run the example | Check the result |
 | --- | --- | --- |
 | Can a historical report survive a schema upgrade? | [Resume the PostgreSQL backfill](demos/usgs-postgres/README.md) after the first seven USGS earthquakes. | [Test the restart against a clean PostgreSQL rebuild](https://github.com/Frosty9810/enterprise-automation-portfolio/blob/6358608662c649e6d8820581598bef25c5360af6/demos/usgs-postgres/tests/test_projection_upgrade.py#L87-L103). [Compare all ten observations with the source in SQLite](demos/usgs-postgres/verify_sqlite.py). |

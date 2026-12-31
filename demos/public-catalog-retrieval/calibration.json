@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "protocol_sha256": "345404c1217cf21d88eac83ab588bf2c5c96b811065349dec9e3abb9553a18f6",
+  "corpus_sha256": "e13cc13599aa2b516e814408f17b4822f2003ba856fc72513884df60355a6cf6",
+  "development_sha256": "7d65f40f5bddf73c35e4424e64f8f890b57a2fb144b30381ea6d7895f5a3b579",
+  "development_questions": 6,
+  "threshold": 8,
+  "trials": [
+    {
+      "threshold": 0,
+      "balanced_correctness": 0.375,
+      "false_answers": 2,
+      "supported_citations": 3
+    },
+    {
+      "threshold": 1,
+      "balanced_correctness": 0.375,
+      "false_answers": 2,
+      "supported_citations": 3
+    },
+    {
+      "threshold": 2,
+      "balanced_correctness": 0.375,
+      "false_answers": 2,
+      "supported_citations": 3
+    },
+    {
+      "threshold": 4,
+      "balanced_correctness": 0.375,
+      "false_answers": 2,
+      "supported_citations": 3
+    },
+    {
+      "threshold": 8,
+      "balanced_correctness": 0.625,
+      "false_answers": 0,
+      "supported_citations": 1
+    },
+    {
+      "threshold": 16,
+      "balanced_correctness": 0.5,
+      "false_answers": 0,
+      "supported_citations": 0
+    }
+  ]
+}

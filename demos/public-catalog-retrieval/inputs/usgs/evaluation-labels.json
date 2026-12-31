@@ -1,0 +1,146 @@
+[
+  {
+    "id": "eval-01",
+    "question": "Our importer treats the preferred identifier on an earthquake record as a permanent key. Can that identifier change for the same event?",
+    "answerable": true,
+    "gold_ids": ["comcat.id"],
+    "required_fact": "The current preferred identifier is unique for the event and can change over time.",
+    "rationale": "The definition of id directly qualifies its stability. The list of associated identifiers does not say whether the preferred identifier changes."
+  },
+  {
+    "id": "eval-02",
+    "question": "I need to match a quake against identifiers used for the same event elsewhere. Which property gives me those identifiers, and how do I split its value?",
+    "answerable": true,
+    "gold_ids": ["comcat.ids"],
+    "required_fact": "The ids property lists associated event identifiers separated by commas.",
+    "rationale": "This asks about the set of associated identifiers and its encoding. A single preferred identifier cannot supply the list."
+  },
+  {
+    "id": "eval-03",
+    "question": "The displayed magnitude came from a particular network. Where on the returned record can I find who originally supplied that measurement?",
+    "answerable": true,
+    "gold_ids": ["comcat.magSource"],
+    "required_fact": "magSource identifies the network that originally authored the reported magnitude.",
+    "rationale": "Attribution for this measurement may concern a different network from the preferred contributor or the author of the reported location."
+  },
+  {
+    "id": "eval-04",
+    "question": "Several agencies contributed to this event. Which single record field names the network the catalog prefers for the event overall?",
+    "answerable": true,
+    "gold_ids": ["comcat.net"],
+    "required_fact": "net identifies the preferred source network for the event.",
+    "rationale": "The question asks for the preferred network on one result. A list of all contributors or a search filter does not identify it."
+  },
+  {
+    "id": "eval-05",
+    "question": "I'm decoding the numeric timestamp for when the earthquake happened. Does the clock count seconds or milliseconds, and are leap seconds included?",
+    "answerable": true,
+    "gold_ids": ["comcat.time"],
+    "required_fact": "The numeric occurrence time counts milliseconds since the Unix epoch and excludes leap seconds.",
+    "rationale": "Only the occurrence-time definition supplies both the unit and the leap-second convention."
+  },
+  {
+    "id": "eval-06",
+    "question": "A June earthquake was corrected in August. In the returned record, which timestamp represents the last edit, and what unit does its numeric form use?",
+    "answerable": true,
+    "gold_ids": ["comcat.updated"],
+    "required_fact": "updated records the most recent event update in milliseconds since the epoch.",
+    "rationale": "A result field supplies the requested timestamp. The search parameter for changed events cannot identify the field and its numeric units."
+  },
+  {
+    "id": "eval-07",
+    "question": "Yesterday's import is complete. For the next search I still need older earthquakes if someone edited their records since that run. Which filter should I send?",
+    "answerable": true,
+    "gold_ids": ["api.updatedafter"],
+    "required_fact": "Use updatedafter with the last run's time to select events updated after that instant.",
+    "rationale": "The filter selects by update time. An occurrence-time lower bound would exclude some older events that were edited later."
+  },
+  {
+    "id": "eval-08",
+    "question": "My query ends at an ISO date-time with no zone attached. Which zone will the service use, and does a quake exactly at the closing instant qualify?",
+    "answerable": true,
+    "gold_ids": ["api.endtime"],
+    "required_fact": "endtime assumes UTC if no timezone is given and includes events exactly at the upper bound.",
+    "rationale": "Several parameters share the timezone convention. The endtime definition also establishes the inclusive upper boundary."
+  },
+  {
+    "id": "eval-09",
+    "question": "My exporter asks for 20,001 events in one query. What maximum has it crossed, and which HTTP response code should it expect?",
+    "answerable": true,
+    "gold_ids": ["api.limit"],
+    "required_fact": "The service enforces a 20,000-event query maximum and returns HTTP 400 when the query exceeds it.",
+    "rationale": "The limit entry specifies both the per-query cap and the response for exceeding it."
+  },
+  {
+    "id": "eval-10",
+    "question": "On a fixed result set, my first page consumed positions 1 through 25. Which query setting chooses where the next page begins, and what value resumes at the next event?",
+    "answerable": true,
+    "gold_ids": ["api.offset"],
+    "required_fact": "offset counts event positions from one, so offset=26 starts the next page.",
+    "rationale": "The one-based starting position gives 26 after the first 25 records. The question fixes the result set so it makes no consistency claim about live pagination."
+  },
+  {
+    "id": "eval-11",
+    "question": "If my search names neither a catalog nor a contributing organization, what information is returned when several sources describe a quake?",
+    "answerable": true,
+    "gold_ids": ["api.catalog", "api.contributor"],
+    "required_fact": "For each event, the service returns the most preferred information from any catalog or contributor when both parameters are omitted.",
+    "rationale": "Both parameter entries independently state the same default. Either passage alone answers the question."
+  },
+  {
+    "id": "eval-12",
+    "question": "When I request just one quake by identifier, do I have to ask separately for all of its origins and magnitude estimates?",
+    "answerable": true,
+    "gold_ids": ["api.eventid"],
+    "required_fact": "Selecting an event by eventid implies inclusion of all origins and all magnitudes.",
+    "rationale": "The event-selection parameter explicitly describes the two inclusion options implied by a specific-event request."
+  },
+  {
+    "id": "eval-13",
+    "question": "If I split the associated identifiers on commas, is the first entry guaranteed to be the quake's current preferred identifier?",
+    "answerable": false,
+    "gold_ids": [],
+    "required_fact": "An explicit ordering guarantee linking the first list entry to the preferred event identifier would be needed.",
+    "rationale": "The passages define the preferred identifier and the comma-separated list separately. Neither defines the order of the list."
+  },
+  {
+    "id": "eval-14",
+    "question": "After a magnitude is corrected, for how many years does the catalog keep the previous reported value available?",
+    "answerable": false,
+    "gold_ids": [],
+    "required_fact": "A retention period for superseded reported magnitude values would be needed.",
+    "rationale": "The passage about single-event requests covers included magnitudes. It gives no retention duration for a previous value."
+  },
+  {
+    "id": "eval-15",
+    "question": "I'm breaking a large catalog export into smaller queries. How many requests per minute is a client allowed to send?",
+    "answerable": false,
+    "gold_ids": [],
+    "required_fact": "A client request-rate limit with a time interval would be needed.",
+    "rationale": "The documented cap counts events in one query. No selected passage limits the number of requests over time."
+  },
+  {
+    "id": "eval-16",
+    "question": "Two records have exactly the same origin time in a time-sorted query. How does the service decide which one appears first?",
+    "answerable": false,
+    "gold_ids": [],
+    "required_fact": "A secondary sort key or other documented tie-breaking rule would be needed.",
+    "rationale": "The sorting passage lists primary keys and directions. It never specifies the order within a tie."
+  },
+  {
+    "id": "eval-17",
+    "question": "Which field on an event tells me the name of the person who reviewed it?",
+    "answerable": false,
+    "gold_ids": [],
+    "required_fact": "A field identifying the individual reviewer by name would be needed.",
+    "rationale": "The status definition tells whether a human reviewed the event. Network attribution identifies organizations. Neither gives an individual's name."
+  },
+  {
+    "id": "eval-18",
+    "question": "Once a catalog record is edited, what maximum delay does the service guarantee before a search for changed records can find the revision?",
+    "answerable": false,
+    "gold_ids": [],
+    "required_fact": "A guaranteed upper bound on how long a revision takes to become searchable would be needed.",
+    "rationale": "The last-update field and update-time filter describe timestamps and selection. Neither specifies a publication or indexing delay."
+  }
+]

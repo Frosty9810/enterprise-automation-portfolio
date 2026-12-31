@@ -3,6 +3,19 @@ const text=(v,n)=>{if(typeof v!=='string'||!v.trim()||v.length>10000)throw Error
 const rows=(v,n)=>{if(!Array.isArray(v)||!v.length||v.length>100)throw Error(`${n} needs 1–100 rows.`);const seen=new Set();for(const r of v){if(!r||typeof r!=='object')throw Error('Invalid row');text(r.id,'ID');if(seen.has(r.id))throw Error('Duplicate ID: '+r.id);seen.add(r.id);}};
 const finite=(v,n)=>{if(!Number.isFinite(v))throw Error(n+' must be finite.');};
 const metric=(label,value)=>({label,value});
+const byExactId = (left, right) => left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
+
+function snapshotChanged(reference, current) {
+ if (reference === null || reference === current) return false;
+ // Older exports sorted with the runtime's locale. Keep their exact IDs and outputs.
+ try {
+  const previous = JSON.parse(reference);
+  return !Array.isArray(previous) || JSON.stringify(previous.sort(byExactId)) !== current;
+ } catch {
+  return true;
+ }
+}
+
 export function reviewBench(x){
  text(x.rubricVersion,'Rubric version');rows(x.cases,'Cases');
  if(x.frozenSnapshot!==null&&typeof x.frozenSnapshot!=='string')throw Error('Frozen snapshot must be null or the exported snapshot string.');
@@ -10,8 +23,8 @@ export function reviewBench(x){
  const decisions=x.cases.map(c=>{text(c.output,'Output');if(!['accept','reject',null].includes(c.label))throw Error('Label must be accept, reject or null.');if(c.label==='reject')text(c.reason,'Rejection reason');return {id:c.id,status:c.label??'unreviewed',reason:c.label==='reject'?c.reason:c.label==='accept'?'Reviewer accepted under '+x.rubricVersion:'Awaiting human review; excluded from acceptance rate.'};});
  const overlap=x.cases.filter(c=>x.trainingIds.includes(c.id)).map(c=>c.id),reviewed=decisions.filter(c=>c.status!=='unreviewed').length,accepted=decisions.filter(c=>c.status==='accept').length;
  // Exact canonical snapshot, not a short non-cryptographic hash. Store with the exported review.
- const datasetSnapshot=JSON.stringify([...x.cases].sort((a,b)=>a.id.localeCompare(b.id)).map(({id,output})=>({id,output})));
- const changed=x.frozenSnapshot!==null&&x.frozenSnapshot!==datasetSnapshot;
+ const datasetSnapshot=JSON.stringify([...x.cases].sort(byExactId).map(({id,output})=>({id,output})));
+ const changed=snapshotChanged(x.frozenSnapshot,datasetSnapshot);
  return {summary:overlap.length||changed?'Hold: evaluation split overlap or frozen data changed.':`${accepted} accepted / ${reviewed} reviewed; ${x.cases.length-reviewed} still unreviewed.`,decisions,overlap,datasetSnapshot,rubricVersion:x.rubricVersion,changed,acceptanceRate:reviewed?accepted/reviewed:null,metrics:[metric('Accepted by reviewer',accepted),metric('Unreviewed',x.cases.length-reviewed)],scope:'Labels are supplied human judgments, not objective correctness. Export and reuse datasetSnapshot as frozenSnapshot to detect dataset changes. Rubric versions must be set by the reviewer; no authenticated review history.'};
 }
 export function shelfSense(x){
@@ -28,8 +41,22 @@ export function compareRuns(x){
  const models=new Map();const unique=new Set();
  for(const r of x.runs){text(r.model,'Model label');if(!['fixture','local-observed'].includes(r.mode))throw Error('Use fixture or local-observed provenance.');if(!Number.isInteger(r.trial)||r.trial<1)throw Error('Trial must be a positive integer.');const key=JSON.stringify([r.model,r.trial,r.caseId]);if(unique.has(key))throw Error('Duplicate model/trial/case run');unique.add(key);const c=x.cases.find(c=>c.id===r.caseId);if(!c)throw Error('Unknown case ID');if(r.elapsedMs!==null){finite(r.elapsedMs,'Elapsed time');if(r.elapsedMs<0)throw Error('Negative elapsed time');}if(!['ok','error'].includes(r.status))throw Error('Run status must be ok or error');if(r.status==='ok')text(r.output,'Output');const a=models.get(r.model)??[];a.push({...r,pass:r.status==='ok'&&r.output===c.expected});models.set(r.model,a);}
  const trials=[...new Set(x.runs.map(r=>r.trial))];
- const decisions=[...models].map(([id,runs])=>{const expected=trials.length*x.cases.length,passed=runs.filter(r=>r.pass).length;return {id,status:runs.length===expected&&trials.length>=2?'paired replay':'incomplete',reason:`${passed}/${expected} expected runs match; ${expected-runs.length} missing; ${runs.filter(r=>r.status==='error').length} errors; ${trials.length} shared trials.`,passed,expected,provenance:[...new Set(runs.map(r=>r.mode))],meanEnteredMs:runs.every(r=>r.elapsedMs!==null)?runs.reduce((s,r)=>s+r.elapsedMs,0)/runs.length:null};});
- return {summary:'Compare retained outputs under one prompt and rubric; failures remain in the denominator.',decisions,promptVersion:x.promptVersion,rubricVersion:x.rubricVersion,metrics:decisions.map(d=>metric(d.id+' exact matches',d.passed)),scope:'Replay notebook; does not invoke models or verify imported provenance. Entered times are not measured by this page. No billed cost, model ranking or statistical significance claim.'};
+ const expected = trials.length * x.cases.length;
+ const completeModels = [...models.values()].filter(runs => runs.length === expected).length;
+ const decisions = [...models].map(([id,runs]) => {
+  const paired = runs.length === expected && completeModels >= 2 && trials.length >= 2;
+  const passed = runs.filter(r => r.pass).length;
+  const errors = runs.filter(r => r.status === 'error').length;
+  const coverage = `${passed}/${expected} expected runs match; ${expected-runs.length} missing; ${errors} errors.`;
+  return {
+   id, status: paired ? 'paired replay' : 'incomplete',
+   reason: paired ? `${coverage} ${trials.length} shared trials.` : `${coverage} Pairing requires two models with every case in at least two common trials.`,
+   passed, expected, provenance: [...new Set(runs.map(r => r.mode))],
+   meanEnteredMs: runs.every(r => r.elapsedMs !== null) ? runs.reduce((sum,r) => sum+r.elapsedMs,0)/runs.length : null,
+  };
+ });
+ const pairedCount = decisions.filter(row => row.status === 'paired replay').length;
+ return {summary:`Model replays: ${pairedCount} paired, ${decisions.length-pairedCount} incomplete. Failed runs count toward the expected total.`,decisions,promptVersion:x.promptVersion,rubricVersion:x.rubricVersion,metrics:decisions.map(d=>metric(d.id+' exact matches',d.passed)),scope:'Replay notebook; does not invoke models or verify imported provenance. Entered times are not measured by this page. No billed cost, model ranking or statistical significance claim.'};
 }
 export function recommend(x){
  text(x.query,'Query');rows(x.items,'Items');if(!Number.isInteger(x.k)||x.k<1||x.k>x.items.length)throw Error('k must fit the catalog.');if(!Array.isArray(x.relevantIds)||new Set(x.relevantIds).size!==x.relevantIds.length||x.relevantIds.some(id=>!x.items.some(i=>i.id===id)))throw Error('Relevance IDs must be unique catalog IDs.');

@@ -1,4 +1,13 @@
-"""Independent audit of a frozen corpus, labeled questions and a candidate's case rows."""
+"""Independent audit of a frozen corpus, labeled questions and a candidate's case rows.
+
+Recalculate false answers on the public-record panel directly from individual decisions.
+
+>>> query("scorecard.json",
+...       "SELECT sum((value ->> '$.methods.f03.status') = 'answer'), "
+...       "sum((value ->> '$.methods.bm25.status') = 'answer') "
+...       "FROM json_each(?, '$.panels.records.cases') WHERE (value ->> '$.answerable') = 0")
+[(1, 2)]
+"""
 
 import argparse
 import hashlib
@@ -181,7 +190,7 @@ def audit(demo, scorecard):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=(__doc__ or "").partition("\n")[0])
     parser.add_argument("scorecard", type=Path)
     parser.add_argument("--demo", type=Path, default=DEMO)
     args = parser.parse_args()

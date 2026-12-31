@@ -1,4 +1,12 @@
-"""Publish a verified capture into a new directory, writing its receipt last."""
+"""Publish a verified capture into a new directory, writing its receipt last.
+
+Check the published record capture's completion marker for a byte count and a digest per file.
+
+>>> query("inputs/records/captures/capture.json",
+...       "SELECT count(*), sum(length(value ->> '$.sha256') = 64 "
+...       "AND (value ->> '$.bytes') > 0) FROM json_each(?)")
+[(4, 4)]
+"""
 
 import os
 import sys
@@ -43,11 +51,15 @@ def staged_capture(destination, marker):
                     target.mkdir()
                     owned.append((target, target.lstat(), True))
                 else:
-                    data = source.read_bytes()
-                    with target.open("xb") as output:
+                    data = memoryview(source.read_bytes())
+                    # No buffered bytes can change the file after we record its metadata.
+                    with target.open("xb", buffering=0) as output:
                         try:
-                            output.write(data)
-                            output.flush()
+                            while data:
+                                written = output.write(data)
+                                if not written:
+                                    raise OSError(f"Capture write made no progress: {target}")
+                                data = data[written:]
                         finally:
                             owned.append((target, os.fstat(output.fileno()), False))
     except BaseException:

@@ -1,12 +1,25 @@
-"""Exercise both refresh commands without making network requests."""
+"""Exercise both refresh commands without making network requests.
 
+Check the source-file paths and byte sizes a successful USGS refresh must account for.
+
+>>> query("inputs/usgs/sources.json",
+...       "SELECT value ->> '$.snapshot', value ->> '$.octets' "
+...       "FROM json_each(?) ORDER BY key")
+[('snapshots/api.html', 36735), ('snapshots/comcat.html', 72482)]
+"""
+
+import ast
+import doctest
+import errno
 import importlib.util
 import io
 import json
+import sqlite3
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
@@ -24,6 +37,36 @@ def load(name, relative):
 records = load("catalog_records_capture", "inputs/records/capture.py")
 usgs = load("catalog_usgs_capture", "inputs/usgs/verify.py")
 from capture_publication import staged_capture  # noqa: E402
+
+
+class FrozenSqlExamples(unittest.TestCase):
+    def test_seven_module_examples(self):
+        files = (
+            "inputs/capture_publication.py",
+            "inputs/records/capture.py",
+            "inputs/records/verify.py",
+            "inputs/usgs/verify.py",
+            "audit/independent_score.py",
+            "audit/test_independent_score.py",
+            "test_capture.py",
+        )
+        with closing(sqlite3.connect(":memory:")) as db:
+
+            def query(relative, statement):
+                document = (DEMO / relative).read_text(encoding="utf-8")
+                return db.execute(statement, (document,)).fetchall()
+
+            for relative in files:
+                with self.subTest(module=relative):
+                    source = (DEMO / relative).read_text(encoding="utf-8")
+                    doc = ast.get_docstring(ast.parse(source)) or ""
+                    example = doctest.DocTestParser().get_doctest(
+                        doc, {"query": query}, relative, relative, 0
+                    )
+                    messages = []
+                    result = doctest.DocTestRunner().run(example, out=messages.append)
+                    self.assertGreater(result.attempted, 0)
+                    self.assertEqual(result.failed, 0, "".join(messages))
 
 
 class CaptureTests(unittest.TestCase):
@@ -71,6 +114,38 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(
             set(json.loads((self.destination / "capture.json").read_bytes())), set(records.QUERIES)
         )
+
+    def test_partial_marker_write_is_rolled_back_and_capture_can_retry(self):
+        original_open = Path.open
+        marker = self.destination / "capture.json"
+        writes = 0
+
+        class InterruptedFile(io.FileIO):
+            def write(self, data):
+                nonlocal writes
+                writes += 1
+                if writes == 1:
+                    return super().write(data[:1])
+                if writes == 2:
+                    raise OSError(errno.ENOSPC, "simulated full disk")
+                return super().write(data)
+
+        def open_with_interruption(path, mode="r", buffering=-1, **kwargs):
+            if path == marker and mode == "xb":
+                raw = InterruptedFile(path, mode)
+                return raw if buffering == 0 else io.BufferedWriter(raw)
+            return original_open(path, mode, buffering=buffering, **kwargs)
+
+        with patch.object(records.subprocess, "run", self.offline_record):
+            with (
+                patch.object(Path, "open", open_with_interruption),
+                self.assertRaises(OSError) as raised,
+            ):
+                self.capture_records()
+            self.assertEqual(raised.exception.errno, errno.ENOSPC)
+            self.assertFalse(self.destination.exists())
+            self.capture_records()
+        self.assertEqual(set(json.loads(marker.read_bytes())), set(records.QUERIES))
 
     def test_failed_usgs_capture_cleans_owned_workspace_and_retries(self):
         def fail_second(request, **kwargs):

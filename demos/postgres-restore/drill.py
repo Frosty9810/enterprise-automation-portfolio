@@ -59,15 +59,25 @@ def workspace():
             # initdb drops the Administrators SID. Give its user a direct, inheritable grant.
             identity = subprocess.run(
                 ["whoami.exe", "/user", "/fo", "csv", "/nh"],
-                check=True, capture_output=True, timeout=15,
+                check=True,
+                capture_output=True,
+                timeout=15,
             )
             [(_name, sid)] = csv.reader(identity.stdout.decode(errors="replace").splitlines())
             if not re.fullmatch(r"S-1-\d+(?:-\d+)+", sid):
                 raise RuntimeError("could not resolve the current Windows user SID")
             subprocess.run(
-                ["icacls.exe", str(directory), "/inheritance:r", "/grant:r",
-                 f"*{sid}:(OI)(CI)M", "*S-1-5-18:(OI)(CI)F"],
-                check=True, capture_output=True, timeout=15,
+                [
+                    "icacls.exe",
+                    str(directory),
+                    "/inheritance:r",
+                    "/grant:r",
+                    f"*{sid}:(OI)(CI)M",
+                    "*S-1-5-18:(OI)(CI)F",
+                ],
+                check=True,
+                capture_output=True,
+                timeout=15,
             )
         yield directory
     finally:

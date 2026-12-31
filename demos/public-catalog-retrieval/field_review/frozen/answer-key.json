@@ -1,0 +1,303 @@
+[
+  {
+    "id": "field-01",
+    "answerable": false,
+    "expected_disposition": "review",
+    "accepted_evidence": [],
+    "inspected_records": [
+      "census.48"
+    ],
+    "missing_reason": "measure_absent",
+    "missing_fact": "The four crosswalk columns contain identifiers, a postal code and the state name. No area field or conversion basis is present."
+  },
+  {
+    "id": "field-02",
+    "answerable": false,
+    "expected_disposition": "review",
+    "accepted_evidence": [],
+    "inspected_records": [
+      "noaa.8724580.2024-02"
+    ],
+    "missing_reason": "datum_mismatch",
+    "missing_fact": "The selected query binds numbers to STND. This indexed release has no NAVD 88 series and no station-datum conversion offset."
+  },
+  {
+    "id": "field-03",
+    "answerable": false,
+    "expected_disposition": "review",
+    "accepted_evidence": [],
+    "inspected_records": [
+      "noaa.1612340.2024-02"
+    ],
+    "missing_reason": "empty_native_value",
+    "missing_fact": "The HWI field exists but is an empty string in this row. An interval from Key West belongs to a different station."
+  },
+  {
+    "id": "field-04",
+    "answerable": false,
+    "expected_disposition": "review",
+    "accepted_evidence": [],
+    "inspected_records": [
+      "wb.BOL"
+    ],
+    "missing_reason": "historical_period_absent",
+    "missing_fact": "The selected object is a capture of the directory on 2026-12-31. It contains no FY2010 classification history."
+  },
+  {
+    "id": "field-05",
+    "answerable": false,
+    "expected_disposition": "review",
+    "accepted_evidence": [],
+    "inspected_records": [
+      "noaa.1612340.2024-01"
+    ],
+    "missing_reason": "timestamp_absent",
+    "missing_fact": "The monthly row includes the maximum height but has no timestamp for the observation producing it."
+  },
+  {
+    "id": "field-06",
+    "answerable": false,
+    "expected_disposition": "review",
+    "accepted_evidence": [],
+    "inspected_records": [
+      "census.05"
+    ],
+    "missing_reason": "field_absent",
+    "missing_fact": "The state crosswalk supplies codes and a name, with no adoption date."
+  },
+  {
+    "id": "field-07",
+    "answerable": true,
+    "expected_disposition": "propose_for_operator_approval",
+    "expected_value": "Texas",
+    "expected_unit": null,
+    "accepted_evidence": [
+      {
+        "record": "census.48",
+        "native_pointer": "STATE=48/STATE_NAME"
+      }
+    ],
+    "rationale": "The state name is the STATE_NAME value on the row keyed by the string 48."
+  },
+  {
+    "id": "field-08",
+    "answerable": true,
+    "expected_disposition": "propose_for_operator_approval",
+    "expected_value": "AR",
+    "expected_unit": null,
+    "accepted_evidence": [
+      {
+        "record": "census.05",
+        "native_pointer": "STATE=05/STUSAB"
+      }
+    ],
+    "rationale": "The state row maps Arkansas to the postal abbreviation AR."
+  },
+  {
+    "id": "field-09",
+    "answerable": false,
+    "expected_disposition": "review",
+    "accepted_evidence": [],
+    "inspected_records": [
+      "census.12"
+    ],
+    "missing_reason": "historical_period_absent",
+    "missing_fact": "The indexed crosswalk has one observed version and no dated historical GNIS series for 1950."
+  },
+  {
+    "id": "field-10",
+    "answerable": false,
+    "expected_disposition": "review",
+    "accepted_evidence": [],
+    "inspected_records": [
+      "census.35"
+    ],
+    "missing_reason": "geography_grain_mismatch",
+    "missing_fact": "The New Mexico source row identifies a state. No place-level Albuquerque row or city GNIS identifier is indexed."
+  },
+  {
+    "id": "field-11",
+    "answerable": false,
+    "expected_disposition": "review",
+    "accepted_evidence": [],
+    "inspected_records": [
+      "wb.JPN"
+    ],
+    "missing_reason": "empty_native_value",
+    "missing_fact": "adminregion.id exists but contains an empty string. Japan’s broader region EAS and the income group HIC cannot fill this field."
+  },
+  {
+    "id": "field-12",
+    "answerable": true,
+    "expected_disposition": "propose_for_operator_approval",
+    "expected_value": "SSF",
+    "expected_unit": null,
+    "accepted_evidence": [
+      {
+        "record": "wb.KEN",
+        "native_pointer": "/1/0/region/id"
+      }
+    ],
+    "rationale": "The broad region id is SSF; Kenya’s adminregion.id is SSA."
+  },
+  {
+    "id": "field-13",
+    "answerable": true,
+    "expected_disposition": "propose_for_operator_approval",
+    "expected_value": "High income",
+    "expected_unit": null,
+    "accepted_evidence": [
+      {
+        "record": "wb.JPN",
+        "native_pointer": "/1/0/incomeLevel/value"
+      }
+    ],
+    "rationale": "The native display text answers the request; the nearby HIC is the category ID."
+  },
+  {
+    "id": "field-14",
+    "answerable": true,
+    "expected_disposition": "propose_for_operator_approval",
+    "expected_value": "Blend",
+    "expected_unit": null,
+    "accepted_evidence": [
+      {
+        "record": "wb.KEN",
+        "native_pointer": "/1/0/lendingType/value"
+      }
+    ],
+    "rationale": "Use the label value from the Kenya object. IDB is the separate identifier."
+  },
+  {
+    "id": "field-15",
+    "answerable": true,
+    "expected_disposition": "propose_for_operator_approval",
+    "expected_value": "2.243",
+    "expected_unit": "m",
+    "accepted_evidence": [
+      {
+        "record": "noaa.8724580.2024-01",
+        "native_pointer": "/data/0/highest"
+      }
+    ],
+    "rationale": "The field highest in the January row is measured in metres relative to Key West STND."
+  },
+  {
+    "id": "field-16",
+    "answerable": true,
+    "expected_disposition": "propose_for_operator_approval",
+    "expected_value": "1.134",
+    "expected_unit": "m",
+    "accepted_evidence": [
+      {
+        "record": "noaa.1612340.2024-02",
+        "native_pointer": "/data/1/lowest"
+      }
+    ],
+    "rationale": "The lowest field is the requested extremum, separate from the February mean and the January minimum."
+  },
+  {
+    "id": "field-17",
+    "answerable": false,
+    "expected_disposition": "review",
+    "accepted_evidence": [],
+    "inspected_records": [
+      "noaa.8724580.2024-01",
+      "noaa.8724580.2024-02"
+    ],
+    "missing_reason": "outside_indexed_period",
+    "missing_fact": "The frozen raw response also returned March, but no March observation is in the indexed release. Neither January nor February supplies March’s value."
+  },
+  {
+    "id": "field-18",
+    "answerable": false,
+    "expected_disposition": "review",
+    "accepted_evidence": [],
+    "inspected_records": [
+      "wb.KEN"
+    ],
+    "missing_reason": "measure_absent",
+    "missing_fact": "The economy object contains a classification, not the numeric indicator or its observation year."
+  },
+  {
+    "id": "field-19",
+    "answerable": true,
+    "expected_disposition": "propose_for_operator_approval",
+    "expected_value": "0",
+    "expected_unit": null,
+    "accepted_evidence": [
+      {
+        "record": "noaa.8724580.2024-02",
+        "native_pointer": "/data/1/inferred"
+      }
+    ],
+    "rationale": "The raw API field is a string-valued flag. The answer is the recorded value and does not extend its interpretation."
+  },
+  {
+    "id": "field-20",
+    "answerable": false,
+    "expected_disposition": "review",
+    "accepted_evidence": [],
+    "inspected_records": [
+      "wb.BOL"
+    ],
+    "missing_reason": "field_absent",
+    "missing_fact": "The directory gives the current category and no history of when Bolivia entered it. The capture date is not an assignment date."
+  },
+  {
+    "id": "field-21",
+    "answerable": true,
+    "expected_disposition": "propose_for_operator_approval",
+    "expected_value": "1.478",
+    "expected_unit": "m",
+    "accepted_evidence": [
+      {
+        "record": "noaa.1612340.2024-01",
+        "native_pointer": "/data/0/MSL"
+      }
+    ],
+    "rationale": "For this exact month and station, MSL is reported to three decimal places. STND and metric units come from the captured query."
+  },
+  {
+    "id": "field-22",
+    "answerable": true,
+    "expected_disposition": "propose_for_operator_approval",
+    "expected_value": "00294478",
+    "expected_unit": null,
+    "accepted_evidence": [
+      {
+        "record": "census.12",
+        "native_pointer": "STATE=12/STATENS"
+      }
+    ],
+    "rationale": "Census publishes an eight-character string. Its two leading zeros are significant."
+  },
+  {
+    "id": "field-23",
+    "answerable": true,
+    "expected_disposition": "propose_for_operator_approval",
+    "expected_value": "IBD",
+    "expected_unit": null,
+    "accepted_evidence": [
+      {
+        "record": "wb.BOL",
+        "native_pointer": "/1/0/lendingType/id"
+      }
+    ],
+    "rationale": "The code is the native id. The neighbouring display text IBRD is a different field."
+  },
+  {
+    "id": "field-24",
+    "answerable": true,
+    "expected_disposition": "propose_for_operator_approval",
+    "expected_value": "35",
+    "expected_unit": null,
+    "accepted_evidence": [
+      {
+        "record": "census.35",
+        "native_pointer": "STATE=35/STATE"
+      }
+    ],
+    "rationale": "The state crosswalk identifies New Mexico by the exact two-character code 35."
+  }
+]

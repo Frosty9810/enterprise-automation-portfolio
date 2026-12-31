@@ -1,7 +1,6 @@
 """Real SQL integration tests. Modified records below are fault injection only."""
 
 import json
-import os
 import subprocess
 import sys
 from copy import deepcopy
@@ -11,29 +10,10 @@ from pathlib import Path
 
 import psycopg
 import pytest
-from psycopg import sql
-from psycopg.conninfo import make_conninfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import event_time as et  # noqa: E402
 import pipeline as p  # noqa: E402
-
-
-@pytest.fixture
-def db(monkeypatch):
-    import uuid
-
-    name = "test_" + uuid.uuid4().hex
-    schema = sql.Identifier(name)
-    dsn = os.environ["DATABASE_URL"]
-    with psycopg.connect(dsn, connect_timeout=5, autocommit=True) as admin:
-        assert admin.info.server_version // 10000 == 17
-        admin.execute(sql.SQL("CREATE SCHEMA {}").format(schema))
-        monkeypatch.setenv("DATABASE_URL", make_conninfo(dsn, options=f"-c search_path={name}"))
-        try:
-            yield
-        finally:
-            admin.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(schema))
 
 
 @pytest.fixture

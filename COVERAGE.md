@@ -217,3 +217,5 @@ A local analytics workflow routes bounded requests to read-only SQL tools for th
 [Operator walkthrough](demos/analytics-console/README.md)
 
 Read-only React and TypeScript viewer for exported LangGraph reports. Browser checks load actual pending and approved results from a PostgreSQL checkpoint, inspect trace and totals, and verify rejection of an invalid report.
+
+- [Salesforce Account reconciliation preview](demos/salesforce-reconciliation/README.md) compares two synthetic scoped exports with verified Treasury reference data and flags conflicting edits and deletions.

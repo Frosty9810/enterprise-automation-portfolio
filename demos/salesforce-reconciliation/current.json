@@ -1,0 +1,17 @@
+[
+  {
+    "Agency_Code__c": "012",
+    "Name": "Department of Agriculture",
+    "Description": "CRM operator notes"
+  },
+  {
+    "Agency_Code__c": "068",
+    "Name": "EPA legacy name",
+    "Description": "CRM operator notes"
+  },
+  {
+    "Agency_Code__c": "069",
+    "Name": "Transportation partner office",
+    "Description": "CRM operator notes"
+  }
+]

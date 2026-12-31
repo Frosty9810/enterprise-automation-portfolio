@@ -29,7 +29,7 @@ flowchart LR
 
 ## Three decisions you can inspect on GitHub
 
-**Did the first write succeed?** A local CRM saves a case update, but the caller loses the acknowledgement. Follow the second delivery and see why the receiver returns the existing effect. The invoice and case are fixtures. [Recovery tests](demo-lab/billing/test_recovery.py) · [Recorded receipt](reports/billing-recovery.json)
+**Did the first write succeed?** The CRM simulator saves a case update, but the caller loses the acknowledgement. A blind retry could update the case twice. The receipt shows two deliveries and one update to the fixture case. [Duplicate-write recovery tests](demo-lab/billing/test_recovery.py) · [Recorded receipt](reports/billing-recovery.json)
 
 **What happens to a report while it waits for approval?** An analyst requests a daily breakdown of seven historical USGS events. A longer query pauses, a new process resumes the PostgreSQL checkpoint, and the React console shows which steps ran. [LangGraph walkthrough](demos/langgraph-analytics/README.md) · [Query and approval tests](demos/langgraph-analytics/tests/test_analytics.py) · [Operator console](demos/analytics-console/README.md)
 

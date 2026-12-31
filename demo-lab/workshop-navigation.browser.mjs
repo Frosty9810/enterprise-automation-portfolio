@@ -70,7 +70,7 @@ test('workshop links open the selected project in Chromium', async t => {
         } else {
           await expect(page.locator('#labShell')).toBeVisible();
           await expect(page.locator('#projectId')).toHaveText(new RegExp('^' + project.id + ' /'));
-          await expect(page.locator('#toolContent a[href="/api/artifacts/' + project.id + '/source"]')).toBeAttached();
+          await expect(page.locator('#toolContent a[href="/api/artifacts/' + project.id + '/source"]').first()).toBeAttached();
         }
       } finally {
         await page.close();

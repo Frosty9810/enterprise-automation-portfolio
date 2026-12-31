@@ -75,12 +75,16 @@ class TreasuryAcceptance(unittest.TestCase):
             rows = json.loads(snapshot.read_bytes())
             rows[0]["agency_name"] = "fault injection"
             snapshot.write_bytes(json.dumps(rows).encode())
-            self.assertIn("manifest mismatch", self.cli("apply", "--directory", str(directory), code=1))
+            self.assertIn(
+                "manifest mismatch", self.cli("apply", "--directory", str(directory), code=1)
+            )
             manifest = directory / "SOURCE.json"
             changed = json.loads(manifest.read_bytes())
             changed["sha256"] = hashlib.sha256(snapshot.read_bytes()).hexdigest()
             manifest.write_bytes(json.dumps(changed).encode())
-            self.assertIn("pinned Treasury", self.cli("apply", "--directory", str(directory), code=1))
+            self.assertIn(
+                "pinned Treasury", self.cli("apply", "--directory", str(directory), code=1)
+            )
         self.assertEqual(self.docs(), [])
 
     def test_reconciliation_identifies_and_preserves_conflicts(self):

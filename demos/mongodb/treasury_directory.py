@@ -6,10 +6,9 @@ import sys
 from pathlib import Path
 
 from bson.json_util import CANONICAL_JSON_OPTIONS, dumps
+from ledger import local_client
 from pymongo.errors import DuplicateKeyError, PyMongoError
 from pymongo.write_concern import WriteConcern
-
-from ledger import local_client
 
 AGENCY_DEMO = Path(__file__).resolve().parents[1] / "agency-onboarding"
 sys.path.insert(0, str(AGENCY_DEMO))

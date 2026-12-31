@@ -4,11 +4,15 @@ on:
   pull_request:
     paths:
       - 'demos/mongodb/**'
+      - 'demos/agency-onboarding/source.py'
+      - 'demos/agency-onboarding/data/**'
       - '.github/workflows/validate-mongodb.yml'
   push:
     branches: [main]
     paths:
       - 'demos/mongodb/**'
+      - 'demos/agency-onboarding/source.py'
+      - 'demos/agency-onboarding/data/**'
       - '.github/workflows/validate-mongodb.yml'
 
 permissions:
@@ -35,3 +39,5 @@ jobs:
           python-version: "3.14"
       - run: python -m pip install -r demos/mongodb/requirements.txt
       - run: python -m unittest discover -s demos/mongodb -p test_ledger.py -v
+      - name: Reconcile the frozen Treasury agency directory
+        run: python -m unittest discover -s demos/mongodb -p test_treasury_directory.py -v

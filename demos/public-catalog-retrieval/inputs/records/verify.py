@@ -1,4 +1,12 @@
-"""Reconstruct the 17 record cards from the frozen, publisher-native source files."""
+"""Reconstruct the 17 record cards from the frozen, publisher-native source files.
+
+Check the type and value of the USDA identifier in Treasury's native response.
+
+>>> query("inputs/records/captures/treasury.json",
+...       "SELECT value ->> '$.toptier_code', json_type(value, '$.toptier_code') "
+...       "FROM json_each(?, '$.results') WHERE value ->> '$.abbreviation' = 'USDA'")
+[('012', 'text')]
+"""
 
 import argparse
 import csv
@@ -119,7 +127,7 @@ def project(folder):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=(__doc__ or "").partition("\n")[0])
     parser.add_argument("--captures", type=Path, default=ROOT / "captures")
     parser.add_argument("--write-new", type=Path, help="write a new corpus file exclusively")
     args = parser.parse_args()

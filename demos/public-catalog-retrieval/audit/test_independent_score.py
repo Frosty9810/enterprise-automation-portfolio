@@ -1,3 +1,14 @@
+"""Regression tests for the independent score auditor.
+
+Check that every recorded case identity occurs once within its own panel.
+
+>>> query("scorecard.json",
+...       "SELECT panel.key, count(*), count(DISTINCT item.value ->> '$.id') "
+...       "FROM json_each(?, '$.panels') AS panel, json_each(panel.value, '$.cases') AS item "
+...       "GROUP BY panel.key ORDER BY panel.key")
+[('records', 23, 23), ('usgs', 18, 18)]
+"""
+
 import json
 import unittest
 from copy import deepcopy

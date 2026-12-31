@@ -1,4 +1,12 @@
-"""Publish a verified capture into a new directory, writing its receipt last."""
+"""Publish a verified capture into a new directory, writing its receipt last.
+
+Check the published record capture's completion marker for a byte count and a digest per file.
+
+>>> query("inputs/records/captures/capture.json",
+...       "SELECT count(*), sum(length(value ->> '$.sha256') = 64 "
+...       "AND (value ->> '$.bytes') > 0) FROM json_each(?)")
+[(4, 4)]
+"""
 
 import os
 import sys

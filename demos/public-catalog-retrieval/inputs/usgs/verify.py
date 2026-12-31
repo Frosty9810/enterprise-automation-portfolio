@@ -1,4 +1,12 @@
-"""Reconstruct and verify the frozen USGS catalog documentation corpus offline."""
+"""Reconstruct and verify the frozen USGS catalog documentation corpus offline.
+
+Count reconstructed passages from the API reference and field glossary separately.
+
+>>> query("inputs/usgs/corpus.json",
+...       "SELECT value ->> '$.source' AS source, count(*) FROM json_each(?, '$.passages') "
+...       "GROUP BY source ORDER BY source")
+[('api', 9), ('comcat', 9)]
+"""
 
 import argparse
 import json
@@ -221,7 +229,7 @@ def refresh(destination):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=(__doc__ or "").partition("\n")[0])
     parser.add_argument("--refresh", type=Path, metavar="NEW_DIRECTORY")
     args = parser.parse_args()
     if args.refresh is None:

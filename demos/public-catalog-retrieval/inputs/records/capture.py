@@ -1,4 +1,12 @@
-"""Fetch a new set of official source bytes into an explicitly named, new directory."""
+"""Fetch a new set of official source bytes into an explicitly named, new directory.
+
+Find the two CSV responses and their original byte sizes in the frozen capture manifest.
+
+>>> query("inputs/records/captures/capture.json",
+...       "SELECT key, value ->> '$.bytes' FROM json_each(?) "
+...       "WHERE value ->> '$.content_type' = 'text/csv' ORDER BY key")
+[('ecb-2025-01-06.csv', 248), ('ecb-2025-06-30.csv', 246)]
+"""
 
 import argparse
 import hashlib
@@ -26,7 +34,7 @@ QUERIES = {
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=(__doc__ or "").partition("\n")[0])
     parser.add_argument("destination", type=Path)
     destination = parser.parse_args().destination
     with staged_capture(destination, "capture.json") as staged:

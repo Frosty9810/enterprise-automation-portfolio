@@ -4,9 +4,12 @@ import argparse
 import hashlib
 import json
 import subprocess
-import tempfile
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from capture_publication import staged_capture  # noqa: E402
 
 TREASURY = "https://api.usaspending.gov/api/v2/references/toptier_agencies/?format=json"
 CENSUS = "https://www2.census.gov/geo/docs/reference/state.txt"
@@ -26,11 +29,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
     destination = parser.parse_args().destination
-    if destination.exists():
-        parser.error("Choose a new destination directory.")
-    with tempfile.TemporaryDirectory(dir=destination.parent) as temporary:
-        staged = Path(temporary) / "sources"
-        staged.mkdir()
+    with staged_capture(destination, "capture.json") as staged:
         receipts = {}
         for name, url in QUERIES.items():
             path = staged / name
@@ -76,7 +75,6 @@ def main():
         (staged / "capture.json").write_text(
             json.dumps(receipts, indent=2) + "\n", encoding="utf-8", newline="\n"
         )
-        staged.rename(destination)
 
 
 if __name__ == "__main__":

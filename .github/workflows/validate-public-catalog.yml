@@ -49,6 +49,7 @@ jobs:
       - name: Recalculate the results independently and exercise the audit controls
         working-directory: demos/public-catalog-retrieval
         run: |
+          python -B -m unittest -v test_capture
           python -B -m unittest discover -s audit -p "test_*.py"
           python -B audit/independent_score.py scorecard.json
       - name: Locate or install PostgreSQL 17 on Ubuntu

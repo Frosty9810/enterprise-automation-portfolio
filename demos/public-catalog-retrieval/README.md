@@ -27,6 +27,7 @@ python -B inputs/records/verify.py
 node --test provenance.test.mjs evaluation.test.mjs ../../demo-lab/support-evaluation.test.mjs ../../demo-lab/support-intent-policy.test.mjs
 node evaluate.mjs --fit
 node evaluate.mjs --verify
+python -B -m unittest -v test_capture
 python -B -m unittest discover -s audit -p "test_*.py"
 python -B audit/independent_score.py scorecard.json
 python -B record_restore.py
@@ -36,7 +37,7 @@ python -B record_restore.py
 
 ## What a restore has to preserve
 
-The database drill loads native source rows, dumps PostgreSQL, stops the source, restores into an empty cluster and compares each field with independent row expectations. It verifies the column types, nullability and primary keys. Four deliberate value edits keep all three counts unchanged. A second fresh cluster retries the good archive. Dropping its composite ECB key leaves every value intact and still fails verification. Each failure appears in the JSON receipt. The 17 selected records exercise specific edge cases. Performance under load, off-site archive recovery and production failover require separate measurements. [Native row expectations](inputs/records/expected-rows.json) · [Operating procedure for disposable clusters](../postgres-restore/README.md)
+The database drill loads native source rows, dumps PostgreSQL, stops the source, restores into an empty cluster and compares each field with independent row expectations. It checks column types, nullability, primary keys and five publisher-specific check constraints. Eight rolled-back invalid writes exercise code formats, the euro base and finite positive rates. Four deliberate value edits keep all three row counts unchanged. A second fresh cluster retries the good archive. Removing the Treasury code rule, weakening the ECB currency rule under its original name, or dropping the composite ECB key all leave the 17 values intact. Each change fails verification. The JSON receipt identifies each fault. The sample exercises selected edge cases. Performance under load, off-site archive recovery and production failover require separate measurements. [Native row expectations](inputs/records/expected-rows.json) · [Operating procedure for disposable clusters](../postgres-restore/README.md)
 
 ## Ownership and scope
 

@@ -29,7 +29,8 @@ CREATE TABLE census (
 );
 CREATE TABLE ecb (
     series text NOT NULL, date date NOT NULL, currency text NOT NULL,
-    base text NOT NULL CHECK (base = 'EUR'), value numeric NOT NULL CHECK (value > 0),
+    base text NOT NULL CHECK (base = 'EUR'),
+    value numeric NOT NULL CHECK (value > 0 AND value < 'Infinity'::numeric),
     PRIMARY KEY (series, date)
 )
 """
@@ -39,6 +40,35 @@ COLUMNS = {
     "ecb": ("series", "date", "currency", "base", "value"),
 }
 KEYS = {"treasury": ("code",), "census": ("fips",), "ecb": ("series", "date")}
+# PostgreSQL 17's catalog representation of the five publisher-field rules.
+CHECKS = {
+    ("treasury", "treasury_code_check"): "(code ~ '^[0-9]{3}$'::text)",
+    ("census", "census_fips_check"): "(fips ~ '^[0-9]{2}$'::text)",
+    ("census", "census_gnis_check"): "(gnis ~ '^[0-9]{8}$'::text)",
+    ("ecb", "ecb_base_check"): "(base = 'EUR'::text)",
+    ("ecb", "ecb_value_check"): "((value > (0)::numeric) AND (value < 'Infinity'::numeric))",
+}
+INVALID_CODE = "UPDATE treasury SET code = '0X2' WHERE code = '012'"
+INVALID_BASE = "UPDATE ecb SET base = 'USD' WHERE currency = 'JPY'"
+INVALID_WRITES = {
+    "agency code contains a letter": ("treasury_code_check", INVALID_CODE),
+    "FIPS code has three digits": (
+        "census_fips_check",
+        "UPDATE census SET fips = '002' WHERE fips = '02'",
+    ),
+    "GNIS code loses its leading digit": (
+        "census_gnis_check",
+        "UPDATE census SET gnis = right(gnis, 7) WHERE fips = '02'",
+    ),
+    "rate uses a different base currency": ("ecb_base_check", INVALID_BASE),
+    "rate is zero": ("ecb_value_check", "UPDATE ecb SET value = 0 WHERE currency = 'USD'"),
+    "rate is negative": ("ecb_value_check", "UPDATE ecb SET value = -1 WHERE currency = 'USD'"),
+    "rate is NaN": ("ecb_value_check", "UPDATE ecb SET value = 'NaN' WHERE currency = 'USD'"),
+    "rate is infinite": (
+        "ecb_value_check",
+        "UPDATE ecb SET value = 'Infinity' WHERE currency = 'USD'",
+    ),
+}
 FAULTS = """
 UPDATE treasury SET abbreviation = 'DOT' WHERE code = '089';
 UPDATE census SET name = CASE fips WHEN '02' THEN 'Hawaii' ELSE 'Alaska' END
@@ -92,6 +122,46 @@ def verify_schema(server):
                 raise SchemaDrift(f"{table}.{column}: type or nullability differs")
             if primary_key != f"PRIMARY KEY ({', '.join(KEYS[table])})":
                 raise SchemaDrift(f"{table}: primary key differs")
+    result = server.sql("""
+        COPY (
+            SELECT c.relname, k.conname, k.convalidated, pg_get_expr(k.conbin, k.conrelid)
+            FROM pg_constraint k JOIN pg_class c ON c.oid = k.conrelid
+            JOIN pg_namespace n ON n.oid = c.relnamespace
+            WHERE n.nspname = 'public' AND c.relname IN ('treasury','census','ecb')
+              AND k.contype = 'c'
+        ) TO STDOUT WITH CSV
+    """)
+    checks = {
+        (table, name): (valid, expression)
+        for table, name, valid, expression in csv.reader(io.StringIO(result.decode("utf-8")))
+    }
+    for (table, name), expression in CHECKS.items():
+        actual = checks.get((table, name))
+        if actual != ("t", expression):
+            raise SchemaDrift(f"{table}.{name}: expected validated CHECK, found {actual}")
+
+
+def probe_write(server, statement):
+    # pgsql records the exact constraint on SQLSTATE 23514. Other database errors propagate.
+    return (
+        server.sql(f"""
+        BEGIN;
+        CREATE TEMP TABLE probe_result (outcome text NOT NULL);
+        DO $probe$
+        DECLARE rule_name text;
+        BEGIN
+            {statement};
+            INSERT INTO probe_result VALUES ('accepted');
+        EXCEPTION WHEN check_violation THEN
+            GET STACKED DIAGNOSTICS rule_name = CONSTRAINT_NAME;
+            INSERT INTO probe_result VALUES (rule_name);
+        END $probe$;
+        SELECT outcome FROM probe_result;
+        ROLLBACK
+    """)
+        .decode()
+        .strip()
+    )
 
 
 def project_native_rows():
@@ -167,6 +237,29 @@ def reconcile(server, expected):
     return counts
 
 
+def exercise_check_loss(server, expected, baseline, table, rule, change, invalid_write, repair):
+    server.sql(change)
+    counts, changes = differences(server, expected)
+    if counts != baseline or changes:
+        raise ValueError(f"altering {rule} unexpectedly changed published values")
+    if probe_write(server, invalid_write) != "accepted":
+        raise ValueError(f"altering {rule} did not expose the intended invalid write")
+    try:
+        reconcile(server, expected)
+    except SchemaDrift as failure:
+        if not str(failure).startswith(f"{table}.{rule}: expected validated CHECK"):
+            raise
+    else:
+        raise ValueError(f"reconciliation accepted an altered {rule}")
+    server.sql(repair)
+    reconcile(server, expected)
+    return {
+        "constraint": rule,
+        "all_values_unchanged": True,
+        "invalid_write_accepted_then_rolled_back": True,
+    }
+
+
 def run():
     expected = json.loads((RECORDS / "expected-rows.json").read_bytes())
     with workspace() as work:
@@ -185,6 +278,11 @@ def run():
         with Cluster(work / "destination").running() as target:
             initial = restore(target, archive, digest)
             first = reconcile(target, expected)
+            rejected = {}
+            for label, (rule, statement) in INVALID_WRITES.items():
+                rejected[label] = probe_write(target, statement)
+                if rejected[label] != rule:
+                    raise ValueError(f"{label}: expected {rule}, got {rejected[label]}")
             target.sql(FAULTS)
             try:
                 reconcile(target, expected)
@@ -200,6 +298,28 @@ def run():
             if second != first or first != baseline:
                 raise ValueError("row counts differ between source, restore or retry")
             version = clean.command("postgres", "--version").decode().strip()
+            removed_check = exercise_check_loss(
+                clean,
+                expected,
+                baseline,
+                "treasury",
+                "treasury_code_check",
+                "ALTER TABLE treasury DROP CONSTRAINT treasury_code_check",
+                INVALID_CODE,
+                "ALTER TABLE treasury ADD CONSTRAINT treasury_code_check CHECK (code ~ '^[0-9]{3}$')",
+            )
+            weakened_check = exercise_check_loss(
+                clean,
+                expected,
+                baseline,
+                "ecb",
+                "ecb_base_check",
+                """ALTER TABLE ecb DROP CONSTRAINT ecb_base_check;
+                   ALTER TABLE ecb ADD CONSTRAINT ecb_base_check CHECK (base IN ('EUR', 'USD'))""",
+                INVALID_BASE,
+                """ALTER TABLE ecb DROP CONSTRAINT ecb_base_check;
+                   ALTER TABLE ecb ADD CONSTRAINT ecb_base_check CHECK (base = 'EUR')""",
+            )
             # Keep all values intact. A CSV-only comparison cannot see a missing key.
             clean.sql("ALTER TABLE ecb DROP CONSTRAINT ecb_pkey")
             counts_without_key, value_changes = differences(clean, expected)
@@ -227,6 +347,9 @@ def run():
             "deliberate_edits_detected": changes,
             "schema_fault_preserved_all_values": True,
             "schema_fault_detected": schema_fault,
+            "invalid_writes_rejected_by_constraint": rejected,
+            "removed_check_detected": removed_check,
+            "weakened_check_detected": weakened_check,
         }
 
 

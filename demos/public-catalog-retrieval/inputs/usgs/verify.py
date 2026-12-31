@@ -2,13 +2,16 @@
 
 import argparse
 import json
-import shutil
+import sys
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import Request, urlopen
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from capture_publication import staged_capture  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 URLS = {
@@ -181,9 +184,8 @@ def verify(root):
 
 
 def refresh(destination):
-    destination.mkdir()  # Exclusive creation protects the frozen release and earlier captures.
-    try:
-        (destination / "snapshots").mkdir()
+    with staged_capture(destination, "receipt.json") as stage:
+        (stage / "snapshots").mkdir()
         sources = {}
         for source, url in URLS.items():
             request = Request(url, headers={"Accept-Encoding": "identity"})
@@ -191,7 +193,7 @@ def refresh(destination):
                 raw = response.read(1_000_001)
                 check(len(raw) <= 1_000_000, "Documentation response exceeds the capture limit")
                 snapshot = f"snapshots/{source}.html"
-                (destination / snapshot).write_bytes(raw)
+                (stage / snapshot).write_bytes(raw)
                 sources[source] = {
                     "url": url,
                     "snapshot": snapshot,
@@ -204,9 +206,9 @@ def refresh(destination):
                     "last_modified": response.headers.get("Last-Modified"),
                 }
         manifest = json_bytes(sources)
-        (destination / "sources.json").write_bytes(manifest)
-        corpus = json_bytes(rebuild(destination))
-        (destination / "corpus.json").write_bytes(corpus)
+        (stage / "sources.json").write_bytes(manifest)
+        corpus = json_bytes(rebuild(stage))
+        (stage / "corpus.json").write_bytes(corpus)
         receipt = {
             "stage": "new capture for comparison with the frozen benchmark",
             "passages": len(json.loads(corpus)["passages"]),
@@ -214,11 +216,8 @@ def refresh(destination):
             "corpus_sha256": digest(corpus),
             "matches_frozen_passages": corpus == (ROOT / "corpus.json").read_bytes(),
         }
-        (destination / "receipt.json").write_bytes(json_bytes(receipt))
-        verify(destination)
-    except BaseException:
-        shutil.rmtree(destination)
-        raise
+        (stage / "receipt.json").write_bytes(json_bytes(receipt))
+        verify(stage)
 
 
 if __name__ == "__main__":

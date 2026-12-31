@@ -1,0 +1,35 @@
+name: Validate Backend recovery
+on:
+  pull_request:
+    paths:
+      - "demos/backend-recovery/**"
+      - "COVERAGE.md"
+      - ".github/workflows/validate-backend-recovery.yml"
+  push:
+    paths:
+      - "demos/backend-recovery/**"
+      - "COVERAGE.md"
+      - ".github/workflows/validate-backend-recovery.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  recovery:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: demos/backend-recovery
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.14"
+      - run: python -m unittest -v
+      - run: python -m pip install ruff==0.16.6
+      - run: python -m ruff check .
+      - run: python -m ruff format --check .

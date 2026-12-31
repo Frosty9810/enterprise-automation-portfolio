@@ -1,0 +1,21 @@
+{
+  "version": "usgs-catalog-metadata-v1",
+  "stage": "source freeze before question labeling, indexing or retrieval",
+  "frozen_at_utc": "2026-12-31T21:51:49+00:00",
+  "passages": 18,
+  "source_counts": {
+    "comcat": 9,
+    "api": 9
+  },
+  "corpus_sha256": "e13cc13599aa2b516e814408f17b4822f2003ba856fc72513884df60355a6cf6",
+  "sources_manifest_sha256": "b817d73c56842b1d6accf61d7292820db322af9d90350a1b419ea9f92d13047c",
+  "rights": {
+    "attribution": "U.S. Geological Survey, Earthquake Hazards Program",
+    "scope": "The 18 selected passages document the agency's catalog fields and API implementation. The agency publishes this material on both pages. The selected text bears no outside author credit. The raw HTML is a capture for inspection; linked images, logo, external standards, linked content, scripts and stylesheets are outside the text corpus.",
+    "usgs_policy": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "designation": "U.S. public domain for USGS-authored information under the linked policy."
+  },
+  "projection": "ComCat selects only the Description value for the exact glossary key. API selects the fourth cell (description including inline notes) in the unique parameter row with this exact first-cell name. Source response is UTF-8. Decode HTML character references, join inline text and collapse whitespace to one ASCII space, treating small notes and block text as word boundaries. Preserve case, punctuation and order.",
+  "passage_sha256_rule": "SHA-256 of UTF-8 normalized text alone; titles and provenance separately covered by corpus bytes.",
+  "file_sha256_rule": "SHA-256 of the complete file bytes. Generated JSON uses two spaces, UTF-8, LF and a terminal LF."
+}

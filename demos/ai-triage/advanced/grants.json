@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "grants": [
+    {"principal":"demo-reader","tool":"lookup_runbook","topic":"partner-webhook-504","runbook_id":"INT-07"}
+  ]
+}

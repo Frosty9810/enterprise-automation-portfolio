@@ -1,0 +1,1317 @@
+{
+  "version": 1,
+  "protocol_sha256": "345404c1217cf21d88eac83ab588bf2c5c96b811065349dec9e3abb9553a18f6",
+  "development_sha256": "7d65f40f5bddf73c35e4424e64f8f890b57a2fb144b30381ea6d7895f5a3b579",
+  "bm25_threshold": 8,
+  "calibration": {
+    "version": 1,
+    "protocol_sha256": "345404c1217cf21d88eac83ab588bf2c5c96b811065349dec9e3abb9553a18f6",
+    "corpus_sha256": "e13cc13599aa2b516e814408f17b4822f2003ba856fc72513884df60355a6cf6",
+    "development_sha256": "7d65f40f5bddf73c35e4424e64f8f890b57a2fb144b30381ea6d7895f5a3b579",
+    "development_questions": 6,
+    "threshold": 8,
+    "trials": [
+      {
+        "threshold": 0,
+        "balanced_correctness": 0.375,
+        "false_answers": 2,
+        "supported_citations": 3
+      },
+      {
+        "threshold": 1,
+        "balanced_correctness": 0.375,
+        "false_answers": 2,
+        "supported_citations": 3
+      },
+      {
+        "threshold": 2,
+        "balanced_correctness": 0.375,
+        "false_answers": 2,
+        "supported_citations": 3
+      },
+      {
+        "threshold": 4,
+        "balanced_correctness": 0.375,
+        "false_answers": 2,
+        "supported_citations": 3
+      },
+      {
+        "threshold": 8,
+        "balanced_correctness": 0.625,
+        "false_answers": 0,
+        "supported_citations": 1
+      },
+      {
+        "threshold": 16,
+        "balanced_correctness": 0.5,
+        "false_answers": 0,
+        "supported_citations": 0
+      }
+    ]
+  },
+  "external_calls": 0,
+  "panels": {
+    "usgs": {
+      "corpus_sha256": "e13cc13599aa2b516e814408f17b4822f2003ba856fc72513884df60355a6cf6",
+      "evaluation_sha256": "2d4cd07c73ca616eb09e727a283f3d9cb144ee21fe2fc1855d98ffb17368aecd",
+      "cases": [
+        {
+          "id": "eval-01",
+          "question": "Our importer treats the preferred identifier on an earthquake record as a permanent key. Can that identifier change for the same event?",
+          "publisher": "usgs",
+          "answerable": true,
+          "gold_ids": [
+            "comcat.id"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "comcat.id",
+                "comcat.ids",
+                "comcat.magSource"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eval-02",
+          "question": "I need to match a quake against identifiers used for the same event elsewhere. Which property gives me those identifiers, and how do I split its value?",
+          "publisher": "usgs",
+          "answerable": true,
+          "gold_ids": [
+            "comcat.ids"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "comcat.id",
+                "api.eventid",
+                "comcat.time"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eval-03",
+          "question": "The displayed magnitude came from a particular network. Where on the returned record can I find who originally supplied that measurement?",
+          "publisher": "usgs",
+          "answerable": true,
+          "gold_ids": [
+            "comcat.magSource"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "comcat.magSource",
+                "api.catalog",
+                "comcat.locationSource"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eval-04",
+          "question": "Several agencies contributed to this event. Which single record field names the network the catalog prefers for the event overall?",
+          "publisher": "usgs",
+          "answerable": true,
+          "gold_ids": [
+            "comcat.net"
+          ],
+          "methods": {
+            "f03": {
+              "status": "answer",
+              "citation": {
+                "id": "api.catalog",
+                "quote": "Limit to events from a specified catalog. Use the Catalogs Method to find available catalogs. NOTE: when catalog and contributor are omitted, the most preferred information from any catalog or contributor for the event is returned.",
+                "sha256": "bcfa73f86407d922120eb830902db69ad8b4ba01e2b6b50e9047a204734729a4",
+                "url": "https://earthquake.usgs.gov/fdsnws/event/1/#catalog",
+                "f03_evidence_sha256": "e9850ec07f61e6449f74818f3c9a3629b7f3ccb1bb3a7ded39b7a4913dd13e5c"
+              },
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "api.contributor",
+                "api.catalog",
+                "comcat.magSource"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eval-05",
+          "question": "I'm decoding the numeric timestamp for when the earthquake happened. Does the clock count seconds or milliseconds, and are leap seconds included?",
+          "publisher": "usgs",
+          "answerable": true,
+          "gold_ids": [
+            "comcat.time"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "comcat.time",
+                "comcat.updated",
+                "api.eventid"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eval-06",
+          "question": "A June earthquake was corrected in August. In the returned record, which timestamp represents the last edit, and what unit does its numeric form use?",
+          "publisher": "usgs",
+          "answerable": true,
+          "gold_ids": [
+            "comcat.updated"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "comcat.updated",
+                "comcat.time",
+                "api.catalog"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eval-07",
+          "question": "Yesterday's import is complete. For the next search I still need older earthquakes if someone edited their records since that run. Which filter should I send?",
+          "publisher": "usgs",
+          "answerable": true,
+          "gold_ids": [
+            "api.updatedafter"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "comcat.updated",
+                "comcat.time",
+                "comcat.magSource"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eval-08",
+          "question": "My query ends at an ISO date-time with no zone attached. Which zone will the service use, and does a quake exactly at the closing instant qualify?",
+          "publisher": "usgs",
+          "answerable": true,
+          "gold_ids": [
+            "api.endtime"
+          ],
+          "methods": {
+            "f03": {
+              "status": "answer",
+              "citation": {
+                "id": "comcat.time",
+                "quote": "Time when the event occurred. Times are reported in milliseconds since the epoch ( 1970-01-01T00:00:00.000Z), and do not include leap seconds. In certain output formats, the date is formatted for readability.",
+                "sha256": "8cbc31cd17adabdd28be03486bd782f9b3aa170713bf2f5491d3e9cd82a9bed8",
+                "url": "https://earthquake.usgs.gov/data/comcat/data-eventterms.php#time",
+                "f03_evidence_sha256": "bd5789dd3930ab37d3cec14f4cbd909e22a0a16bbc5fb98bc98263edf05094eb"
+              },
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "api.limit",
+                "api.offset",
+                "comcat.ids"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eval-09",
+          "question": "My exporter asks for 20,001 events in one query. What maximum has it crossed, and which HTTP response code should it expect?",
+          "publisher": "usgs",
+          "answerable": true,
+          "gold_ids": [
+            "api.limit"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "api.limit",
+                "comcat.time",
+                "comcat.status"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eval-10",
+          "question": "On a fixed result set, my first page consumed positions 1 through 25. Which query setting chooses where the next page begins, and what value resumes at the next event?",
+          "publisher": "usgs",
+          "answerable": true,
+          "gold_ids": [
+            "api.offset"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "api.offset",
+                "api.endtime",
+                "api.starttime"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eval-11",
+          "question": "If my search names neither a catalog nor a contributing organization, what information is returned when several sources describe a quake?",
+          "publisher": "usgs",
+          "answerable": true,
+          "gold_ids": [
+            "api.catalog",
+            "api.contributor"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "api.catalog",
+                "api.contributor",
+                "comcat.sources"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eval-12",
+          "question": "When I request just one quake by identifier, do I have to ask separately for all of its origins and magnitude estimates?",
+          "publisher": "usgs",
+          "answerable": true,
+          "gold_ids": [
+            "api.eventid"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "api.orderby",
+                "comcat.time",
+                "api.limit"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eval-13",
+          "question": "If I split the associated identifiers on commas, is the first entry guaranteed to be the quake's current preferred identifier?",
+          "publisher": "usgs",
+          "answerable": false,
+          "gold_ids": [],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "comcat.id",
+                "comcat.net",
+                "api.eventid"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eval-14",
+          "question": "After a magnitude is corrected, for how many years does the catalog keep the previous reported value available?",
+          "publisher": "usgs",
+          "answerable": false,
+          "gold_ids": [],
+          "methods": {
+            "f03": {
+              "status": "answer",
+              "citation": {
+                "id": "api.catalog",
+                "quote": "Limit to events from a specified catalog. Use the Catalogs Method to find available catalogs. NOTE: when catalog and contributor are omitted, the most preferred information from any catalog or contributor for the event is returned.",
+                "sha256": "bcfa73f86407d922120eb830902db69ad8b4ba01e2b6b50e9047a204734729a4",
+                "url": "https://earthquake.usgs.gov/fdsnws/event/1/#catalog",
+                "f03_evidence_sha256": "e9850ec07f61e6449f74818f3c9a3629b7f3ccb1bb3a7ded39b7a4913dd13e5c"
+              },
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "api.catalog",
+                "comcat.magSource",
+                "api.contributor"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eval-15",
+          "question": "I'm breaking a large catalog export into smaller queries. How many requests per minute is a client allowed to send?",
+          "publisher": "usgs",
+          "answerable": false,
+          "gold_ids": [],
+          "methods": {
+            "f03": {
+              "status": "answer",
+              "citation": {
+                "id": "api.catalog",
+                "quote": "Limit to events from a specified catalog. Use the Catalogs Method to find available catalogs. NOTE: when catalog and contributor are omitted, the most preferred information from any catalog or contributor for the event is returned.",
+                "sha256": "bcfa73f86407d922120eb830902db69ad8b4ba01e2b6b50e9047a204734729a4",
+                "url": "https://earthquake.usgs.gov/fdsnws/event/1/#catalog",
+                "f03_evidence_sha256": "e9850ec07f61e6449f74818f3c9a3629b7f3ccb1bb3a7ded39b7a4913dd13e5c"
+              },
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "api.catalog",
+                "api.contributor",
+                "api.limit"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eval-16",
+          "question": "Two records have exactly the same origin time in a time-sorted query. How does the service decide which one appears first?",
+          "publisher": "usgs",
+          "answerable": false,
+          "gold_ids": [],
+          "methods": {
+            "f03": {
+              "status": "answer",
+              "citation": {
+                "id": "comcat.time",
+                "quote": "Time when the event occurred. Times are reported in milliseconds since the epoch ( 1970-01-01T00:00:00.000Z), and do not include leap seconds. In certain output formats, the date is formatted for readability.",
+                "sha256": "8cbc31cd17adabdd28be03486bd782f9b3aa170713bf2f5491d3e9cd82a9bed8",
+                "url": "https://earthquake.usgs.gov/data/comcat/data-eventterms.php#time",
+                "f03_evidence_sha256": "bd5789dd3930ab37d3cec14f4cbd909e22a0a16bbc5fb98bc98263edf05094eb"
+              },
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "api.orderby",
+                "comcat.updated",
+                "comcat.time"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eval-17",
+          "question": "Which field on an event tells me the name of the person who reviewed it?",
+          "publisher": "usgs",
+          "answerable": false,
+          "gold_ids": [],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "comcat.ids",
+                "comcat.status",
+                "api.endtime"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eval-18",
+          "question": "Once a catalog record is edited, what maximum delay does the service guarantee before a search for changed records can find the revision?",
+          "publisher": "usgs",
+          "answerable": false,
+          "gold_ids": [],
+          "methods": {
+            "f03": {
+              "status": "answer",
+              "citation": {
+                "id": "api.catalog",
+                "quote": "Limit to events from a specified catalog. Use the Catalogs Method to find available catalogs. NOTE: when catalog and contributor are omitted, the most preferred information from any catalog or contributor for the event is returned.",
+                "sha256": "bcfa73f86407d922120eb830902db69ad8b4ba01e2b6b50e9047a204734729a4",
+                "url": "https://earthquake.usgs.gov/fdsnws/event/1/#catalog",
+                "f03_evidence_sha256": "e9850ec07f61e6449f74818f3c9a3629b7f3ccb1bb3a7ded39b7a4913dd13e5c"
+              },
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "api.catalog",
+                "api.contributor",
+                "api.endtime"
+              ]
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "f03": {
+          "answerable": 12,
+          "unsupported": 6,
+          "answers": 6,
+          "top1_hits": 0,
+          "false_answers": 4,
+          "supported_citations": 0,
+          "first_citation_hit_rate": 0,
+          "unsupported_answer_rate": 0.6666666666666666,
+          "citation_precision": 0
+        },
+        "bm25": {
+          "answerable": 12,
+          "unsupported": 6,
+          "answers": 0,
+          "top1_hits": 0,
+          "false_answers": 0,
+          "supported_citations": 0,
+          "first_citation_hit_rate": 0,
+          "unsupported_answer_rate": 0,
+          "citation_precision": null,
+          "macro_recall_at_3": 0.5833333333333334
+        }
+      },
+      "by_publisher": {
+        "usgs": {
+          "f03": {
+            "answerable": 12,
+            "unsupported": 6,
+            "answers": 6,
+            "top1_hits": 0,
+            "false_answers": 4,
+            "supported_citations": 0,
+            "first_citation_hit_rate": 0,
+            "unsupported_answer_rate": 0.6666666666666666,
+            "citation_precision": 0
+          },
+          "bm25": {
+            "answerable": 12,
+            "unsupported": 6,
+            "answers": 0,
+            "top1_hits": 0,
+            "false_answers": 0,
+            "supported_citations": 0,
+            "first_citation_hit_rate": 0,
+            "unsupported_answer_rate": 0,
+            "citation_precision": null,
+            "macro_recall_at_3": 0.5833333333333334
+          }
+        }
+      }
+    },
+    "records": {
+      "corpus_sha256": "725d22ea419e86019eb4d1be472ef7c887e3543f35cac529096a52541c4dd3dc",
+      "evaluation_sha256": "aac6bfea92ad352cb1ff5b8c789ac8a90c4e7826cab1e814f0dab3d45892dd96",
+      "cases": [
+        {
+          "id": "record-01",
+          "question": "I'm importing the agriculture department from USAspending. What three-character top-tier code goes in its agency key?",
+          "publisher": "treasury",
+          "answerable": true,
+          "gold_ids": [
+            "treasury.012"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "answer",
+              "citation": {
+                "id": "treasury.012",
+                "quote": "The USAspending top-tier agency code for Department of Agriculture is 012. The agency abbreviation is USDA.",
+                "sha256": "d2c4302cbb61fe2ae7f2a641565e52775c3bb3679f2883c0e8606c5c79a00ebf",
+                "url": "https://api.usaspending.gov/api/v2/references/toptier_agencies/?format=json"
+              },
+              "ranked_ids": [
+                "treasury.012",
+                "treasury.069",
+                "treasury.089"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-02",
+          "question": "An upstream record spells out Environmental Protection Agency. Which abbreviation should appear on the destination row?",
+          "publisher": "treasury",
+          "answerable": true,
+          "gold_ids": [
+            "treasury.068"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "answer",
+              "citation": {
+                "id": "treasury.068",
+                "quote": "The USAspending top-tier agency code for Environmental Protection Agency is 068. The agency abbreviation is EPA.",
+                "sha256": "d9b2811fb780765f8c754efcd08550d8b8e638c831a2d6efaff82bda4f0cfd23",
+                "url": "https://api.usaspending.gov/api/v2/references/toptier_agencies/?format=json"
+              },
+              "ranked_ids": [
+                "treasury.068",
+                "treasury.012",
+                "treasury.069"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-03",
+          "question": "A partner sent top-tier code 069 without a name. Which US department should our agency import display?",
+          "publisher": "treasury",
+          "answerable": true,
+          "gold_ids": [
+            "treasury.069"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "treasury.069",
+                "treasury.012",
+                "treasury.089"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-04",
+          "question": "I received the abbreviation DOE. Which agency name and top-tier code belong to it in the federal directory?",
+          "publisher": "treasury",
+          "answerable": true,
+          "gold_ids": [
+            "treasury.089"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "treasury.089",
+                "treasury.068",
+                "treasury.012"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-05",
+          "question": "The federal spending directory has a Department of Defense entry. What identifier and short form does it publish?",
+          "publisher": "treasury",
+          "answerable": true,
+          "gold_ids": [
+            "treasury.097"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "treasury.097",
+                "census.11",
+                "treasury.012"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-06",
+          "question": "When was the Department of Energy first assigned its current USAspending agency code?",
+          "publisher": "treasury",
+          "answerable": false,
+          "gold_ids": [],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "answer",
+              "citation": {
+                "id": "treasury.089",
+                "quote": "The USAspending top-tier agency code for Department of Energy is 089. The agency abbreviation is DOE.",
+                "sha256": "ad7ad4e3309846cca9c744c048db14d2eeaef1f17be7fc6a48bdea77e2a2b684",
+                "url": "https://api.usaspending.gov/api/v2/references/toptier_agencies/?format=json"
+              },
+              "ranked_ids": [
+                "treasury.089",
+                "treasury.012",
+                "treasury.069"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-07",
+          "question": "Which office or contact at the Environmental Protection Agency approves changes to its spending-directory identifier?",
+          "publisher": "treasury",
+          "answerable": false,
+          "gold_ids": [],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "answer",
+              "citation": {
+                "id": "treasury.068",
+                "quote": "The USAspending top-tier agency code for Environmental Protection Agency is 068. The agency abbreviation is EPA.",
+                "sha256": "d9b2811fb780765f8c754efcd08550d8b8e638c831a2d6efaff82bda4f0cfd23",
+                "url": "https://api.usaspending.gov/api/v2/references/toptier_agencies/?format=json"
+              },
+              "ranked_ids": [
+                "treasury.068",
+                "census.02",
+                "census.06"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-08",
+          "question": "Our Alaska address arrives with the postal value AK. What two-digit state FIPS string should the warehouse retain?",
+          "publisher": "census",
+          "answerable": true,
+          "gold_ids": [
+            "census.02"
+          ],
+          "methods": {
+            "f03": {
+              "status": "answer",
+              "citation": {
+                "id": "census.02",
+                "quote": "The Census state or state-equivalent record for Alaska has FIPS code 02, postal abbreviation AK, and GNIS identifier 01785533.",
+                "sha256": "5be8a54b5eb342304139311b12896d7bcfcbdb0e9f67ef79de9e198ff77b52ac",
+                "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+                "f03_evidence_sha256": "13bead4ee6b36f5610cf5b03df86b2c3a5342eddfc8f7a6c3ae9b1077527e9b5"
+              },
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "census.02",
+                "census.06",
+                "census.15"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-09",
+          "question": "A California crosswalk contains both a FIPS code and a longer GNIS identifier. What are the two exact strings?",
+          "publisher": "census",
+          "answerable": true,
+          "gold_ids": [
+            "census.06"
+          ],
+          "methods": {
+            "f03": {
+              "status": "answer",
+              "citation": {
+                "id": "census.06",
+                "quote": "The Census state or state-equivalent record for California has FIPS code 06, postal abbreviation CA, and GNIS identifier 01779778.",
+                "sha256": "0a6cb0226435770cefb79bb6f0d3790a202aeffe1852de1d5d94a1c7ac30af23",
+                "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+                "f03_evidence_sha256": "cdf2d95ec591e0f1b600a08805deee69f02fc719563f818b823ee0f36daf81e5"
+              },
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "census.06",
+                "census.02",
+                "census.15"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-10",
+          "question": "What two-letter postal abbreviation does the Census record with state-equivalent FIPS 11 use?",
+          "publisher": "census",
+          "answerable": true,
+          "gold_ids": [
+            "census.11"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "census.11",
+                "census.02",
+                "census.06"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-11",
+          "question": "Which area name and postal abbreviation correspond to Census state FIPS 15?",
+          "publisher": "census",
+          "answerable": true,
+          "gold_ids": [
+            "census.15"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "census.15",
+                "census.02",
+                "census.06"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-12",
+          "question": "I'm joining Puerto Rico using the Census geographic names identifier. What GNIS value should I preserve, including the leading zero?",
+          "publisher": "census",
+          "answerable": true,
+          "gold_ids": [
+            "census.72"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "answer",
+              "citation": {
+                "id": "census.72",
+                "quote": "The Census state or state-equivalent record for Puerto Rico has FIPS code 72, postal abbreviation PR, and GNIS identifier 01779808.",
+                "sha256": "d9727136984d188b1b779cba4376c507727a2eda902c65dbc9f0fffe49695956",
+                "url": "https://www2.census.gov/geo/docs/reference/state.txt"
+              },
+              "ranked_ids": [
+                "census.72",
+                "census.02",
+                "census.06"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-13",
+          "question": "Which two-digit Census FIPS code identifies the U.S. Virgin Islands?",
+          "publisher": "census",
+          "answerable": true,
+          "gold_ids": [
+            "census.78"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "answer",
+              "citation": {
+                "id": "census.78",
+                "quote": "The Census state or state-equivalent record for U.S. Virgin Islands has FIPS code 78, postal abbreviation VI, and GNIS identifier 01802710.",
+                "sha256": "cb2356388dbc3c1560bac4f2f4b08431df1148f20334ae8bf9a8605bcb8ac46e",
+                "url": "https://www2.census.gov/geo/docs/reference/state.txt"
+              },
+              "ranked_ids": [
+                "census.78",
+                "census.02",
+                "census.06"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-14",
+          "question": "How many residents lived in Puerto Rico when its Census geographic names identifier was assigned?",
+          "publisher": "census",
+          "answerable": false,
+          "gold_ids": [],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "census.72",
+                "census.02",
+                "census.06"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-15",
+          "question": "What is the county-level FIPS code for the county that includes Honolulu in Hawaii?",
+          "publisher": "census",
+          "answerable": false,
+          "gold_ids": [],
+          "methods": {
+            "f03": {
+              "status": "answer",
+              "citation": {
+                "id": "census.15",
+                "quote": "The Census state or state-equivalent record for Hawaii has FIPS code 15, postal abbreviation HI, and GNIS identifier 01779782.",
+                "sha256": "045509606d0faf3366a4af78b554ad01b8ed5728354c2e5c32fedbefbb3f91a6",
+                "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+                "f03_evidence_sha256": "4be266ecbb2dc17de997fb4b9a8053f552b70aa8722b34be597e6c2803d56c13"
+              },
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "census.15",
+                "treasury.012",
+                "treasury.068"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-16",
+          "question": "For a ledger dated January 6, 2025, how many pounds sterling did the European Central Bank quote per euro?",
+          "publisher": "ecb",
+          "answerable": true,
+          "gold_ids": [
+            "ecb.GBP.2025-01-06"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "ecb.GBP.2025-01-06",
+                "ecb.GBP.2025-06-30",
+                "ecb.JPY.2025-01-06"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-17",
+          "question": "I need the ECB reference quotation in Japanese yen for one euro on 2025-01-06. What was the published value?",
+          "publisher": "ecb",
+          "answerable": true,
+          "gold_ids": [
+            "ecb.JPY.2025-01-06"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "answer",
+              "citation": {
+                "id": "ecb.JPY.2025-01-06",
+                "quote": "On 2025-01-06 the ECB daily reference exchange rate was 163.25 Japanese yen (JPY) per euro (EUR).",
+                "sha256": "2b98d0f83022cf1af3f15ebed8fdbddaed7e2c17f420407fa4eb033e2e61b9b2",
+                "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP+JPY+USD.EUR.SP00.A?startPeriod=2025-01-06&endPeriod=2025-01-06&format=csvdata&detail=dataonly"
+              },
+              "ranked_ids": [
+                "ecb.JPY.2025-01-06",
+                "ecb.JPY.2025-06-30",
+                "ecb.GBP.2025-01-06"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-18",
+          "question": "Which US-dollar value should I compare to a one-euro ECB reference entry dated 6 January 2025?",
+          "publisher": "ecb",
+          "answerable": true,
+          "gold_ids": [
+            "ecb.USD.2025-01-06"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "ecb.USD.2025-01-06",
+                "ecb.USD.2025-06-30",
+                "ecb.GBP.2025-01-06"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-19",
+          "question": "At the June 30, 2025 close of our reporting period, what sterling-per-euro reference figure did the ECB publish for that day?",
+          "publisher": "ecb",
+          "answerable": true,
+          "gold_ids": [
+            "ecb.GBP.2025-06-30"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "ecb.GBP.2025-06-30",
+                "ecb.JPY.2025-06-30",
+                "ecb.USD.2025-06-30"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-20",
+          "question": "For 30 June 2025, how many units of Japan's currency did the central bank's euro reference represent?",
+          "publisher": "ecb",
+          "answerable": true,
+          "gold_ids": [
+            "ecb.JPY.2025-06-30"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "ecb.GBP.2025-06-30",
+                "ecb.JPY.2025-06-30",
+                "ecb.USD.2025-06-30"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-21",
+          "question": "At 2025-06-30, one euro corresponds to how many US dollars in the ECB daily series?",
+          "publisher": "ecb",
+          "answerable": true,
+          "gold_ids": [
+            "ecb.USD.2025-06-30"
+          ],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "answer",
+              "citation": {
+                "id": "ecb.USD.2025-06-30",
+                "quote": "On 2025-06-30 the ECB daily reference exchange rate was 1.172 US dollars (USD) per euro (EUR).",
+                "sha256": "91e48cf11dfd475a3bf28513c29ebf7bba8d1c9d853628574ee16eb1d286fda0",
+                "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP+JPY+USD.EUR.SP00.A?startPeriod=2025-06-30&endPeriod=2025-06-30&format=csvdata&detail=dataonly"
+              },
+              "ranked_ids": [
+                "ecb.USD.2025-06-30",
+                "ecb.USD.2025-01-06",
+                "ecb.GBP.2025-06-30"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-22",
+          "question": "How many yen per euro did the ECB publish on January 7, 2025?",
+          "publisher": "ecb",
+          "answerable": false,
+          "gold_ids": [],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "ecb.JPY.2025-01-06",
+                "ecb.JPY.2025-06-30",
+                "ecb.GBP.2025-01-06"
+              ]
+            }
+          }
+        },
+        {
+          "id": "record-23",
+          "question": "For the dollar quotation of June 30, 2025, what bid–ask spread did a customer actually pay?",
+          "publisher": "ecb",
+          "answerable": false,
+          "gold_ids": [],
+          "methods": {
+            "f03": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": null
+            },
+            "bm25": {
+              "status": "abstain",
+              "citation": null,
+              "ranked_ids": [
+                "ecb.GBP.2025-06-30",
+                "ecb.JPY.2025-06-30",
+                "ecb.USD.2025-06-30"
+              ]
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "f03": {
+          "answerable": 17,
+          "unsupported": 6,
+          "answers": 3,
+          "top1_hits": 2,
+          "false_answers": 1,
+          "supported_citations": 2,
+          "first_citation_hit_rate": 0.11764705882352941,
+          "unsupported_answer_rate": 0.16666666666666666,
+          "citation_precision": 0.6666666666666666
+        },
+        "bm25": {
+          "answerable": 17,
+          "unsupported": 6,
+          "answers": 8,
+          "top1_hits": 6,
+          "false_answers": 2,
+          "supported_citations": 6,
+          "first_citation_hit_rate": 0.35294117647058826,
+          "unsupported_answer_rate": 0.3333333333333333,
+          "citation_precision": 0.75,
+          "macro_recall_at_3": 1
+        }
+      },
+      "by_publisher": {
+        "census": {
+          "f03": {
+            "answerable": 6,
+            "unsupported": 2,
+            "answers": 3,
+            "top1_hits": 2,
+            "false_answers": 1,
+            "supported_citations": 2,
+            "first_citation_hit_rate": 0.3333333333333333,
+            "unsupported_answer_rate": 0.5,
+            "citation_precision": 0.6666666666666666
+          },
+          "bm25": {
+            "answerable": 6,
+            "unsupported": 2,
+            "answers": 2,
+            "top1_hits": 2,
+            "false_answers": 0,
+            "supported_citations": 2,
+            "first_citation_hit_rate": 0.3333333333333333,
+            "unsupported_answer_rate": 0,
+            "citation_precision": 1,
+            "macro_recall_at_3": 1
+          }
+        },
+        "ecb": {
+          "f03": {
+            "answerable": 6,
+            "unsupported": 2,
+            "answers": 0,
+            "top1_hits": 0,
+            "false_answers": 0,
+            "supported_citations": 0,
+            "first_citation_hit_rate": 0,
+            "unsupported_answer_rate": 0,
+            "citation_precision": null
+          },
+          "bm25": {
+            "answerable": 6,
+            "unsupported": 2,
+            "answers": 2,
+            "top1_hits": 2,
+            "false_answers": 0,
+            "supported_citations": 2,
+            "first_citation_hit_rate": 0.3333333333333333,
+            "unsupported_answer_rate": 0,
+            "citation_precision": 1,
+            "macro_recall_at_3": 1
+          }
+        },
+        "treasury": {
+          "f03": {
+            "answerable": 5,
+            "unsupported": 2,
+            "answers": 0,
+            "top1_hits": 0,
+            "false_answers": 0,
+            "supported_citations": 0,
+            "first_citation_hit_rate": 0,
+            "unsupported_answer_rate": 0,
+            "citation_precision": null
+          },
+          "bm25": {
+            "answerable": 5,
+            "unsupported": 2,
+            "answers": 4,
+            "top1_hits": 2,
+            "false_answers": 2,
+            "supported_citations": 2,
+            "first_citation_hit_rate": 0.4,
+            "unsupported_answer_rate": 1,
+            "citation_precision": 0.5,
+            "macro_recall_at_3": 1
+          }
+        }
+      }
+    }
+  }
+}

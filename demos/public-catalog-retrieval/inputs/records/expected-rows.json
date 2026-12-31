@@ -1,0 +1,111 @@
+{
+  "treasury": [
+    {
+      "code": "012",
+      "name": "Department of Agriculture",
+      "abbreviation": "USDA"
+    },
+    {
+      "code": "068",
+      "name": "Environmental Protection Agency",
+      "abbreviation": "EPA"
+    },
+    {
+      "code": "069",
+      "name": "Department of Transportation",
+      "abbreviation": "DOT"
+    },
+    {
+      "code": "089",
+      "name": "Department of Energy",
+      "abbreviation": "DOE"
+    },
+    {
+      "code": "097",
+      "name": "Department of Defense",
+      "abbreviation": "DOD"
+    }
+  ],
+  "census": [
+    {
+      "fips": "02",
+      "name": "Alaska",
+      "postal": "AK",
+      "gnis": "01785533"
+    },
+    {
+      "fips": "06",
+      "name": "California",
+      "postal": "CA",
+      "gnis": "01779778"
+    },
+    {
+      "fips": "11",
+      "name": "District of Columbia",
+      "postal": "DC",
+      "gnis": "01702382"
+    },
+    {
+      "fips": "15",
+      "name": "Hawaii",
+      "postal": "HI",
+      "gnis": "01779782"
+    },
+    {
+      "fips": "72",
+      "name": "Puerto Rico",
+      "postal": "PR",
+      "gnis": "01779808"
+    },
+    {
+      "fips": "78",
+      "name": "U.S. Virgin Islands",
+      "postal": "VI",
+      "gnis": "01802710"
+    }
+  ],
+  "ecb": [
+    {
+      "series": "EXR.D.GBP.EUR.SP00.A",
+      "date": "2025-01-06",
+      "currency": "GBP",
+      "base": "EUR",
+      "value": "0.83098"
+    },
+    {
+      "series": "EXR.D.JPY.EUR.SP00.A",
+      "date": "2025-01-06",
+      "currency": "JPY",
+      "base": "EUR",
+      "value": "163.25"
+    },
+    {
+      "series": "EXR.D.USD.EUR.SP00.A",
+      "date": "2025-01-06",
+      "currency": "USD",
+      "base": "EUR",
+      "value": "1.0426"
+    },
+    {
+      "series": "EXR.D.GBP.EUR.SP00.A",
+      "date": "2025-06-30",
+      "currency": "GBP",
+      "base": "EUR",
+      "value": "0.8555"
+    },
+    {
+      "series": "EXR.D.JPY.EUR.SP00.A",
+      "date": "2025-06-30",
+      "currency": "JPY",
+      "base": "EUR",
+      "value": "169.17"
+    },
+    {
+      "series": "EXR.D.USD.EUR.SP00.A",
+      "date": "2025-06-30",
+      "currency": "USD",
+      "base": "EUR",
+      "value": "1.172"
+    }
+  ]
+}

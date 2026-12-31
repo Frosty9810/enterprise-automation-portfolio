@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Capability map · Gabriel Acosta</title>
+  <link rel="stylesheet" href="/projects.css">
+  <script type="module" src="/capabilities.mjs"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">GABRIEL ACOSTA <span>/ SYSTEMS ENGINEERING</span></a>
+  <nav aria-label="Portfolio"><a href="/projects">All projects</a><a href="/salesforce">RevenueOS</a></nav>
+</header>
+<main>
+  <p class="eyebrow">CAPABILITY MAP / LOCAL EVIDENCE</p>
+  <h1>From signal to <em>receipt.</em></h1>
+  <p class="lede">Two deliveries, one Case update. Follow a failed invoice through procedure lookup, human review and a lost acknowledgement.</p>
+  <nav><a class="project-link" href="/evidence/demo-lab/billing/README.md">3-minute walkthrough ↗</a>
+  <a class="project-link" href="/evidence/reports/billing-recovery.json">Recorded smoke receipt ↗</a></nav>
+  <p class="boundary">Application themes come from a supplied summary. Runnable means local; simulator means only a synthetic provider contract was exercised. Design and uncovered entries are gaps.</p>
+  <div class="filters">
+    <div><label for="query">Search roles, skills and linked projects</label><input type="search" id="query" placeholder="GraphQL, Salesforce, F02…"></div>
+    <div><label for="group">Collection</label><select id="group"><option value="">All themes</option><option>Applications</option><option>Portfolio</option><option>Expansion</option></select></div>
+    <div><label for="state">Evidence</label><select id="state"><option value="">All states</option><option>Runnable</option><option>Simulator</option><option>Design</option><option>Uncovered</option></select></div>
+    <button id="clear">Clear</button>
+  </div>
+  <div class="results-heading"><h2>Capabilities</h2><p role="status">Loading evidence…</p></div>
+  <section class="project-grid" aria-label="Capabilities"></section>
+  <template>
+    <article class="project-card">
+      <div class="project-meta"></div><h3></h3><p class="summary"></p>
+      <span class="status"></span><p class="project-scope"></p><nav class="project-link"></nav>
+    </article>
+  </template>
+</main>
+</body>
+</html>

@@ -1,0 +1,105 @@
+name: Validate LangGraph analytics
+
+on:
+  pull_request:
+    paths:
+      - "demos/langgraph-analytics/**"
+      - ".github/workflows/validate-langgraph-analytics.yml"
+      - "demos/usgs-postgres/SOURCE.json"
+      - "demos/usgs-postgres/snapshot.geojson"
+      - "ruff.toml"
+  push:
+    branches: [main]
+    paths:
+      - "demos/langgraph-analytics/**"
+      - ".github/workflows/validate-langgraph-analytics.yml"
+      - "demos/usgs-postgres/SOURCE.json"
+      - "demos/usgs-postgres/snapshot.geojson"
+      - "ruff.toml"
+
+permissions:
+  contents: read
+
+jobs:
+  acceptance:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: demos/langgraph-analytics
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.14"
+      - run: python -m pip install -r requirements.txt
+      - name: Lint
+        run: |
+          python -m ruff check .
+          python -m ruff format --check .
+      - name: Run PostgreSQL tests on Ubuntu
+        if: runner.os == 'Linux'
+        env:
+          DATABASE_URL: postgresql://demo:demo@127.0.0.1:55434/analytics
+        run: |
+          docker compose up -d --wait
+          docker compose exec -T db psql -U demo -d analytics -Atc 'SELECT version()'
+          python -m pytest -q -ra --junitxml=results.xml
+      - name: Run PostgreSQL tests on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $tempRoot = (Resolve-Path -LiteralPath $env:RUNNER_TEMP).Path
+          $cluster = Join-Path $tempRoot "langgraph-analytics-$([guid]::NewGuid())"
+          $logPath = Join-Path $cluster 'server.log'
+          $ctl = Join-Path $env:PGBIN 'pg_ctl.exe'
+          try {
+            & (Join-Path $env:PGBIN 'initdb.exe') -D $cluster -U demo -A trust -E UTF8
+            Add-Content -LiteralPath (Join-Path $cluster 'postgresql.conf') -Value @"
+
+          listen_addresses = '127.0.0.1'
+          port = 55434
+          "@
+            & $ctl -D $cluster -l $logPath -w start
+            $env:DATABASE_URL = 'postgresql://demo@127.0.0.1:55434/postgres'
+            & (Join-Path $env:PGBIN 'psql.exe') $env:DATABASE_URL -Atc 'SELECT version()'
+            python -m pytest -q -ra --junitxml=results.xml
+          } catch {
+            if (Test-Path -LiteralPath $logPath) {
+              Get-Content -LiteralPath $logPath -Tail 50
+            }
+            throw
+          } finally {
+            if (Test-Path -LiteralPath (Join-Path $cluster 'postmaster.pid')) {
+              & $ctl -D $cluster -m fast -w stop
+            }
+            if (Test-Path -LiteralPath $cluster) {
+              $resolved = (Resolve-Path -LiteralPath $cluster).Path
+              if ((Split-Path -Parent $resolved) -ne $tempRoot) {
+                throw 'Unexpected PostgreSQL cleanup directory'
+              }
+              Remove-Item -LiteralPath $resolved -Recurse -Force
+            }
+          }
+      - name: Report numeric results
+        shell: bash
+        run: |
+          python - <<'PY'
+          from xml.etree import ElementTree
+
+          stats = ElementTree.parse("results.xml").getroot().find("testsuite").attrib
+          tests, failures, errors, skipped = (int(stats[k]) for k in ("tests", "failures", "errors", "skipped"))
+          print(f"{tests - failures - errors - skipped} passed, {failures + errors} failed, {skipped} skipped")
+          if tests < 10 or failures or errors or skipped:
+              raise SystemExit(1)
+          PY
+      - name: Remove the disposable Compose database
+        if: always() && runner.os == 'Linux'
+        run: docker compose down -v
+

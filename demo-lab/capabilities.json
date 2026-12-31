@@ -1,0 +1,375 @@
+[
+  {
+    "group": "Applications",
+    "state": "Runnable",
+    "title": "Python REST · GraphQL · event webhooks",
+    "scope": "Query a failed invoice and inspect the reviewer, proposed patch and receipt.",
+    "project": "F01",
+    "artifact": "demo-lab/billing/service.py",
+    "check": "demo-lab/billing/smoke.py",
+    "roles": [
+      "Integration engineering"
+    ],
+    "technology": "Python · graphql-core",
+    "next": "Reject malformed GraphQL variables in HTTP tests."
+  },
+  {
+    "group": "Applications",
+    "state": "Runnable",
+    "title": "LangChain Core · LangGraph · LlamaIndex",
+    "scope": "Offline CRM and billing triage. Missing or conflicting procedures require escalation.",
+    "project": "F02",
+    "artifact": "demo-lab/billing/recovery.py",
+    "check": "demo-lab/billing/test_recovery.py",
+    "roles": [
+      "AI-enabled support"
+    ],
+    "technology": "LangGraph · LlamaIndex",
+    "next": "Compare conflicting policy revisions against reviewed labels."
+  },
+  {
+    "group": "Applications",
+    "state": "Simulator",
+    "title": "Stripe · payment recovery",
+    "scope": "Synthetic invoice failure to Case escalation. No charge or subscription change.",
+    "project": "SAAS-02",
+    "artifact": "demo-lab/billing/event.json",
+    "check": "demo-lab/billing/smoke.py",
+    "roles": [
+      "RevOps"
+    ],
+    "technology": "Stripe",
+    "next": "Validate signed sandbox fixtures before allowing more invoice types."
+  },
+  {
+    "group": "Applications",
+    "state": "Runnable",
+    "title": "Native n8n orchestration",
+    "scope": "Manual fixture delivery twice to one local review.",
+    "project": "F02",
+    "artifact": "demo-lab/billing/intake.json",
+    "check": "demo-lab/billing/smoke.py",
+    "roles": [
+      "Integration engineering",
+      "Workflow transformation"
+    ],
+    "technology": "n8n",
+    "next": "Exercise a webhook trigger with concurrent duplicate requests."
+  },
+  {
+    "group": "Applications",
+    "state": "Simulator",
+    "title": "Salesforce · RevOps",
+    "scope": "Lead assignment, Opportunity follow-up and Case escalation in RevenueOS.",
+    "project": "F01",
+    "artifact": "demo-lab/salesforce-core.mjs",
+    "check": "demo-lab/salesforce.test.mjs",
+    "roles": [
+      "RevOps"
+    ],
+    "technology": "Salesforce",
+    "next": "Verify field permissions in a sandbox."
+  },
+  {
+    "group": "Applications",
+    "state": "Runnable",
+    "title": "SQL · Power BI input",
+    "scope": "SQLite status and replay counts exported to CSV. Desktop import pending.",
+    "project": "F02",
+    "artifact": "demo-lab/billing/metrics.sql",
+    "check": "demo-lab/billing/smoke.py",
+    "roles": [
+      "Data/BI analyst"
+    ],
+    "technology": "SQLite · Power BI",
+    "next": "Import CSV and compare totals with SQL."
+  },
+  {
+    "group": "Applications",
+    "state": "Runnable",
+    "title": "GoHighLevel CRM field mapping",
+    "scope": "Consent-aware contact request preview only.",
+    "project": "RE-01",
+    "artifact": "integrations/ghl-n8n/contract.mjs",
+    "check": "tests/ghl-n8n.test.mjs",
+    "roles": [
+      "GTM engineering",
+      "Marketing operations"
+    ],
+    "technology": "GoHighLevel",
+    "next": "Test consent withdrawal before contact creation."
+  },
+  {
+    "group": "Applications",
+    "state": "Runnable",
+    "title": "Marketing automation · lifecycle",
+    "scope": "Validate campaign stage events and handoff ordering.",
+    "project": "MKT-01",
+    "artifact": "demo-lab/crm-handoff-funnel.mjs",
+    "check": "demo-lab/crm-handoff-funnel.test.mjs",
+    "roles": [
+      "Marketing operations"
+    ],
+    "technology": "Node.js · SQLite",
+    "next": "Compare campaign counts with a separate source extract."
+  },
+  {
+    "group": "Applications",
+    "state": "Runnable",
+    "title": "AI support · QA automation",
+    "scope": "Evidence selection and routing checks on synthetic tickets.",
+    "project": "F03",
+    "artifact": "demo-lab/flagship-decisions.mjs",
+    "check": "demo-lab/flagship-decisions.test.mjs",
+    "roles": [
+      "AI-enabled support",
+      "QA/software automation"
+    ],
+    "technology": "JavaScript",
+    "next": "Review irrelevant citation failures with human labels."
+  },
+  {
+    "group": "Applications",
+    "state": "Runnable",
+    "title": "Scheduling",
+    "scope": "Local reservations and cancellation with revision checks.",
+    "project": "F11",
+    "artifact": "demo-lab/reservation-ledger.mjs",
+    "check": "demo-lab/reservation-ledger.test.mjs",
+    "roles": [
+      "Workflow transformation"
+    ],
+    "technology": "SQLite",
+    "next": "Compare cancellation receipts with a calendar feed."
+  },
+  {
+    "group": "Applications",
+    "state": "Runnable",
+    "title": "Source-to-target reconciliation · inventory",
+    "scope": "Reject malformed inventory before proposing corrections.",
+    "project": "ECOM-03",
+    "artifact": "15 E-Commerce/ECOM-03 Catalog Inventory Reconciliation/build/reconciliation_engine.py",
+    "check": "tests/test_inventory_input_contract.py",
+    "roles": [
+      "Integration engineering",
+      "Data/BI analyst"
+    ],
+    "technology": "Python",
+    "next": "Detect drift over a paginated source."
+  },
+  {
+    "group": "Applications",
+    "state": "Design",
+    "title": "HubSpot · Make · Zapier",
+    "scope": "Lifecycle and notification handoff field contract; no provider execution.",
+    "project": "CRM-01",
+    "artifact": "demo-lab/billing/README.md",
+    "roles": [
+      "Marketing operations",
+      "Workflow transformation"
+    ],
+    "technology": "HubSpot · Make · Zapier",
+    "next": "Replay the handoff once per adapter and prove one task."
+  },
+  {
+    "group": "Applications",
+    "state": "Design",
+    "title": "Forward-deployed workflows · operational handover",
+    "scope": "Operator drill and restart instructions. Field deployment pending.",
+    "project": "F02",
+    "artifact": "demo-lab/billing/README.md",
+    "roles": [
+      "Forward-deployed implementation/solutions engineering"
+    ],
+    "technology": "n8n · GraphQL",
+    "next": "Have a second operator reconcile from the runbook alone."
+  },
+  {
+    "group": "Applications",
+    "state": "Uncovered",
+    "title": "API pagination",
+    "scope": "No verified implementation in this scope.",
+    "roles": [
+      "Integration engineering"
+    ],
+    "technology": "REST",
+    "next": "Test continuation tokens, overlapping pages and missing records."
+  },
+  {
+    "group": "Applications",
+    "state": "Uncovered",
+    "title": "Salesforce quotes and inventory sync",
+    "scope": "No verified implementation in this scope.",
+    "roles": [
+      "RevOps"
+    ],
+    "technology": "Salesforce",
+    "next": "Verify quote revisions and stock holds against a sandbox."
+  },
+  {
+    "group": "Applications",
+    "state": "Uncovered",
+    "title": "Onboarding recovery · no-show notifications",
+    "scope": "No verified implementation in this scope.",
+    "roles": [
+      "Marketing operations",
+      "Workflow transformation"
+    ],
+    "technology": "GoHighLevel",
+    "next": "Recheck booking, consent and suppression before a simulated send."
+  },
+  {
+    "group": "Portfolio",
+    "state": "Runnable",
+    "title": "Node.js · JavaScript · browser QA",
+    "scope": "Exercise search, navigation and restore in jsdom.",
+    "project": "F06",
+    "artifact": "demo-lab/projects-ui.mjs",
+    "check": "demo-lab/project-inventory.test.mjs",
+    "roles": [
+      "QA/software automation"
+    ],
+    "technology": "jsdom · Node.js",
+    "next": "Exercise navigation in mobile Chromium."
+  },
+  {
+    "group": "Portfolio",
+    "state": "Runnable",
+    "title": "GitHub Actions · TypeScript",
+    "scope": "Import OS site type check and build job; see workflow for commands.",
+    "project": "IMP-01",
+    "artifact": "48 Enterprise Workflows/IMP-01 Import Company Agent Operating System/site/app/lib/agent-system.ts",
+    "check": ".github/workflows/validate-portfolio.yml",
+    "roles": [
+      "Integration engineering",
+      "QA/software automation"
+    ],
+    "technology": "TypeScript",
+    "next": "Run the production build on Node 24."
+  },
+  {
+    "group": "Portfolio",
+    "state": "Design",
+    "title": "Postgres",
+    "scope": "Billing ledger schema; migration acceptance pending.",
+    "project": "SAAS-04",
+    "artifact": "14 SaaS/SAAS-04 Usage-Based Billing Reconciliation and RevRec Pipeline/build/schema.sql",
+    "roles": [
+      "Data/BI analyst"
+    ],
+    "technology": "PostgreSQL",
+    "next": "Apply schema twice and reconcile invoice totals."
+  },
+  {
+    "group": "Expansion",
+    "state": "Design",
+    "title": "Docker",
+    "scope": "Proposed research packaging; no image acceptance.",
+    "project": "AtlasGraph",
+    "artifact": "47 Automation Blueprints/2026 Research-to-Production/01-atlasgraph.md",
+    "roles": [
+      "Forward-deployed implementation/solutions engineering"
+    ],
+    "technology": "Docker",
+    "next": "Boot the research service from a clean image."
+  },
+  {
+    "group": "Expansion",
+    "state": "Uncovered",
+    "title": "Apex · SOQL",
+    "scope": "No verified implementation in this scope.",
+    "roles": [
+      "RevOps"
+    ],
+    "technology": "Apex · SOQL",
+    "next": "Verify a least-field Case query and revision conflict in Salesforce DX."
+  },
+  {
+    "group": "Expansion",
+    "state": "Uncovered",
+    "title": "Java",
+    "scope": "No verified implementation in this scope.",
+    "roles": [
+      "Integration engineering"
+    ],
+    "technology": "Java",
+    "next": "Add a JVM consumer only with a cross-language receipt contract test."
+  },
+  {
+    "group": "Applications",
+    "roles": [
+      "AI-enabled support"
+    ],
+    "technology": "Strands Agents",
+    "state": "Uncovered",
+    "title": "Agent triage",
+    "next": "Compare Strands decisions with the same missing-evidence fixtures.",
+    "scope": "No verified implementation in this scope."
+  },
+  {
+    "group": "Applications",
+    "roles": [
+      "Marketing operations"
+    ],
+    "technology": "GoHighLevel",
+    "state": "Design",
+    "title": "Pipeline stages · manual blueprint only",
+    "next": "Verify stage IDs and reject unknown transitions.",
+    "project": "RE-01",
+    "artifact": "showcase/RE-01/ghl-build.json",
+    "scope": "Configuration proposal only."
+  },
+  {
+    "group": "Applications",
+    "roles": [
+      "Marketing operations"
+    ],
+    "technology": "GoHighLevel",
+    "state": "Uncovered",
+    "title": "Funnels and calendars",
+    "next": "Trace synthetic opt-in through booking and cancellation.",
+    "scope": "No verified implementation in this scope."
+  },
+  {
+    "group": "Applications",
+    "roles": [
+      "AI-enabled support"
+    ],
+    "technology": "Python",
+    "state": "Runnable",
+    "title": "Support answer grounding · redaction · human QA routing",
+    "next": "Evaluate missed redactions and false passes on unseen tickets.",
+    "project": "CS-01",
+    "artifact": "17 Customer Support/CS-01 Support Quality and Knowledge Feedback Loop/build/quality_evaluator.py",
+    "check": "tests/test_support_qa_guards.py",
+    "scope": "Local fixture checks only."
+  },
+  {
+    "group": "Applications",
+    "roles": [
+      "Workflow transformation"
+    ],
+    "technology": "JavaScript",
+    "state": "Runnable",
+    "title": "Booking reconciliation · route uncertain writes before retry",
+    "next": "Match external reservation IDs before rescheduling.",
+    "project": "OPS-01",
+    "artifact": "demo-lab/business-expansion.mjs",
+    "check": "demo-lab/business-expansion.test.mjs",
+    "scope": "Local fixture checks only."
+  },
+  {
+    "group": "Applications",
+    "roles": [
+      "GTM engineering"
+    ],
+    "technology": "Node.js",
+    "state": "Runnable",
+    "title": "GTM signal to reviewed CRM task",
+    "next": "Compare ownership after a CRM sandbox replay.",
+    "project": "CRM-01",
+    "artifact": "demo-lab/gtm-agent.mjs",
+    "check": "demo-lab/gtm-agent.test.mjs",
+    "scope": "Local fixture checks only."
+  }
+]

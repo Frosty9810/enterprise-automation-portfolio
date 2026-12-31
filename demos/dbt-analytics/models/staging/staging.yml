@@ -1,0 +1,35 @@
+version: 2
+models:
+  - name: stg_crm_accounts
+    columns:
+      - name: account_id
+        data_tests: [not_null, unique]
+      - name: account_name
+        data_tests: [not_null]
+  - name: stg_billing_deliveries
+    columns:
+      - name: delivery_id
+        data_tests: [not_null, unique]
+      - name: invoice_id
+        data_tests: [not_null]
+      - name: invoice_version
+        data_tests: [not_null]
+      - name: account_id
+        data_tests:
+          - not_null
+          - relationships:
+              name: billing_account_exists
+              arguments:
+                to: ref('stg_crm_accounts')
+                field: account_id
+      - name: billed_on
+        data_tests: [not_null]
+      - name: amount_cents
+        data_tests: [not_null]
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              name: billing_status_allowed
+              arguments:
+                values: [open, paid]

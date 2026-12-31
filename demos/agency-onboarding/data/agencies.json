@@ -1,0 +1,27 @@
+[
+  {
+    "abbreviation": "USDA",
+    "agency_name": "Department of Agriculture",
+    "toptier_code": "012"
+  },
+  {
+    "abbreviation": "EPA",
+    "agency_name": "Environmental Protection Agency",
+    "toptier_code": "068"
+  },
+  {
+    "abbreviation": "DOT",
+    "agency_name": "Department of Transportation",
+    "toptier_code": "069"
+  },
+  {
+    "abbreviation": "DOE",
+    "agency_name": "Department of Energy",
+    "toptier_code": "089"
+  },
+  {
+    "abbreviation": "DOD",
+    "agency_name": "Department of Defense",
+    "toptier_code": "097"
+  }
+]

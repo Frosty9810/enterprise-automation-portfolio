@@ -1,0 +1,5 @@
+.venv/
+.dbt/
+target/
+logs/
+__pycache__/

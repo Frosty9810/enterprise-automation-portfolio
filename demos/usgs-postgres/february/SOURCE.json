@@ -1,0 +1,9 @@
+{
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2025-02-01&endtime=2025-03-01&minmagnitude=6&orderby=time-asc&limit=100",
+  "retrieved_at": "2026-12-28T09:26:16.4448824+00:00",
+  "feature_count": 3,
+  "sha256": "dcc5dfe2821f9e5bfe1d827b32f4b87507356e2459583db220b3effcd82e94f3",
+  "license": "U.S. public domain (USGS-produced data)",
+  "policy_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "attribution": "Credit: U.S. Geological Survey"
+}

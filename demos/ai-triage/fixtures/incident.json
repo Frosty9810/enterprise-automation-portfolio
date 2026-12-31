@@ -1,0 +1,6 @@
+{
+  "incident_id": "INC-1042",
+  "symptom": "Synthetic telemetry: partner webhook deliveries returned HTTP 504 for 15 minutes.",
+  "topic": "partner-webhook-504",
+  "expected_revision": 3
+}

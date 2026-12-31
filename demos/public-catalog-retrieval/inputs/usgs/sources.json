@@ -1,0 +1,24 @@
+{
+  "comcat": {
+    "url": "https://earthquake.usgs.gov/data/comcat/data-eventterms.php",
+    "snapshot": "snapshots/comcat.html",
+    "retrieved_at_utc": "2026-12-31T21:50:18+00:00",
+    "content_type": "text/html; charset=UTF-8",
+    "octets": 72482,
+    "sha256": "0bdff084a06dc092ffea1463f2bd33986e21adfcb8266a1e9f7195c5ccab5c0a",
+    "http_date": "Thu, 31 Dec 2026 21:50:18 GMT",
+    "etag": null,
+    "last_modified": null
+  },
+  "api": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+    "snapshot": "snapshots/api.html",
+    "retrieved_at_utc": "2026-12-31T21:50:19+00:00",
+    "content_type": "text/html; charset=UTF-8",
+    "octets": 36735,
+    "sha256": "e9e076844ffab0026673db7d930e27ab5f8fbbec604192f098f5e56bda34b3b3",
+    "http_date": "Thu, 31 Dec 2026 21:50:18 GMT",
+    "etag": null,
+    "last_modified": "Thu, 31 Dec 2026 21:50:18 GMT"
+  }
+}

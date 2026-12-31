@@ -1,0 +1,2 @@
+pyxform==5.0.0
+XlsxWriter==3.3.7

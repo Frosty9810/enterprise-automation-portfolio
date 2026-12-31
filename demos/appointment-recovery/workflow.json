@@ -1,0 +1,71 @@
+{
+  "id": "AppointmentLab01",
+  "name": "Appointment recovery",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "name": "Manual Trigger",
+      "id": "start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Calendar feed",
+      "id": "feed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const events = [\n  {\n    \"locationId\": \"lab\",\n    \"calendarId\": \"consult\",\n    \"id\": \"a\",\n    \"revision\": 1,\n    \"contactId\": \"p\",\n    \"appointmentStatus\": \"confirmed\",\n    \"smsConsent\": true,\n    \"dnd\": false\n  },\n  {\n    \"locationId\": \"lab\",\n    \"calendarId\": \"consult\",\n    \"id\": \"a\",\n    \"revision\": 2,\n    \"contactId\": \"p\",\n    \"appointmentStatus\": \"noshow\",\n    \"smsConsent\": true,\n    \"dnd\": false\n  },\n  {\n    \"locationId\": \"lab\",\n    \"calendarId\": \"consult\",\n    \"id\": \"b\",\n    \"revision\": 2,\n    \"contactId\": \"q\",\n    \"appointmentStatus\": \"cancelled\",\n    \"smsConsent\": true,\n    \"dnd\": false\n  },\n  {\n    \"locationId\": \"lab\",\n    \"calendarId\": \"consult\",\n    \"id\": \"b\",\n    \"revision\": 1,\n    \"contactId\": \"q\",\n    \"appointmentStatus\": \"noshow\",\n    \"smsConsent\": true,\n    \"dnd\": false\n  },\n  {\n    \"locationId\": \"lab\",\n    \"calendarId\": \"consult\",\n    \"id\": \"c\",\n    \"revision\": 1,\n    \"contactId\": \"r\",\n    \"appointmentStatus\": \"noshow\",\n    \"smsConsent\": false,\n    \"dnd\": false\n  },\n  {\n    \"locationId\": \"lab\",\n    \"calendarId\": \"consult\",\n    \"id\": \"d\",\n    \"revision\": 1,\n    \"contactId\": \"s\",\n    \"appointmentStatus\": \"noshow\",\n    \"smsConsent\": true,\n    \"dnd\": true\n  },\n  {\n    \"locationId\": \"lab\",\n    \"calendarId\": \"consult\",\n    \"id\": \"a\",\n    \"revision\": 2,\n    \"contactId\": \"p\",\n    \"appointmentStatus\": \"noshow\",\n    \"smsConsent\": true,\n    \"dnd\": false\n  }\n];\nreturn events.map(json => ({json}));"
+      }
+    },
+    {
+      "name": "Classify no-shows",
+      "id": "classify",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(({json: event}) => ({\n  json: {\n    ...event,\n    propose: event.appointmentStatus === 'noshow' &&\n      event.smsConsent === true && event.dnd === false\n  }\n}));"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Calendar feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calendar feed": {
+      "main": [
+        [
+          {
+            "node": "Classify no-shows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

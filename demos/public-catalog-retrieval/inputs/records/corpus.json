@@ -1,0 +1,158 @@
+{
+  "version": "three-publisher-public-records-v1",
+  "passages": [
+    {
+      "id": "treasury.012",
+      "title": "Department of Agriculture",
+      "source": "treasury",
+      "url": "https://api.usaspending.gov/api/v2/references/toptier_agencies/?format=json",
+      "locator": "results[toptier_code=012]",
+      "text": "The USAspending top-tier agency code for Department of Agriculture is 012. The agency abbreviation is USDA.",
+      "sha256": "d2c4302cbb61fe2ae7f2a641565e52775c3bb3679f2883c0e8606c5c79a00ebf"
+    },
+    {
+      "id": "treasury.068",
+      "title": "Environmental Protection Agency",
+      "source": "treasury",
+      "url": "https://api.usaspending.gov/api/v2/references/toptier_agencies/?format=json",
+      "locator": "results[toptier_code=068]",
+      "text": "The USAspending top-tier agency code for Environmental Protection Agency is 068. The agency abbreviation is EPA.",
+      "sha256": "d9b2811fb780765f8c754efcd08550d8b8e638c831a2d6efaff82bda4f0cfd23"
+    },
+    {
+      "id": "treasury.069",
+      "title": "Department of Transportation",
+      "source": "treasury",
+      "url": "https://api.usaspending.gov/api/v2/references/toptier_agencies/?format=json",
+      "locator": "results[toptier_code=069]",
+      "text": "The USAspending top-tier agency code for Department of Transportation is 069. The agency abbreviation is DOT.",
+      "sha256": "a9e2e54858ba9629d93d48a474523e11d603d221f148ab130220d425496fbda0"
+    },
+    {
+      "id": "treasury.089",
+      "title": "Department of Energy",
+      "source": "treasury",
+      "url": "https://api.usaspending.gov/api/v2/references/toptier_agencies/?format=json",
+      "locator": "results[toptier_code=089]",
+      "text": "The USAspending top-tier agency code for Department of Energy is 089. The agency abbreviation is DOE.",
+      "sha256": "ad7ad4e3309846cca9c744c048db14d2eeaef1f17be7fc6a48bdea77e2a2b684"
+    },
+    {
+      "id": "treasury.097",
+      "title": "Department of Defense",
+      "source": "treasury",
+      "url": "https://api.usaspending.gov/api/v2/references/toptier_agencies/?format=json",
+      "locator": "results[toptier_code=097]",
+      "text": "The USAspending top-tier agency code for Department of Defense is 097. The agency abbreviation is DOD.",
+      "sha256": "66dd8b202e255bc308fd31599aa6d3e3647269f16c9f8581d5428ae271244d50"
+    },
+    {
+      "id": "census.02",
+      "title": "Alaska",
+      "source": "census",
+      "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+      "locator": "row[STATE=02]",
+      "text": "The Census state or state-equivalent record for Alaska has FIPS code 02, postal abbreviation AK, and GNIS identifier 01785533.",
+      "sha256": "5be8a54b5eb342304139311b12896d7bcfcbdb0e9f67ef79de9e198ff77b52ac"
+    },
+    {
+      "id": "census.06",
+      "title": "California",
+      "source": "census",
+      "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+      "locator": "row[STATE=06]",
+      "text": "The Census state or state-equivalent record for California has FIPS code 06, postal abbreviation CA, and GNIS identifier 01779778.",
+      "sha256": "0a6cb0226435770cefb79bb6f0d3790a202aeffe1852de1d5d94a1c7ac30af23"
+    },
+    {
+      "id": "census.11",
+      "title": "District of Columbia",
+      "source": "census",
+      "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+      "locator": "row[STATE=11]",
+      "text": "The Census state or state-equivalent record for District of Columbia has FIPS code 11, postal abbreviation DC, and GNIS identifier 01702382.",
+      "sha256": "f954d87205c3698df5ca487383f0693992326066578cd28731e7a036ec4ed7d3"
+    },
+    {
+      "id": "census.15",
+      "title": "Hawaii",
+      "source": "census",
+      "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+      "locator": "row[STATE=15]",
+      "text": "The Census state or state-equivalent record for Hawaii has FIPS code 15, postal abbreviation HI, and GNIS identifier 01779782.",
+      "sha256": "045509606d0faf3366a4af78b554ad01b8ed5728354c2e5c32fedbefbb3f91a6"
+    },
+    {
+      "id": "census.72",
+      "title": "Puerto Rico",
+      "source": "census",
+      "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+      "locator": "row[STATE=72]",
+      "text": "The Census state or state-equivalent record for Puerto Rico has FIPS code 72, postal abbreviation PR, and GNIS identifier 01779808.",
+      "sha256": "d9727136984d188b1b779cba4376c507727a2eda902c65dbc9f0fffe49695956"
+    },
+    {
+      "id": "census.78",
+      "title": "U.S. Virgin Islands",
+      "source": "census",
+      "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+      "locator": "row[STATE=78]",
+      "text": "The Census state or state-equivalent record for U.S. Virgin Islands has FIPS code 78, postal abbreviation VI, and GNIS identifier 01802710.",
+      "sha256": "cb2356388dbc3c1560bac4f2f4b08431df1148f20334ae8bf9a8605bcb8ac46e"
+    },
+    {
+      "id": "ecb.GBP.2025-01-06",
+      "title": "GBP per EUR on 2025-01-06",
+      "source": "ecb",
+      "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP+JPY+USD.EUR.SP00.A?startPeriod=2025-01-06&endPeriod=2025-01-06&format=csvdata&detail=dataonly",
+      "locator": "row[KEY=EXR.D.GBP.EUR.SP00.A,TIME_PERIOD=2025-01-06]",
+      "text": "On 2025-01-06 the ECB daily reference exchange rate was 0.83098 pounds sterling (GBP) per euro (EUR).",
+      "sha256": "67c0ed29f0410395cf3586b95c7d78adbb3c82df5b676484edb8b2b1af4692d0"
+    },
+    {
+      "id": "ecb.JPY.2025-01-06",
+      "title": "JPY per EUR on 2025-01-06",
+      "source": "ecb",
+      "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP+JPY+USD.EUR.SP00.A?startPeriod=2025-01-06&endPeriod=2025-01-06&format=csvdata&detail=dataonly",
+      "locator": "row[KEY=EXR.D.JPY.EUR.SP00.A,TIME_PERIOD=2025-01-06]",
+      "text": "On 2025-01-06 the ECB daily reference exchange rate was 163.25 Japanese yen (JPY) per euro (EUR).",
+      "sha256": "2b98d0f83022cf1af3f15ebed8fdbddaed7e2c17f420407fa4eb033e2e61b9b2"
+    },
+    {
+      "id": "ecb.USD.2025-01-06",
+      "title": "USD per EUR on 2025-01-06",
+      "source": "ecb",
+      "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP+JPY+USD.EUR.SP00.A?startPeriod=2025-01-06&endPeriod=2025-01-06&format=csvdata&detail=dataonly",
+      "locator": "row[KEY=EXR.D.USD.EUR.SP00.A,TIME_PERIOD=2025-01-06]",
+      "text": "On 2025-01-06 the ECB daily reference exchange rate was 1.0426 US dollars (USD) per euro (EUR).",
+      "sha256": "88de22b23b6768442a8b2ebc043ec34dc3086899bb0bd36e5fc00d35759c2a61"
+    },
+    {
+      "id": "ecb.GBP.2025-06-30",
+      "title": "GBP per EUR on 2025-06-30",
+      "source": "ecb",
+      "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP+JPY+USD.EUR.SP00.A?startPeriod=2025-06-30&endPeriod=2025-06-30&format=csvdata&detail=dataonly",
+      "locator": "row[KEY=EXR.D.GBP.EUR.SP00.A,TIME_PERIOD=2025-06-30]",
+      "text": "On 2025-06-30 the ECB daily reference exchange rate was 0.8555 pounds sterling (GBP) per euro (EUR).",
+      "sha256": "ac91d48f832c0ce46c8d018d92a3c28bf33ca023682b321bc706429550ca49d8"
+    },
+    {
+      "id": "ecb.JPY.2025-06-30",
+      "title": "JPY per EUR on 2025-06-30",
+      "source": "ecb",
+      "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP+JPY+USD.EUR.SP00.A?startPeriod=2025-06-30&endPeriod=2025-06-30&format=csvdata&detail=dataonly",
+      "locator": "row[KEY=EXR.D.JPY.EUR.SP00.A,TIME_PERIOD=2025-06-30]",
+      "text": "On 2025-06-30 the ECB daily reference exchange rate was 169.17 Japanese yen (JPY) per euro (EUR).",
+      "sha256": "97c3d3c9f5c8bff3b15d50a1d7df86e5858353e2bbee52707d3aa68608101d91"
+    },
+    {
+      "id": "ecb.USD.2025-06-30",
+      "title": "USD per EUR on 2025-06-30",
+      "source": "ecb",
+      "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.GBP+JPY+USD.EUR.SP00.A?startPeriod=2025-06-30&endPeriod=2025-06-30&format=csvdata&detail=dataonly",
+      "locator": "row[KEY=EXR.D.USD.EUR.SP00.A,TIME_PERIOD=2025-06-30]",
+      "text": "On 2025-06-30 the ECB daily reference exchange rate was 1.172 US dollars (USD) per euro (EUR).",
+      "sha256": "91e48cf11dfd475a3bf28513c29ebf7bba8d1c9d853628574ee16eb1d286fda0"
+    }
+  ]
+}

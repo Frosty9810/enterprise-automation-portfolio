@@ -25,10 +25,12 @@ import {currentGovernance} from './governance-state.mjs';
 import {evaluateProduct, productDesk, productExample, policyHash} from './product-governance.mjs';
 import { evaluateExpansion, expansionSuites } from './business-expansion.mjs';
 import { evaluateRoadmap, suites } from './roadmap-scenarios.mjs';
+import capabilities from './capabilities.json' with {type:'json'};
 import { portfolioInventory } from './project-inventory.mjs';
 import { atlasGraph } from './atlasgraph-core.mjs';
 import { atlasMarkdown } from './atlasgraph-markdown.mjs';
 import { trustGate } from './trustgate-core.mjs';
+import { crmHandoffFunnel } from './crm-handoff-funnel.mjs';
 import { createGtmAgent, isGtmCommand } from './gtm-agent.mjs';
 import { getTrustGateChallengeCatalog, runTrustGateChallenge } from './trustgate-challenge.mjs';
 import { chronosRank } from './chronosrank-core.mjs';
@@ -158,6 +160,7 @@ export function createLabServer(db = openStore(), executeWorkflow = runN8n) {
   const research = atlasGraph(db);
   const markdown = atlasMarkdown(db);
   const gateway = trustGate(db);
+  const crmFunnel = crmHandoffFunnel(db);
   const gtm = createGtmAgent(gateway);
   const memory = chronosRank(db);
   const dock = dockside(db);
@@ -242,11 +245,19 @@ export function createLabServer(db = openStore(), executeWorkflow = runN8n) {
         response.writeHead(200,{'Content-Type':'text/plain; charset=utf-8','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'});
         return response.end(readFileSync(join(root,'47 Automation Blueprints','2026 Research-to-Production',name)));
       }
-      if (['/projects','/research','/trustgate','/chronosrank','/dockside','/veilrag'].includes(url.pathname)) {
+      if (url.pathname === '/api/capabilities') return send(response,200,{rows:capabilities, projects:portfolioInventory()});
+      if (url.pathname.startsWith('/evidence/')) {
+        const allowed = ['reports/billing-recovery.json', ...capabilities.flatMap(row => [row.artifact,row.check]).filter(Boolean)];
+        const path = allowed.find(name => new URL('/evidence/' + name, url).pathname === url.pathname);
+        if (!path) return send(response,404,{error:'Unknown artifact'});
+        response.writeHead(200,{'Content-Type':'text/plain; charset=utf-8','X-Content-Type-Options':'nosniff'});
+        return response.end(readFileSync(join(root,path)));
+      }
+      if (['/capabilities','/projects','/research','/trustgate','/chronosrank','/dockside','/veilrag'].includes(url.pathname)) {
         response.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"});
         return response.end(readFileSync(join(directory,url.pathname.slice(1)+'.html')));
       }
-      if (['/projects.css','/projects-ui.mjs','/research.css','/research-ui.mjs','/trustgate.css','/trustgate-ui.mjs','/chronosrank.css','/chronosrank-ui.mjs','/dockside.css','/dockside-ui.mjs','/veilrag.css','/veilrag-ui.mjs'].includes(url.pathname)) {
+      if (['/capabilities.mjs','/projects.css','/projects-ui.mjs','/research.css','/research-ui.mjs','/trustgate.css','/trustgate-ui.mjs','/chronosrank.css','/chronosrank-ui.mjs','/dockside.css','/dockside-ui.mjs','/veilrag.css','/veilrag-ui.mjs'].includes(url.pathname)) {
         response.writeHead(200,{'Content-Type':url.pathname.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'});
         return response.end(readFileSync(join(directory,url.pathname.slice(1))));
       }
@@ -270,7 +281,7 @@ export function createLabServer(db = openStore(), executeWorkflow = runN8n) {
       if (url.pathname === '/flagships') {
         response.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"});return response.end(readFileSync(join(directory,'flagships.html')));
       }
-      if (['/flagships.css','/flagships-ui.mjs'].includes(url.pathname)) {
+      if (['/flagships.css','/flagships-ui.mjs','/crm-duplicate-fixture.mjs'].includes(url.pathname)) {
         response.writeHead(200,{'Content-Type':url.pathname.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'});return response.end(readFileSync(join(directory,url.pathname.slice(1))));
       }
       if (url.pathname === '/api/salesforce/config') return send(response,200,{scenarios:salesforceScenarios,scope:salesforceScope});
@@ -278,12 +289,21 @@ export function createLabServer(db = openStore(), executeWorkflow = runN8n) {
         try { return send(response,200,salesforce.state(url.searchParams.get('run'))); }
         catch(error) { return send(response,400,{error:error.message}); }
       }
+      if (url.pathname === '/revenueos-interview') {
+        response.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',
+          'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"});
+        return response.end(readFileSync(join(directory,'revenueos-interview.html')));
+      }
+      if (['/revenueos-interview.css','/revenueos-interview-ui.mjs'].includes(url.pathname)) {
+        response.writeHead(200, {'Content-Type':url.pathname.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'});
+        return response.end(readFileSync(join(directory,url.pathname.slice(1))));
+      }
       if (url.pathname === '/salesforce') {
         response.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store',
           'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"});
         return response.end(readFileSync(join(directory,'salesforce.html')));
       }
-      if (['/salesforce.css','/salesforce-ui.mjs','/salesforce-core.mjs'].includes(url.pathname)) {
+      if (['/salesforce.css','/salesforce-ui.mjs','/salesforce-core.mjs','/salesforce-queue.mjs'].includes(url.pathname)) {
         response.writeHead(200, {'Content-Type':url.pathname.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'});
         return response.end(readFileSync(join(directory,url.pathname.slice(1))));
       }
@@ -394,6 +414,15 @@ export function createLabServer(db = openStore(), executeWorkflow = runN8n) {
     if (request.headers['x-demo-client'] !== 'local-showcase') return send(response, 403, { error: 'Demo client header required' });
     try {
       const body = await readBody(request);
+      if (url.pathname === '/api/crm-funnel/ingest' || url.pathname === '/api/crm-funnel/report') {
+        const ingest = url.pathname.endsWith('/ingest');
+        const field = ingest ? 'events' : 'asOf';
+        if (!body || Array.isArray(body) || Object.keys(body).length !== 1 || !Object.hasOwn(body, field)) {
+          return send(response, 400, { error: 'Supply exactly: ' + field });
+        }
+        const result = ingest ? crmFunnel.ingest(body.events) : crmFunnel.report(body.asOf);
+        return send(response, 200, result);
+      }
       if (url.pathname.startsWith('/api/gtm/')) {
         const operation = url.pathname.slice('/api/gtm/'.length);
         if (!['plan', 'review', 'execute', 'inspect'].includes(operation)) {

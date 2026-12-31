@@ -1,0 +1,13 @@
+name: dbt_analytics
+version: '1.0.0'
+config-version: 2
+profile: dbt_analytics
+require-dbt-version: '=1.10.15'
+flags:
+  send_anonymous_usage_stats: false
+vars:
+  billing_batch: 1
+  bad_input: false
+seeds:
+  dbt_analytics:
+    +quote_columns: false

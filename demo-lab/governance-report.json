@@ -1,37 +1,37 @@
 {
-  "runId": "44798501-46d1-4c89-9ace-64211a05d809",
-  "startedAt": "2026-09-13T15:46:23.194Z",
-  "completedAt": "2026-09-13T15:46:26.396Z",
-  "before": "5dfb3d8f8b4d0601b5b95e97ca50f119e4de2e2d726644a87befbe4e24beff1a",
-  "after": "5dfb3d8f8b4d0601b5b95e97ca50f119e4de2e2d726644a87befbe4e24beff1a",
+  "runId": "dc1a4558-ad93-4fdf-a8ca-fee1c687fcba",
+  "startedAt": "2026-12-23T21:52:29.920Z",
+  "completedAt": "2026-12-23T21:53:07.249Z",
+  "before": "29afcc2b85dd524cca5eb33841d9d603bda883170288eedc18544be12e232d91",
+  "after": "29afcc2b85dd524cca5eb33841d9d603bda883170288eedc18544be12e232d91",
   "results": [
     {
       "role": "implementation",
-      "snapshot": "5dfb3d8f8b4d0601b5b95e97ca50f119e4de2e2d726644a87befbe4e24beff1a",
+      "snapshot": "29afcc2b85dd524cca5eb33841d9d603bda883170288eedc18544be12e232d91",
       "status": "passed",
-      "checks": 43,
+      "checks": 138,
       "exitCode": 0,
-      "durationMs": 1905,
+      "durationMs": 5645,
       "error": null,
-      "output": "\n{\"role\":\"implementation\",\"checks\":43,\"status\":\"passed\"}\n"
+      "output": "\n{\"role\":\"implementation\",\"checks\":138,\"status\":\"passed\"}\n"
     },
     {
       "role": "regression",
-      "snapshot": "5dfb3d8f8b4d0601b5b95e97ca50f119e4de2e2d726644a87befbe4e24beff1a",
+      "snapshot": "29afcc2b85dd524cca5eb33841d9d603bda883170288eedc18544be12e232d91",
       "status": "passed",
-      "checks": 72,
+      "checks": 1376,
       "exitCode": 0,
-      "durationMs": 3132,
+      "durationMs": 37161,
       "error": null,
-      "output": "\n{\"role\":\"regression\",\"checks\":72,\"status\":\"passed\"}\n"
+      "output": "\n{\"role\":\"regression\",\"checks\":1376,\"status\":\"passed\"}\n"
     },
     {
       "role": "presentation",
-      "snapshot": "5dfb3d8f8b4d0601b5b95e97ca50f119e4de2e2d726644a87befbe4e24beff1a",
+      "snapshot": "29afcc2b85dd524cca5eb33841d9d603bda883170288eedc18544be12e232d91",
       "status": "passed",
       "checks": 9,
       "exitCode": 0,
-      "durationMs": 425,
+      "durationMs": 817,
       "error": null,
       "output": "\n{\"role\":\"presentation\",\"checks\":9,\"status\":\"passed\"}\n"
     }

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "dev-01",
+    "question": "One network calculated the position of this earthquake. Which property tells me who originally reported its location?",
+    "answerable": true,
+    "gold_ids": ["comcat.locationSource"],
+    "required_fact": "locationSource identifies the original network author of the reported location.",
+    "rationale": "This asks about the location estimate specifically. The preferred network for the whole event need not identify its location author."
+  },
+  {
+    "id": "dev-02",
+    "question": "I want to display every network credited on a record. Which property contains the contributors, and what delimiter does it use?",
+    "answerable": true,
+    "gold_ids": ["comcat.sources"],
+    "required_fact": "sources contains a comma-separated list of network contributors.",
+    "rationale": "The requested values identify networks. The separate associated-ID list identifies events."
+  },
+  {
+    "id": "dev-03",
+    "question": "Can I tell from an event record whether a person has checked it? Which field should I inspect?",
+    "answerable": true,
+    "gold_ids": ["comcat.status"],
+    "required_fact": "status indicates whether the event was reviewed by a human.",
+    "rationale": "The status entry specifies what the flag communicates. It does not require a list of possible status strings to answer this question."
+  },
+  {
+    "id": "dev-04",
+    "question": "I want the earliest earthquake first in a query result. What exact sort option puts origin times in that direction?",
+    "answerable": true,
+    "gold_ids": ["api.orderby"],
+    "required_fact": "orderby=time-asc selects ascending origin time.",
+    "rationale": "The ordering table pairs this parameter value with the requested sort direction."
+  },
+  {
+    "id": "dev-05",
+    "question": "For an output format that displays a readable occurrence time, how many fractional-second digits are guaranteed to appear?",
+    "answerable": false,
+    "gold_ids": [],
+    "required_fact": "An output-specific formatting rule giving the guaranteed number of fractional-second digits would be needed.",
+    "rationale": "The time passage describes millisecond accounting and mentions readable formatting. It does not specify the display precision."
+  },
+  {
+    "id": "dev-06",
+    "question": "If a record has no contributing networks listed, will its contributors property be omitted, null, or an empty string?",
+    "answerable": false,
+    "gold_ids": [],
+    "required_fact": "A serialization rule for the missing or empty contributors field would be needed.",
+    "rationale": "The contributor-list definition describes how populated entries are separated. It gives no representation for an empty list."
+  }
+]

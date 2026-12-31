@@ -1,0 +1,1576 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ComCat Event Terms</title>
+    <link rel="stylesheet" href="/theme/hazdev/hazdev-template.css">
+    <script src="/theme/hazdev/assets/js/uswds-init.min.js"></script>
+    <link rel="stylesheet" href="/css/site-navigation.css?v=1798492466"><link rel="stylesheet" href="/css/legacy-content.css?v=1798492466"><meta name="description" content="USGS Earthquake Hazards Program, responsible for monitoring, reporting, and researching earthquakes and earthquake hazards"/><meta name="keywords" content="aftershock,earthquake,epicenter,fault,foreshock,geologist,geophysics,hazard,hypocenter,intensity,intensity scale,magnitude,magnitude scale,mercalli,plate,richter,seismic,seismicity,seismogram,seismograph,seismologist,seismology,subduction,tectonics,tsunami,quake,sismologico,sismologia"/><script id="_fed_an_ua_tag" async="async" src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=DOI&amp;subagency=USGS"></script>  </head>
+  <body id="top" class="hazdev-static-template">
+    <a class="usa-skipnav" href="#main-content">Skip to main content</a>
+    <section class="usa-banner" aria-label="Official website of the United States government">
+      <div class="usa-accordion">
+        <header class="usa-banner__header">
+          <div class="usa-banner__inner">
+            <div class="grid-col-auto"><img aria-hidden="true" class="usa-banner__header-flag" src="/theme/hazdev/assets/img/us_flag_small.png" alt=""></div>
+            <div class="grid-col-fill tablet:grid-col-auto" aria-hidden="true">
+              <p class="usa-banner__header-text">An official website of the United States government</p>
+              <p class="usa-banner__header-action">Here’s how you know</p>
+            </div>
+            <button type="button" class="usa-accordion__button usa-banner__button" aria-expanded="false" aria-controls="gov-banner-content"><span class="usa-banner__button-text">Here’s how you know</span></button>
+          </div>
+        </header>
+        <div class="usa-banner__content usa-accordion__content" id="gov-banner-content" hidden>
+          <div class="grid-row grid-gap-lg">
+            <div class="usa-banner__guidance tablet:grid-col-6">
+              <img class="usa-banner__icon usa-media-block__img" src="/theme/hazdev/assets/img/icon-dot-gov.svg" alt="" aria-hidden="true">
+              <div class="usa-media-block__body"><p><strong>Official websites use .gov</strong><br>A <strong>.gov</strong> website belongs to an official government organization in the United States.</p></div>
+            </div>
+            <div class="usa-banner__guidance tablet:grid-col-6">
+              <img class="usa-banner__icon usa-media-block__img" src="/theme/hazdev/assets/img/icon-https.svg" alt="" aria-hidden="true">
+              <div class="usa-media-block__body"><p><strong>Secure .gov websites use HTTPS</strong><br>A lock or <strong>https://</strong> means you’ve safely connected to the .gov website.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <header class="site-header" role="banner">
+      <div class="hazdev-header hazdev-header--with-menu">
+        <div class="grid-container hazdev-header__container">
+          <div class="hazdev-header__row">
+            <a class="hazdev-header__logo" href="https://www.usgs.gov/" title="U.S. Geological Survey home">
+              <picture>
+                <source media="(max-width: 40rem)" srcset="/theme/hazdev/DrupalVisID/images/usgs-abbreviation.svg">
+                <img src="/theme/hazdev/DrupalVisID/images/usgs.svg" alt="U.S. Geological Survey">
+              </picture>
+            </a>
+            <div class="hazdev-header__actions">
+              <section class="hazdev-header__search" aria-label="Site search">
+                <form action="https://www.usgs.gov/search" class="usa-search usa-search--small" method="get" role="search">
+                  <label for="site-search" class="usa-sr-only">Search</label>
+                  <input class="usa-input" id="site-search" type="search" name="keywords">
+                  <button class="usa-button" type="submit"><img src="/theme/hazdev/assets/img/usa-icons-bg/search--white.svg" class="usa-search__submit-icon" alt="Search"></button>
+                </form>
+              </section>
+              <button class="usa-button hazdev-header__menu-button" type="button" aria-controls="site-navigation" aria-expanded="false" data-hazdev-menu>Menu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="hazdev-subheader" aria-label="Application subheader">
+      <div class="grid-container subheader-container">
+        <div class="subheader-wrapper">
+          <span class="program-title font-body-sm line-height-body-2 text-bold">Earthquake Hazards Program</span>
+                  </div>
+      </div>
+    </section>
+<nav class="site-primary-navigation site-primary-navigation--desktop" aria-label="Primary navigation">
+  <div class="grid-container">
+    <ul class="site-primary-navigation__list">
+                        <li class="site-primary-navigation__item">
+            <a
+              href="/earthquakes/"
+              >Earthquakes</a>
+          </li>
+                                <li class="site-primary-navigation__item">
+            <a
+              href="/data/"
+              aria-current="page">Data &amp; Tools</a>
+          </li>
+                                <li class="site-primary-navigation__item">
+            <a
+              href="/monitoring/"
+              >Monitoring</a>
+          </li>
+                                <li class="site-primary-navigation__item">
+            <a
+              href="/education/"
+              >Education</a>
+          </li>
+                    <li class="site-primary-navigation__utility">
+        <a href="/earthquakes/map/">
+          <img
+            class="site-primary-navigation__utility-icon"
+            src="/theme/hazdev/assets/img/usa-icons/map.svg"
+            alt=""
+            aria-hidden="true">
+          Latest Earthquakes
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+    <div class="hazdev-page">
+      <button class="hazdev-navigation__scrim" type="button" aria-label="Close navigation" data-hazdev-scrim hidden></button>
+      <div class="hazdev-page__body hazdev-page__body--with-navigation grid-container">
+        <aside id="site-navigation" class="hazdev-navigation" aria-label="Site navigation">
+          <button class="usa-button usa-button--outline hazdev-navigation__close" type="button" data-hazdev-menu-close>Close</button>
+          <section class="hazdev-navigation__search" aria-label="Navigation search">
+            <form action="https://www.usgs.gov/search" class="usa-search usa-search--small" method="get" role="search">
+              <label for="menu-search" class="usa-sr-only">Search</label>
+              <input class="usa-input" id="menu-search" type="search" name="keywords">
+              <button class="usa-button" type="submit">
+                <img src="/theme/hazdev/assets/img/usa-icons-bg/search--white.svg" class="usa-search__submit-icon" alt="Search">
+              </button>
+            </form>
+          </section>
+                      <nav class="site-navigation__contextual-navigation" aria-label="Side navigation"><ul class="usa-sidenav"><li class="usa-sidenav__item"><a href="/data/catalog/">Overview</a></li><li class="usa-sidenav__item"><a href="/data/catalog/contribute/">Contribute Data</a></li><li class="usa-sidenav__item"><a href="/data/catalog/access/">Access Data</a></li><li class="usa-sidenav__item"><a href="/data/catalog/data/">Catalog Data</a><ul class="usa-sidenav__sublist"><li class="usa-sidenav__item"><a href="/data/catalog/availability.php">Availability</a></li><li class="usa-sidenav__item"><a href="/data/catalog/products.php">Products</a></li><li class="usa-sidenav__item"><a href="/data/catalog/catalogs/">Catalogs</a></li><li class="usa-sidenav__item"><a href="/data/catalog/contributors/">Contributors</a></li><li class="usa-sidenav__item"><a href="/data/catalog/references.php">References</a></li></ul></li></ul></nav>
+                              <nav class="site-primary-navigation site-primary-navigation--mobile" aria-label="Primary navigation">
+  <div class="grid-container">
+    <ul class="site-primary-navigation__list">
+                                  <li class="site-primary-navigation__item site-primary-navigation__item--has-children">
+            <div class="site-primary-navigation__control">
+              <a
+                href="/earthquakes/"
+                >Earthquakes</a>
+              <button
+                class="site-primary-navigation__toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="site-primary-navigation-mobile-earthquakes"
+                aria-label="Show Earthquakes navigation"
+                data-site-primary-navigation-toggle>
+                <img src="/theme/hazdev/assets/img/usa-icons/expand_more.svg" alt="" aria-hidden="true">
+              </button>
+            </div>
+            <div class="site-primary-navigation__submenu" id="site-primary-navigation-mobile-earthquakes"  hidden>
+                <ul class="site-primary-navigation__submenu-list site-primary-navigation__submenu-list--depth-1" style="--navigation-depth: 1">
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/earthquakes/map/" >
+            Latest Earthquakes                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/earthquakes/search/" >
+            Search The Earthquake Catalog                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/learn/today/" >
+            Today in Earthquake History                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="https://www.usgs.gov/programs/earthquake-hazards/information-region"  rel="external">
+            Earthquake Information By Region                          <svg class="usa-icon site-external-link__indicator" aria-hidden="true" focusable="false">
+                <use href="/theme/hazdev/assets/img/sprite.svg#launch"></use>
+              </svg>
+              <span class="usa-sr-only"> (external link)</span>
+                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/earthquakes/statistics/" >
+            Historical Earthquake Lists And Statistics                      </a>
+                      <button class="site-primary-navigation__toggle" type="button"
+              aria-expanded="false"
+              aria-controls="site-primary-navigation-branch-5"
+              aria-label="Show Historical Earthquake Lists And Statistics navigation"
+              data-site-primary-navigation-toggle>
+              <img src="/theme/hazdev/assets/img/usa-icons/expand_more.svg" alt="" aria-hidden="true">
+            </button>
+                  </div>
+                  <div id="site-primary-navigation-branch-5"  hidden>
+              <ul class="site-primary-navigation__submenu-list site-primary-navigation__submenu-list--depth-2" style="--navigation-depth: 2">
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/earthquakes/statistics/events/" >
+            Significant And Historic Earthquakes                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/earthquakes/statistics/significant.php" >
+            Significant Earthquakes By Year                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/earthquakes/statistics/m6-world.php" >
+            Worldwide Magnitude 6+ Earthquakes                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/earthquakes/statistics/m7-world.php" >
+            Worldwide Magnitude 7+ Earthquakes                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/earthquakes/statistics/m8-world.php" >
+            Worldwide Magnitude 8+ Earthquakes                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/earthquakes/statistics/deleted.php" >
+            Deleted Earthquakes                      </a>
+                  </div>
+              </li>
+      </ul>
+          </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/earthquakes/feed/" >
+            Real-Time Notifications &amp; Feeds                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/scenarios/" >
+            Earthquake Scenarios                      </a>
+                      <button class="site-primary-navigation__toggle" type="button"
+              aria-expanded="false"
+              aria-controls="site-primary-navigation-branch-13"
+              aria-label="Show Earthquake Scenarios navigation"
+              data-site-primary-navigation-toggle>
+              <img src="/theme/hazdev/assets/img/usa-icons/expand_more.svg" alt="" aria-hidden="true">
+            </button>
+                  </div>
+                  <div id="site-primary-navigation-branch-13"  hidden>
+              <ul class="site-primary-navigation__submenu-list site-primary-navigation__submenu-list--depth-2" style="--navigation-depth: 2">
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/scenarios/catalog/" >
+            Scenario Catalog                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/scenarios/contributor/" >
+            Scenario Contributors                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/scenarios/related/" >
+            Related Exercises                      </a>
+                  </div>
+              </li>
+      </ul>
+          </div>
+              </li>
+      </ul>
+            </div>
+          </li>
+                                          <li class="site-primary-navigation__item site-primary-navigation__item--has-children">
+            <div class="site-primary-navigation__control">
+              <a
+                href="/data/"
+                >Data &amp; Tools</a>
+              <button
+                class="site-primary-navigation__toggle"
+                type="button"
+                aria-expanded="true"
+                aria-controls="site-primary-navigation-mobile-data"
+                aria-label="Hide Data &amp; Tools navigation"
+                data-site-primary-navigation-toggle>
+                <img src="/theme/hazdev/assets/img/usa-icons/expand_more.svg" alt="" aria-hidden="true">
+              </button>
+            </div>
+            <div class="site-primary-navigation__submenu" id="site-primary-navigation-mobile-data" >
+                <ul class="site-primary-navigation__submenu-list site-primary-navigation__submenu-list--depth-1" style="--navigation-depth: 1">
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/data/catalog/" >
+            Comprehensive Earthquake Catalog (ComCat)                      </a>
+                      <button class="site-primary-navigation__toggle" type="button"
+              aria-expanded="true"
+              aria-controls="site-primary-navigation-branch-17"
+              aria-label="Hide Comprehensive Earthquake Catalog (ComCat) navigation"
+              data-site-primary-navigation-toggle>
+              <img src="/theme/hazdev/assets/img/usa-icons/expand_more.svg" alt="" aria-hidden="true">
+            </button>
+                  </div>
+                  <div id="site-primary-navigation-branch-17" >
+              <ul class="site-primary-navigation__submenu-list site-primary-navigation__submenu-list--depth-2" style="--navigation-depth: 2">
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/data/catalog/" >
+            Overview                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/data/catalog/contribute/" >
+            Contribute Data                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/data/catalog/access/" >
+            Access Data                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/data/catalog/data/" >
+            Catalog Data                      </a>
+                      <button class="site-primary-navigation__toggle" type="button"
+              aria-expanded="false"
+              aria-controls="site-primary-navigation-branch-21"
+              aria-label="Show Catalog Data navigation"
+              data-site-primary-navigation-toggle>
+              <img src="/theme/hazdev/assets/img/usa-icons/expand_more.svg" alt="" aria-hidden="true">
+            </button>
+                  </div>
+                  <div id="site-primary-navigation-branch-21"  hidden>
+              <ul class="site-primary-navigation__submenu-list site-primary-navigation__submenu-list--depth-3" style="--navigation-depth: 3">
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/data/catalog/availability.php" >
+            Availability                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/data/catalog/products.php" >
+            Products                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/data/catalog/catalogs/" >
+            Catalogs                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/data/catalog/contributors/" >
+            Contributors                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/data/catalog/references.php" >
+            References                      </a>
+                  </div>
+              </li>
+      </ul>
+          </div>
+              </li>
+      </ul>
+          </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/earthquakes/feed/" >
+            Real-Time Notifications &amp; Feeds                      </a>
+                      <button class="site-primary-navigation__toggle" type="button"
+              aria-expanded="false"
+              aria-controls="site-primary-navigation-branch-27"
+              aria-label="Show Real-Time Notifications &amp; Feeds navigation"
+              data-site-primary-navigation-toggle>
+              <img src="/theme/hazdev/assets/img/usa-icons/expand_more.svg" alt="" aria-hidden="true">
+            </button>
+                  </div>
+                  <div id="site-primary-navigation-branch-27"  hidden>
+              <ul class="site-primary-navigation__submenu-list site-primary-navigation__submenu-list--depth-2" style="--navigation-depth: 2">
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="https://earthquake.usgs.gov/ens/"  rel="external">
+            Earthquake Notification Service (ENS)                          <svg class="usa-icon site-external-link__indicator" aria-hidden="true" focusable="false">
+                <use href="/theme/hazdev/assets/img/sprite.svg#launch"></use>
+              </svg>
+              <span class="usa-sr-only"> (external link)</span>
+                      </a>
+                  </div>
+              </li>
+      </ul>
+          </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/data/software/" >
+            Developer Resources &amp; Software                      </a>
+                      <button class="site-primary-navigation__toggle" type="button"
+              aria-expanded="false"
+              aria-controls="site-primary-navigation-branch-29"
+              aria-label="Show Developer Resources &amp; Software navigation"
+              data-site-primary-navigation-toggle>
+              <img src="/theme/hazdev/assets/img/usa-icons/expand_more.svg" alt="" aria-hidden="true">
+            </button>
+                  </div>
+                  <div id="site-primary-navigation-branch-29"  hidden>
+              <ul class="site-primary-navigation__submenu-list site-primary-navigation__submenu-list--depth-2" style="--navigation-depth: 2">
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/data/web-services/" >
+            Web APIs                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/data/timeline/" >
+            ComCat Event Timeline                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="https://code.usgs.gov/ghsc/hazdev/pdl"  rel="external">
+            Product Distribution Layer (PDL)                          <svg class="usa-icon site-external-link__indicator" aria-hidden="true" focusable="false">
+                <use href="/theme/hazdev/assets/img/sprite.svg#launch"></use>
+              </svg>
+              <span class="usa-sr-only"> (external link)</span>
+                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="https://ghsc.code-pages.usgs.gov/hazdev/pdl/"  rel="external">
+            PDL Documentation                          <svg class="usa-icon site-external-link__indicator" aria-hidden="true" focusable="false">
+                <use href="/theme/hazdev/assets/img/sprite.svg#launch"></use>
+              </svg>
+              <span class="usa-sr-only"> (external link)</span>
+                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="https://code.usgs.gov/ghsc/esi/libcomcat-python"  rel="external">
+            Libcomcat For Python Developers                          <svg class="usa-icon site-external-link__indicator" aria-hidden="true" focusable="false">
+                <use href="/theme/hazdev/assets/img/sprite.svg#launch"></use>
+              </svg>
+              <span class="usa-sr-only"> (external link)</span>
+                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="https://www.usgs.gov/programs/earthquake-hazards/software"  rel="external">
+            Earthquake Hazards Program Software Catalog                          <svg class="usa-icon site-external-link__indicator" aria-hidden="true" focusable="false">
+                <use href="/theme/hazdev/assets/img/sprite.svg#launch"></use>
+              </svg>
+              <span class="usa-sr-only"> (external link)</span>
+                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="https://code.usgs.gov/ghsc/hazdev/comcat-timeline"  rel="external">
+            ComCat Event Timeline Source Code                          <svg class="usa-icon site-external-link__indicator" aria-hidden="true" focusable="false">
+                <use href="/theme/hazdev/assets/img/sprite.svg#launch"></use>
+              </svg>
+              <span class="usa-sr-only"> (external link)</span>
+                      </a>
+                  </div>
+              </li>
+      </ul>
+          </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/data/rupture/" >
+            Rupture Directivity                      </a>
+                      <button class="site-primary-navigation__toggle" type="button"
+              aria-expanded="false"
+              aria-controls="site-primary-navigation-branch-37"
+              aria-label="Show Rupture Directivity navigation"
+              data-site-primary-navigation-toggle>
+              <img src="/theme/hazdev/assets/img/usa-icons/expand_more.svg" alt="" aria-hidden="true">
+            </button>
+                  </div>
+                  <div id="site-primary-navigation-branch-37"  hidden>
+              <ul class="site-primary-navigation__submenu-list site-primary-navigation__submenu-list--depth-2" style="--navigation-depth: 2">
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/data/rupture/directivity.php" >
+            What Is Directivity?                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/data/rupture/details.php" >
+            Rupture Direction and Velocity Methods                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/data/rupture/bssa.php" >
+            Northern California Results                      </a>
+                  </div>
+              </li>
+      </ul>
+          </div>
+              </li>
+      </ul>
+            </div>
+          </li>
+                                          <li class="site-primary-navigation__item site-primary-navigation__item--has-children">
+            <div class="site-primary-navigation__control">
+              <a
+                href="/monitoring/"
+                >Monitoring</a>
+              <button
+                class="site-primary-navigation__toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="site-primary-navigation-mobile-monitoring"
+                aria-label="Show Monitoring navigation"
+                data-site-primary-navigation-toggle>
+                <img src="/theme/hazdev/assets/img/usa-icons/expand_more.svg" alt="" aria-hidden="true">
+              </button>
+            </div>
+            <div class="site-primary-navigation__submenu" id="site-primary-navigation-mobile-monitoring"  hidden>
+                <ul class="site-primary-navigation__submenu-list site-primary-navigation__submenu-list--depth-1" style="--navigation-depth: 1">
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/monitoring/operations/" >
+            Station Maps, Status, And Heliplots                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/monitoring/deformation/edm/" >
+            Two-Color EDM                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/monitoring/deformation/geodolite/" >
+            Geodolite Data                      </a>
+                  </div>
+              </li>
+      </ul>
+            </div>
+          </li>
+                                          <li class="site-primary-navigation__item site-primary-navigation__item--has-children">
+            <div class="site-primary-navigation__control">
+              <a
+                href="/education/"
+                >Education</a>
+              <button
+                class="site-primary-navigation__toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="site-primary-navigation-mobile-learn"
+                aria-label="Show Education navigation"
+                data-site-primary-navigation-toggle>
+                <img src="/theme/hazdev/assets/img/usa-icons/expand_more.svg" alt="" aria-hidden="true">
+              </button>
+            </div>
+            <div class="site-primary-navigation__submenu" id="site-primary-navigation-mobile-learn"  hidden>
+                <ul class="site-primary-navigation__submenu-list site-primary-navigation__submenu-list--depth-1" style="--navigation-depth: 1">
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/education/" >
+            Earthquake Topics                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/learn/activities/" >
+            Activities And Media                      </a>
+                      <button class="site-primary-navigation__toggle" type="button"
+              aria-expanded="false"
+              aria-controls="site-primary-navigation-branch-45"
+              aria-label="Show Activities And Media navigation"
+              data-site-primary-navigation-toggle>
+              <img src="/theme/hazdev/assets/img/usa-icons/expand_more.svg" alt="" aria-hidden="true">
+            </button>
+                  </div>
+                  <div id="site-primary-navigation-branch-45"  hidden>
+              <ul class="site-primary-navigation__submenu-list site-primary-navigation__submenu-list--depth-2" style="--navigation-depth: 2">
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/education/listen/" >
+            Listen To Earthquakes                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/education/shakingsimulations/" >
+            Ground-Shaking Simulations                      </a>
+                  </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/education/geologicmaps/" >
+            Interactive Geologic Maps                      </a>
+                  </div>
+              </li>
+      </ul>
+          </div>
+              </li>
+                <li class="site-primary-navigation__submenu-item">
+        <div class="site-primary-navigation__control">
+          <a href="/learn/parkfield/" >
+            The Parkfield Earthquake Experiment                      </a>
+                  </div>
+              </li>
+      </ul>
+            </div>
+          </li>
+                    <li class="site-primary-navigation__utility">
+        <a href="/earthquakes/map/">
+          <img
+            class="site-primary-navigation__utility-icon"
+            src="/theme/hazdev/assets/img/usa-icons/map.svg"
+            alt=""
+            aria-hidden="true">
+          Latest Earthquakes
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+        </aside>
+<main id="main-content" class="usa-prose template-content-container" tabindex="-1">
+      <nav class="site-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+                            <li>
+                          <a href="/">Home</a>
+                      </li>
+                            <li>
+                          <a href="/data/">Data &amp; Tools</a>
+                      </li>
+                            <li>
+                          <a href="/data/catalog/">Comprehensive Earthquake Catalog (ComCat)</a>
+                      </li>
+                            <li>
+                          <span aria-current="page">ComCat Event Terms</span>
+                      </li>
+              </ol>
+    </nav>
+    <h1>ComCat Event Terms</h1>
+<p>
+  Definitions of earthquake event fields returned by the
+  <a href="/fdsnws/event/1/">FDSN Event Web Service</a> and the
+  <a href="/earthquakes/feed/v1.0/geojson.php">GeoJSON feeds</a>.
+  Each term includes its data type, description, and typical values where available.
+</p>
+
+<h2>Event fields</h2>
+
+<ul>
+  <li><a href="#alert">alert</a></li>
+  <li><a href="#cdi">cdi</a></li>
+  <li><a href="#code">code</a></li>
+  <li><a href="#depth">depth</a></li>
+  <li><a href="#depthError">depthError</a></li>
+  <li><a href="#detail">detail</a></li>
+  <li><a href="#dmin">dmin</a></li>
+  <li><a href="#felt">felt</a></li>
+  <li><a href="#gap">gap</a></li>
+  <li><a href="#horizontalError">horizontalError</a></li>
+  <li><a href="#id">id</a></li>
+  <li><a href="#ids">ids</a></li>
+  <li><a href="#latitude">latitude</a></li>
+  <li><a href="#locationSource">locationSource</a></li>
+  <li><a href="#longitude">longitude</a></li>
+  <li><a href="#mag">mag</a></li>
+  <li><a href="#magError">magError</a></li>
+  <li><a href="#magNst">magNst</a></li>
+  <li><a href="#magSource">magSource</a></li>
+  <li><a href="#magType">magType</a></li>
+  <li><a href="#mmi">mmi</a></li>
+  <li><a href="#net">net</a></li>
+  <li><a href="#nph">nph</a></li>
+  <li><a href="#nst">nst</a></li>
+  <li><a href="#place">place</a></li>
+  <li><a href="#rms">rms</a></li>
+  <li><a href="#sig">sig</a></li>
+  <li><a href="#sources">sources</a></li>
+  <li><a href="#status">status</a></li>
+  <li><a href="#time">time</a></li>
+  <li><a href="#tsunami">tsunami</a></li>
+  <li><a href="#type">type</a></li>
+  <li><a href="#types">types</a></li>
+  <li><a href="#tz">tz</a></li>
+  <li><a href="#updated">updated</a></li>
+  <li><a href="#url">url</a></li>
+</ul>
+
+<h2 id="event-terms">Event Terms</h2>
+
+<dl class="typelist vertical">
+  <dt id="alert">alert</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">String</dd>
+      <dt>Typical Values</dt>
+      <dd>
+        &ldquo;green&rdquo;, &ldquo;yellow&rdquo;, &ldquo;orange&rdquo;,
+        &ldquo;red&rdquo;.
+      </dd>
+      <dt>Description</dt>
+      <dd>
+        The alert level from the <a href="/data/pager/" title="Prompt Assessment of Global Earthquakes for Response">PAGER earthquake impact scale</a>.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="cdi">cdi</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Decimal</dd>
+      <dt>Typical Values</dt>
+      <dd>[0.0, 10.0]</dd>
+      <dt>Description</dt>
+      <dd>
+        The maximum reported <a href="/learn/glossary/?term=intensity">intensity</a> for the event. Computed by <a href="/data/dyfi/" title="Did You Feel It?">DYFI</a>. While typically reported as a
+        roman numeral, for the purposes of this API, intensity is expected
+        as the <strong>decimal</strong> equivalent of the roman numeral.
+        Learn more about <a href="https://www.usgs.gov/natural-hazards/earthquake-hazards/science/earthquake-magnitude-energy-release-and-shaking-intensity">magnitude vs. intensity</a>.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="code">code</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">String</dd>
+      <dt>Typical Values</dt>
+      <dd>"2013lgaz", "c000f1jy", "71935551"</dd>
+      <dt>Description</dt>
+      <dd>
+        An identifying code assigned by - and <strong>unique</strong> from -
+        the <a href="#net">corresponding source</a> for the event.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="depth">depth</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Decimal</dd>
+      <dt>Typical Values</dt>
+      <dd>[0, 1000]</dd>
+      <dt>Description</dt>
+      <dd>Depth of the event in kilometers.</dd>
+      <dt>Additional Information</dt>
+      <dd>
+        <p>
+          The depth where the earthquake begins to rupture. This depth may be relative to the WGS84 geoid, mean sea-level, or the average elevation of the seismic stations which provided arrival-time data for the earthquake location. The choice of reference depth is dependent on the method used to locate the earthquake, which varies by seismic network. Since ComCat includes data from many different seismic networks, the process for determining the depth is different for different events. The depth is the least-constrained parameter in the earthquake location, and the error bars are generally larger than the variation due to different depth determination methods.
+        </p>
+        <p>
+          Sometimes when depth is poorly constrained by available seismic data, the location program will set the depth at a fixed value. For example, 33 km is often used as a default depth for earthquakes determined to be shallow, but whose depth is not satisfactorily determined by the data, whereas default depths of 5 or 10 km are often used in mid-continental areas and on mid-ocean ridges since earthquakes in these areas are usually shallower than 33 km.
+        </p>
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="depthError">depthError</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Decimal</dd>
+      <dt>Typical Values</dt>
+      <dd>[0, 100]</dd>
+      <dt>Description</dt>
+      <dd>Uncertainty of reported depth of the event in kilometers.</dd>
+      <dt>Additional Information</dt>
+      <dd>
+        <p>
+          The depth error, in km, defined as the largest projection of the
+          three principal errors on a vertical line. </p>
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="detail">detail</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">String</dd>
+      <dt>Description</dt>
+      <dd>
+        Link to <a href="/earthquakes/feed/v1.0/geojson_detail.php">GeoJSON detail</a> feed from a
+        <a href="/earthquakes/feed/v1.0/geojson.php">GeoJSON summary</a> feed.
+        <p>
+          NOTE: When searching and using geojson with callback, no callback
+          is included in the <code>detail</code> url.
+        </p>
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="dmin">dmin</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Decimal</dd>
+      <dt>Typical Values</dt>
+      <dd>[0.4, 7.1]</dd>
+      <dt>Description</dt>
+      <dd>
+        Horizontal distance from the epicenter to the nearest station
+        (in degrees). 1 degree is approximately 111.2 kilometers.
+        In general, the smaller this number, the more reliable is the
+        calculated depth of the earthquake.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="felt">felt</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Integer</dd>
+      <dt>Typical Values</dt>
+      <dd>[44, 843]</dd>
+      <dt>Description</dt>
+      <dd>
+        The total number of felt reports submitted to the <a href="/data/dyfi/" title="Did You Feel It?">DYFI?</a> system.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="gap">gap</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Decimal</dd>
+      <dt>Typical Values</dt>
+      <dd>[0.0, 180.0]</dd>
+      <dt>Description</dt>
+      <dd>
+        The largest azimuthal gap between azimuthally adjacent stations (in
+        degrees). In general, the smaller this number, the more reliable is
+        the calculated horizontal position of the earthquake. Earthquake
+        locations in which the azimuthal gap exceeds 180 degrees typically
+        have large location and depth uncertainties.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="horizontalError">horizontalError</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Decimal</dd>
+      <dt>Typical Values</dt>
+      <dd>[0, 100]</dd>
+      <dt>Description</dt>
+      <dd>Uncertainty of reported location of the event in kilometers.</dd>
+      <dt>Additional Information</dt>
+      <dd>
+        <p>
+          The horizontal location error, in km, defined as the length of the
+          largest projection of the three principal errors on a horizontal
+          plane. The principal errors are the major axes of the error
+          ellipsoid, and are mutually perpendicular. The horizontal and
+          vertical uncertainties in an event's location varies from about
+          100 m horizontally and 300 meters vertically for the best located
+          events, those in the middle of densely spaced seismograph
+          networks, to 10s of kilometers for global events in many parts of
+          the world. We report an "unknown" value if the contributing
+          seismic network does not supply uncertainty estimates. </p>
+
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="id">id</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">String</dd>
+      <dt>Typical Values</dt>
+      <dd>
+        A (generally) <a href="#net">two-character network identifier</a>
+        with a (generally) <a href="#code">eight-character network-assigned
+          code</a>.
+      </dd>
+      <dt>Description</dt>
+      <dd>
+        A unique identifier for the event.
+        This is the current preferred id for the event, and may change over
+        time. <a href="#ids">See the "ids" GeoJSON format property</a>.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="ids">ids</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">String</dd>
+      <dt>Typical Values</dt>
+      <dd>
+        ",ci15296281,us2013mqbd,at00mji9pf,"
+      </dd>
+      <dt>Description</dt>
+      <dd>
+        A comma-separated list of <a href="#id">event ids</a> that are
+        associated to an event.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="latitude">latitude</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Decimal</dd>
+      <dt>Typical Values</dt>
+      <dd>[-90.0, 90.0]</dd>
+      <dt>Description</dt>
+      <dd>
+        Decimal degrees latitude. Negative values for southern latitudes.
+      </dd>
+      <dt>Additional Information</dt>
+      <dd>
+        <p>
+          An earthquake begins to rupture at a hypocenter which is defined
+          by a position on the surface of the earth (epicenter) and a depth
+          below this point (focal depth). We provide the coordinates of the
+          epicenter in units of latitude and longitude. The latitude is the
+          number of degrees north (N) or south (S) of the equator and varies
+          from 0 at the equator to 90 at the poles. The longitude is the
+          number of degrees east (E) or west (W) of the prime meridian which
+          runs through Greenwich, England. The longitude varies from 0 at
+          Greenwich to 180 and the E or W shows the direction from
+          Greenwich. Coordinates are given in the <a href="http://earth-info.nga.mil/GandG/publications/tr8350.2/tr8350_2.html">
+            WGS84</a> reference frame. The position uncertainty of the
+          hypocenter location varies from about 100 m horizontally and 300
+          meters vertically for the best located events, those in the middle
+          of densely spaced seismograph networks, to 10s of kilometers for
+          global events in many parts of the world.
+        </p>
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="locationSource">locationSource</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">String</dd>
+      <dt>Typical Values</dt>
+      <dd>
+        ak, at, ci, hv, ld, mb, nc, nm, nn, pr, pt, se, us, uu, uw
+      </dd>
+      <dt>Description</dt>
+      <dd>
+        The network that originally authored the reported location of this
+        event.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="longitude">longitude</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Decimal</dd>
+      <dt>Typical Values</dt>
+      <dd>[-180.0, 180.0]</dd>
+      <dt>Description</dt>
+      <dd>
+        Decimal degrees longitude. Negative values for western longitudes.
+      </dd>
+      <dt>Additional Information</dt>
+      <dd>
+        <p>
+          An earthquake begins to rupture at a hypocenter which is defined
+          by a position on the surface of the earth (epicenter) and a depth
+          below this point (focal depth). We provide the coordinates of the
+          epicenter in units of latitude and longitude. The latitude is the
+          number of degrees north (N) or south (S) of the equator and varies
+          from 0 at the equator to 90 at the poles. The longitude is the
+          number of degrees east (E) or west (W) of the prime meridian which
+          runs through Greenwich, England. The longitude varies from 0 at
+          Greenwich to 180 and the E or W shows the direction from
+          Greenwich. Coordinates are given in the <a href="http://earth-info.nga.mil/GandG/publications/tr8350.2/tr8350_2.html">
+            WGS84</a> reference frame. The position uncertainty of the
+          hypocenter location varies from about 100 m horizontally and 300
+          meters vertically for the best located events, those in the middle
+          of densely spaced seismograph networks, to 10s of kilometers for
+          global events in many parts of the world.
+        </p>
+      </dd>
+
+    </dl>
+  </dd>
+
+  <dt id="mag">mag</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Decimal</dd>
+      <dt>Typical Values</dt>
+      <dd>[-1.0, 10.0]</dd>
+      <dt>Description</dt>
+      <dd>
+        The magnitude for the event. See also <a href="#magType">magType</a>.
+      </dd>
+      <dt>Additional Information</dt>
+      <dd>
+        <p>
+          The magnitude reported is that which the U.S. Geological Survey
+          considers official for this earthquake, and was the best available
+          estimate of the earthquake’s size, at the time that this page was
+          created. Other magnitudes associated with web pages linked from
+          here are those determined at various times following the
+          earthquake with different types of seismic data. Although they are
+          legitimate estimates of magnitude, the U.S. Geological Survey does
+          not consider them to be the preferred "official" magnitude for the
+          event.
+        </p>
+        <p>
+          Earthquake magnitude is a measure of the size of an earthquake at
+          its source. It is a logarithmic measure. At the same distance
+          from the earthquake, the amplitude of the seismic waves from which
+          the magnitude is determined are approximately 10 times as large
+          during a magnitude 5 earthquake as during a magnitude 4
+          earthquake. The total amount of energy released by the earthquake
+          usually goes up by a larger factor: for many commonly used
+          magnitude types, the total energy of an average earthquake goes up
+          by a factor of approximately 32 for each unit increase in
+          magnitude.
+        </p>
+        <p>
+          There are various ways that magnitude may be calculated
+          from seismograms. Different methods are effective for different
+          sizes of earthquakes and different distances between the
+          earthquake source and the recording station. The various magnitude
+          types are generally defined so as to yield magnitude values that
+          agree to within a few-tenths of a magnitude-unit for earthquakes
+          in a middle range of recorded-earthquake sizes, but the various
+          magnitude-types may have values that differ by more than a
+          magnitude-unit for very large and very small earthquakes as well
+          as for some specific classes of seismic source. This is because
+          earthquakes are commonly complex events that release energy over a
+          wide range of frequencies and at varying amounts as the faulting
+          or rupture process occurs. The various types of magnitude measure
+          different aspects of the seismic radiation (e.g., low-frequency
+          energy vs. high-frequency energy). The relationship among values
+          of different magnitude types that are assigned to a particular
+          seismic event may enable the seismologist to better understand the
+          processes at the focus of the seismic event. The various
+          magnitude-types are not all available at the same time for a
+          particular earthquake.
+        </p>
+        <p>Preliminary magnitudes based on incomplete
+          but rapidly-available data are sometimes estimated and reported.
+          For example, the Tsunami Warning Centers will calculate a
+          preliminary magnitude and location for an event as soon as
+          sufficient data are available to make an estimate. In this case,
+          time is of the essence in order to broadcast a warning if tsunami
+          waves are likely to be generated by the event. Such preliminary
+          magnitudes are superseded by improved estimates of magnitude as
+          more data become available.
+        </p>
+        <p>
+          For large earthquakes of the present
+          era, the magnitude that is ultimately selected as the preferred
+          magnitude for reporting to the public is commonly a moment
+          magnitude that is based on the scalar seismic-moment of an
+          earthquake determined by calculation of the seismic moment-tensor
+          that best accounts for the character of the seismic waves
+          generated by the earthquake. The scalar seismic-moment, a
+          parameter of the seismic moment-tensor, can also be estimated via
+          the multiplicative product rigidity of faulted rock x area of
+          fault rupture x average fault displacement during the earthquake.
+        </p>
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="magError">magError</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Decimal</dd>
+      <dt>Typical Values</dt>
+      <dd>[0, 100]</dd>
+      <dt>Description</dt>
+      <dd>
+        Uncertainty of reported magnitude of the event. The estimated
+        standard error of the magnitude. The uncertainty corresponds to the
+        specific magnitude type being reported and does not take into
+        account magnitude variations and biases between different magnitude
+        scales. We report an "unknown" value if the contributing seismic
+        network does not supply uncertainty estimates.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="magNst">magNst</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Integer</dd>
+      <dt>Description</dt>
+      <dd>
+        The total number of seismic stations used to calculate
+        the magnitude for this earthquake.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="magSource">magSource</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">String</dd>
+      <dt>Typical Values</dt>
+      <dd>
+        ak, at, ci, hv, ld, mb, nc, nm, nn, pr, pt, se, us, uu, uw
+      </dd>
+      <dt>Description</dt>
+      <dd>
+        Network that originally authored the reported magnitude for this
+        event.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="magType">magType</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">String</dd>
+      <dt>Typical Values</dt>
+      <dd>
+        &ldquo;Md&rdquo;, &ldquo;Ml&rdquo;, &ldquo;Ms&rdquo;,
+        &ldquo;Mw&rdquo;, &ldquo;Me&rdquo;, &ldquo;Mi&rdquo;,
+        &ldquo;Mb&rdquo;, &ldquo;MLg&rdquo;
+      </dd>
+      <dt>Description</dt>
+      <dd>
+        The method or algorithm used to calculate the preferred magnitude
+        for the event.
+      </dd>
+      <dt>Additional Information</dt>
+      <dd>
+        See <a href="https://www.usgs.gov/natural-hazards/earthquake-hazards/science/magnitude-types">Magnitude Types Table</a>.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="mmi"><abbr title="Modified Mercalli Intensity">mmi</abbr></dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Decimal</dd>
+      <dt>Typical Values</dt>
+      <dd>[0.0, 10.0]</dd>
+      <dt>Description</dt>
+      <dd>
+        The maximum estimated instrumental <a href="/learn/glossary/?term=intensity">intensity</a> for the event. Computed by <a href="/data/shakemap/">ShakeMap</a>.
+        While typically reported as a roman numeral, for the purposes of
+        this API, intensity is expected as the <strong>decimal</strong>
+        equivalent of the roman numeral. Learn more about <a href="https://www.usgs.gov/natural-hazards/earthquake-hazards/science/earthquake-magnitude-energy-release-and-shaking-intensity">magnitude vs. intensity</a>.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="net">net</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">String</dd>
+      <dt>Typical Values</dt>
+      <dd>
+        ak, at, ci, hv, ld, mb, nc, nm, nn, pr, pt, se, us, uu, uw
+      </dd>
+      <dt>Description</dt>
+      <dd>
+        The ID of a data contributor.
+        Identifies the network considered to be the preferred source of
+        information for this event.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="nph">nph</dt>
+  <dd>
+    <dl>
+      <dt>Number of Phases Used</dt>
+      <dd class="datatype">String</dd>
+      <dt>Description</dt>
+      <dd>
+        Number of P and S arrival-time observations used to compute the hypocenter location. Increased numbers of arrival-time observations generally result in improved earthquake locations.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="nst">nst</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Integer</dd>
+      <dt>Description</dt>
+      <dd>
+        The total number of seismic stations used to determine earthquake
+        location.
+      </dd>
+      <dt>Additional Information</dt>
+      <dd>
+        <p>
+          Number of seismic stations which reported P- and S-arrival times
+          for this earthquake. This number may be larger than the Number of
+          Phases Used if arrival times are rejected because the distance to
+          a seismic station exceeds the maximum allowable distance or
+          because the arrival-time observation is inconsistent with the
+          solution.
+        </p>
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="place">place</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">String</dd>
+      <dt>Description</dt>
+      <dd>
+        Textual description of named geographic region near to the event.
+        This may be a city name, or a <a href="/data/flinn_engdahl.php">Flinn-Engdahl Region</a> name.
+      </dd>
+      <dt>Additional Information</dt>
+      <dd>
+        <p>
+          We use a <a href="http://www.geonames.org/" target="_blank">GeoNames</a>
+          dataset to reference populated places that are in close proximity
+          to a seismic event. GeoNames has compiled a list of cities in the
+          United States where the population is 1,000 or greater
+          (cities1000.txt). This is the primary list that we use when
+          selecting nearby places. In order to provide the public with a
+          better understanding for the location of an event we try to list a
+          variety of places in our nearby places list. This includes the
+          closest known populated place in relation to the seismic event
+          (which based on our dataset will have a population of 1,000 or
+          greater). We also include the next 3 closest places that have a
+          population of 10,000 or greater, and finally make sure to include
+          the closest capital city to the seismic event.
+        </p>
+
+        <p>
+          The reference point for the descriptive locations is usually
+          either the City Hall of the town (or prominent intersection in the
+          middle of town if there is no City Hall), but please refer to the
+          GeoNames website for the most accurate information on their data.
+        </p>
+
+        <p>
+          If there is no nearby city within 300 kilometers (or if the nearby
+          cities database is unavailable for some reason), the <a href="/data/flinn_engdahl.php">Flinn-Engdahl (F-E)</a>
+          seismic and geographical regionalization scheme is used. The
+          boundaries of these regions are defined at one-degree intervals
+          and therefore differ from irregular political boundaries. For
+          example, F-E region 545 (Northern Italy) also includes small parts
+          of France, Switzerland, Austria and Slovenia and F-E region 493
+          (Chesapeake Bay Region) includes all of the State of Delaware,
+          plus parts of the District of Columbia, Maryland, New Jersey,
+          Pennsylvania and Virginia. Beginning with January 2000, the 1995
+          revision to the F-E code has been used in the QED and PDE
+          listings.
+        </p>
+
+        <p>
+          As an agency of the U.S. Government, we are expected to use the
+          names and spellings approved by the <a href="http://earth-info.nga.mil/gns/html/" target="_blank">U.S.
+            Board on Geographic Names</a>. Any requests to approve additional
+          names should be made to the U.S. Board on Geographic Names. </p>
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="rms">rms</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Decimal</dd>
+      <dt>Typical Values</dt>
+      <dd>[0.13,1.39]</dd>
+      <dt>Description</dt>
+      <dd>
+        The root-mean-square (RMS) travel time residual, in sec, using all
+        weights. This parameter provides a measure of the fit of the
+        observed arrival times to the predicted arrival times for this
+        location. Smaller numbers reflect a better fit of the data. The
+        value is dependent on the accuracy of the velocity model used to
+        compute the earthquake location, the quality weights assigned to
+        the arrival time data, and the procedure used to locate the
+        earthquake.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="sig">sig</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Integer</dd>
+      <dt>Typical Values</dt>
+      <dd>[0, 1000]</dd>
+      <dt>Description</dt>
+      <dd>
+        A number describing how significant the event is. Larger numbers
+        indicate a more significant event. This value is determined on a
+        number of factors, including: magnitude, maximum MMI, felt reports,
+        and estimated impact.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="sources">sources</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">String</dd>
+      <dt>Typical Values</dt>
+      <dd>
+        ",us,nc,ci,"
+      </dd>
+      <dt>Description</dt>
+      <dd>
+        A comma-separated list of <a href="#net">network contributors</a>.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="status">status</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">String</dd>
+      <dt>Typical Values</dt>
+      <dd>
+        &ldquo;automatic&rdquo;,
+        &ldquo;reviewed&rdquo;,
+        &ldquo;deleted&rdquo;
+      </dd>
+      <dt>Description</dt>
+      <dd>Indicates whether the event has been reviewed by a human.</dd>
+      <dt>Additional Information</dt>
+      <dd>
+        <p>
+          Status is either automatic or reviewed. Automatic events
+          are directly posted by automatic processing systems and have not
+          been verified or altered by a human. Reviewed events have been
+          looked at by a human. The level of review can range from a quick
+          validity check to a careful reanalysis of the event. </p>
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="time">time</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Long Integer</dd>
+      <dt>Description</dt>
+      <dd>
+        Time when the event occurred. Times are reported in <em>
+          milliseconds</em> since the epoch (
+        <code>1970-01-01T00:00:00.000Z</code>), and do not include
+        <a href="http://www.nist.gov/pml/div688/leapseconds.cfm">leap
+          seconds</a>.
+        In certain output formats, the date is formatted for readability.
+      </dd>
+      <dt>Additional Information</dt>
+      <dd>
+        <p>
+          We indicate the date and time when the earthquake initiates
+          rupture, which is known as the "origin" time. Note that large
+          earthquakes can continue rupturing for many 10's of seconds. We
+          provide time in UTC (Coordinated Universal Time). Seismologists
+          use UTC to avoid confusion caused by local time zones and daylight
+          savings time. On the individual event pages, times are also
+          provided for the time at the epicenter, and your local time based
+          on the time your computer is set.
+        </p>
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="tsunami">tsunami</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Integer</dd>
+      <dt>Description</dt>
+      <dd>
+        This flag is set to "1" for large events in oceanic regions and "0"
+        otherwise. <strong>The existence or value of this flag does not
+          indicate if a tsunami actually did or will exist</strong>. If the
+        flag value is "1", the event will include a link to the NOAA Tsunami
+        website for tsunami information. The USGS is not responsible for
+        Tsunami warning; we are simply providing a link to the authoritative
+        NOAA source.
+
+        <p>See <a target="_blank" href="http://www.tsunami.gov/">http://www.tsunami.gov/</a> for all
+          current tsunami alert statuses.</p>
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="type">type</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">String</dd>
+      <dt>Typical Values</dt>
+      <dd>&ldquo;earthquake&rdquo;, &ldquo;quarry&rdquo;</dd>
+      <dt>Description</dt>
+      <dd>
+        Type of seismic event.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="types">types</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">String</dd>
+      <dt>Typical Values</dt>
+      <dd>&ldquo;,cap,dyfi,general-link,origin,p-wave-travel-times,phase-data,&rdquo;</dd>
+      <dt>Description</dt>
+      <dd>
+        A comma-separated list of product types associated to this event.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="tz">tz</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Integer</dd>
+      <dt>Typical Values</dt>
+      <dd>[-1200, +1200]</dd>
+      <dt>Description</dt>
+      <dd>Timezone offset from UTC in minutes at the event epicenter.</dd>
+    </dl>
+  </dd>
+
+  <dt id="updated">updated</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">Long Integer</dd>
+      <dt>Description</dt>
+      <dd>
+        Time when the event was most recently updated.
+        Times are reported in <em>milliseconds</em> since the
+        <abbr title="January 1, 1970">epoch</abbr>. In certain output
+        formats, the date is formatted for readability.
+      </dd>
+    </dl>
+  </dd>
+
+  <dt id="url">url</dt>
+  <dd>
+    <dl>
+      <dt>Data Type</dt>
+      <dd class="datatype">String</dd>
+      <dt>Description</dt>
+      <dd>
+        Link to USGS Event Page for event.
+      </dd>
+    </dl>
+  </dd>
+</dl>
+        </main>
+      </div>
+      <footer class="usa-footer hazdev-footer">
+        <div class="grid-container usa-footer__return-to-top hazdev-footer__return-to-top">
+          <button class="hazdev-footer__return-button" type="button" aria-label="Return to top" data-hazdev-return-to-top>
+            <img class="hazdev-footer__return-icon" src="/theme/hazdev/assets/img/usa-icons/arrow_upward.svg" alt="" aria-hidden="true">
+            <span class="hazdev-footer__return-label">Return to top</span>
+          </button>
+        </div>
+        <div class="usa-footer__secondary-section">
+          <div class="grid-container">
+            <div class="hazdev-footer__content">
+              <div class="usa-footer__logo hazdev-footer__logo-text"><p class="usa-footer__logo-heading">U.S. Geological Survey</p></div>
+              <nav class="hazdev-footer__nav" aria-label="USGS footer navigation">
+                <ul class="hazdev-footer__nav-list">
+                  <li><a href="https://www.usgs.gov/policies-and-notices">Policies and Notices</a></li>
+                  <li><a href="https://www.usgs.gov/accessibility-and-us-geological-survey">Accessibility</a></li>
+                  <li><a href="https://www.usgs.gov/sitemap">Site Map</a></li>
+                  <li><a href="https://answers.usgs.gov/">Contact USGS</a></li>
+                </ul>
+              </nav>
+              <div class="usa-footer__contact-links hazdev-footer__contact">
+                <div class="usa-footer__social-links hazdev-footer__social-links">
+                                      <div class="hazdev-footer__social-item">
+                      <a class="usa-social-link" href="https://www.facebook.com/usgeologicalsurvey" target="_blank" rel="noreferrer">
+                        <img class="usa-social-link__icon" src="/theme/hazdev/assets/img/usa-icons/facebook.svg" alt="Facebook">
+                      </a>
+                    </div>
+                                      <div class="hazdev-footer__social-item">
+                      <a class="usa-social-link" href="https://twitter.com/usgs" target="_blank" rel="noreferrer">
+                        <img class="usa-social-link__icon" src="/theme/hazdev/assets/img/usa-icons/x.svg" alt="X">
+                      </a>
+                    </div>
+                                      <div class="hazdev-footer__social-item">
+                      <a class="usa-social-link" href="https://www.youtube.com/usgs" target="_blank" rel="noreferrer">
+                        <img class="usa-social-link__icon" src="/theme/hazdev/assets/img/usa-icons/youtube.svg" alt="YouTube">
+                      </a>
+                    </div>
+                                      <div class="hazdev-footer__social-item">
+                      <a class="usa-social-link" href="https://www.instagram.com/usgs" target="_blank" rel="noreferrer">
+                        <img class="usa-social-link__icon" src="/theme/hazdev/assets/img/usa-icons/instagram.svg" alt="Instagram">
+                      </a>
+                    </div>
+                                      <div class="hazdev-footer__social-item">
+                      <a class="usa-social-link" href="https://www.flickr.com/photos/usgeologicalsurvey" target="_blank" rel="noreferrer">
+                        <img class="usa-social-link__icon" src="/theme/hazdev/assets/img/usa-icons/flickr.svg" alt="Flickr">
+                      </a>
+                    </div>
+                                      <div class="hazdev-footer__social-item">
+                      <a class="usa-social-link" href="https://github.com/usgs" target="_blank" rel="noreferrer">
+                        <img class="usa-social-link__icon" src="/theme/hazdev/assets/img/usa-icons/github.svg" alt="GitHub">
+                      </a>
+                    </div>
+                                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <div class="usa-identifier">
+        <section class="usa-identifier__section usa-identifier__section--masthead" aria-label="Agency identifier">
+          <div class="usa-identifier__container">
+            <div class="usa-identifier__logos">
+              <a class="usa-identifier__logo" href="https://www.doi.gov/">
+                <img class="usa-identifier__logo-img" src="/theme/hazdev/DrupalVisID/images/doi-logo.png" alt="U.S. Department of the Interior logo">
+              </a>
+            </div>
+            <section class="usa-identifier__identity" aria-label="Agency description">
+              <p class="usa-identifier__identity-domain">usgs.gov</p>
+              <p class="usa-identifier__identity-disclaimer"><span aria-hidden="true">An </span>official website of the <a href="https://www.doi.gov/">U.S. Department of the Interior</a></p>
+            </section>
+          </div>
+        </section>
+        <nav class="usa-identifier__section usa-identifier__section--required-links" aria-label="Important links">
+          <div class="usa-identifier__container">
+            <ul class="usa-identifier__required-links-list">
+              <li class="usa-identifier__required-links-item"><a class="usa-identifier__required-link usa-link" href="https://www.doi.gov/about">About DOI</a></li>
+              <li class="usa-identifier__required-links-item"><a class="usa-identifier__required-link usa-link" href="https://www.doi.gov/accessibility">Accessibility statement</a></li>
+              <li class="usa-identifier__required-links-item"><a class="usa-identifier__required-link usa-link" href="https://www.doi.gov/foia">FOIA requests</a></li>
+              <li class="usa-identifier__required-links-item"><a class="usa-identifier__required-link usa-link" href="https://www.doi.gov/pmb/eeo/no-fear-act">No FEAR Act data</a></li>
+              <li class="usa-identifier__required-links-item"><a class="usa-identifier__required-link usa-link" href="https://www.doioig.gov/">Office of the Inspector General</a></li>
+              <li class="usa-identifier__required-links-item"><a class="usa-identifier__required-link usa-link" href="https://www.doi.gov/privacy">Privacy policy</a></li>
+            </ul>
+          </div>
+        </nav>
+        <section class="usa-identifier__section usa-identifier__section--usagov" aria-label="U.S. government information and services">
+          <div class="usa-identifier__container">Looking for U.S. government information and services?&nbsp; <a class="usa-link" href="https://www.usa.gov/">Visit USA.gov</a></div>
+        </section>
+      </div>
+    </div>
+    <script defer src="/js/site-navigation.js"></script>    <script defer src="/theme/hazdev/assets/js/uswds.min.js"></script>
+    <script defer src="/theme/hazdev/hazdev-template.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+[
+  {
+    "Agency_Code__c": "012",
+    "Name": "Department of Agriculture",
+    "Description": "CRM-owned"
+  },
+  {
+    "Agency_Code__c": "068",
+    "Name": "EPA legacy name",
+    "Description": "CRM-owned"
+  },
+  {
+    "Agency_Code__c": "069",
+    "Name": "Transportation office",
+    "Description": "CRM-owned"
+  },
+  {
+    "Agency_Code__c": "097",
+    "Name": "Defense office",
+    "Description": "CRM-owned"
+  }
+]

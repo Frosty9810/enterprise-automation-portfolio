@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+:root { color: #142b26; background: #f4f3eb; font: 16px/1.5 system-ui,sans-serif; }
+body { margin: 0; }
+main { margin: auto; width: min(1040px, calc(100% - 2rem)); padding: 3rem 0 1rem; }
+.masthead { background: #143b32; color: #fffdfa; border-radius: 1.25rem; padding: clamp(1.25rem,5vw,3rem); }
+h1,h2,p,dl,dd { margin: 0; }
+h1 { font: 600 clamp(3rem,9vw,6.5rem)/0.99 Georgia,serif; margin: 1rem 0; letter-spacing: -0.055em; }
+h2 { font-size: 1.1rem; margin-bottom: .4rem; }
+.eyebrow { font-size: .75rem; font-weight: 750; letter-spacing: .12em; }
+.surface { border: 1px solid #b8c5b8; border-radius: 1rem; padding: 1.15rem; background: #fffefa; margin-top: 1rem; min-width: 0; }
+.intake { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.intake div { margin-right: auto; }
+.picker { display: grid; gap: .25rem; font-weight: 650; max-width: 100%; }
+input { max-width: 100%; }
+button, input::file-selector-button { background: #19473c; font: inherit; font-weight: 650; color: white; border: 0; padding: .45rem .7rem; border-radius: .35rem; cursor: pointer; }
+:focus-visible { outline: 3px solid #11715d; outline-offset: 4px; }
+.empty,footer { padding: 1rem .25rem; color: #42564c; }
+.alert { color: #7f201a; background: #fae8e1; padding: .65rem; border-radius: .5rem; margin-top: .7rem; }
+.badge { background: #e3ece5; border-radius: 10rem; padding: .3rem .7rem; }
+.badge.waiting_review { background: #fae6b0; }
+.badge.denied,.badge.needs_operator { background: #fae8e1; }
+.overview { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: .7rem; }
+.overview dl { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .7rem 2rem; }
+dt { color: #42564c; font-size: .85rem; }
+dd { font-variant-numeric: tabular-nums; font-weight: 650; }
+.details { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.identifiers { display: grid; gap: .15rem; }
+.identifiers dd { overflow-wrap: anywhere; margin-bottom: .4rem; }
+.callout { background: #fff3d6; padding: .65rem; border-radius: .5rem; }
+ol { margin-bottom: 0; padding-left: 1.4rem; }
+table { width: 100%; border-collapse: collapse; }
+th,td { border-bottom: 1px solid #d8ded5; padding: .35rem; text-align: left; }
+td { width: 70%; }
+.bar { display: inline-block; height: .5rem; border-radius: .25rem; background: #2c8067; margin-right: .5rem; }
+@media(max-width: 600px) { main { padding-top: 1rem; } .details { grid-template-columns: 1fr; gap: 0; } .overview { grid-template-columns: 1fr; } .badge { justify-self: start; } }

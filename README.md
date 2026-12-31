@@ -1,4 +1,50 @@
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:758e17d69455246a303594f17695f7649a86fbdad45083b5921be85d35f8478a -->
+
 # Gabriel Acosta — automation engineering portfolio
+
+**[Run the three-minute billing recovery](demo-lab/billing/README.md)** · [Recorded receipt](reports/billing-recovery.json) · [Eight failure and recovery tests](demo-lab/billing/test_recovery.py)
+
+Start `node demo-lab/server.mjs` with Node 24 and open [Capability map](http://127.0.0.1:5680/capabilities). Search roles and technologies across linked examples from the 73-entry inventory. For the full integration, follow the [one-time setup](demo-lab/billing/README.md) and run `.venv/bin/python demo-lab/billing/smoke.py`.
+
+```mermaid
+flowchart LR
+  A[Stripe fixture] --> B[Native n8n x2]
+  B --> C[Python REST + SQLite]
+  C --> D[LlamaIndex procedures]
+  D --> E[LangGraph + LangChain Core]
+  E -->|ambiguous| F[Escalate]
+  E -->|cited| G{Reviewer}
+  G -->|deny| H[Stop]
+  G -->|approve| I[RevenueOS Case simulator]
+  I -->|lost acknowledgement| J[Reconcile existing effect]
+  J --> C
+  C --> K[GraphQL receipt + CSV]
+```
+
+**Operator decision:** verify the cited procedure, owner and Case revision before escalation. The scripted smoke observed two deliveries and one local update. Reconcile a timeout before considering another write. No live CRM, payment or model calls.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
+## Three decisions you can inspect on GitHub
+
+**Did the first write succeed?** The CRM simulator saves a case update, but the caller loses the acknowledgement. A blind retry could update the case twice. The receipt shows two deliveries and one update to the fixture case. [Lost acknowledgement and restart test](https://github.com/Frosty9810/enterprise-automation-portfolio/blob/6358608662c649e6d8820581598bef25c5360af6/demo-lab/billing/test_recovery.py#L75-L97) · [Recorded receipt](reports/billing-recovery.json)
+
+**What happens to a report while it waits for approval?** An analyst requests a daily breakdown of seven historical USGS events. A longer query pauses, a new process resumes the PostgreSQL checkpoint, and the React console shows which steps ran. [LangGraph walkthrough](demos/langgraph-analytics/README.md) · [Query and approval tests](demos/langgraph-analytics/tests/test_analytics.py) · [Operator console](demos/analytics-console/README.md)
+
+**Should a missing Salesforce Account be recreated?** A Treasury agency appears in an earlier Account export and disappears from the next one. The preview flags the disappearance for review. The Treasury records are real and both CRM exports are synthetic. [Reconciliation walkthrough](demos/salesforce-reconciliation/README.md) · [Decision tests](demos/salesforce-reconciliation/test_preview.py)
+
+### Reproduce a recovery with public data
+
+An agency directory can confirm a code and still fail to answer when it was assigned. [Inspect the first retrieval scorecard and restore three publishers’ records](demos/public-catalog-retrieval/README.md). The walkthrough shows the exact Treasury citation, the missing fact, and what an operator should check before using the answer.
+
+| Interview question | Run the example | Check the result |
+| --- | --- | --- |
+| Can a historical report survive a schema upgrade? | [Resume the PostgreSQL backfill](demos/usgs-postgres/README.md) after the first seven USGS earthquakes. | [Test the restart against a clean PostgreSQL rebuild](https://github.com/Frosty9810/enterprise-automation-portfolio/blob/6358608662c649e6d8820581598bef25c5360af6/demos/usgs-postgres/tests/test_projection_upgrade.py#L87-L103). [Compare all ten observations with the source in SQLite](demos/usgs-postgres/verify_sqlite.py). |
+| What happens if an agency import stops halfway or a stored name changes? | [Recover the MongoDB directory](demos/mongodb/README.md#treasury-agency-directory) built from five USAspending agency records. | [Run the recovery tests](demos/mongodb/test_treasury_directory.py). A failure after two inserts leaves three to recover. A changed document blocks the import and appears in the reconciliation report. |
+| What changes downstream when a publisher corrects one observation? | [Replay a Basel-Stadt correction with dbt and DuckDB](demos/dbt-analytics/published-revision/README.md). The publisher revised the March 31 count from 628 to 657. | Compare the incremental result with a clean rebuild and the [expected changes recorded before the first run](demos/dbt-analytics/published-revision/data/EXPECTED.json). |
+| Can an operator prove a restored database contains the right records? | [Time a PostgreSQL backup and restore](demos/postgres-restore/README.md) using a frozen USGS catalog extract. | Compare the restored rows with the source, then change a single value and check whether reconciliation catches it even though the row count stays the same. |
 
 **[Complete project inventory and missing work](PROJECT-INVENTORY.md)** — open the local `/projects` page to search all 73 named entries: 27 automation demos, 20 life/data tools, nine engineering prototypes, twelve-system views and five research tracks. The collections share components; all five research entries have partial local builds. The unified catalog, all five partial research builds and PM-01 maintenance operations are integrated into main; the wider blueprints remain unfinished.
 
@@ -12,6 +58,8 @@
 
 **[Governed n8n-to-CRM workflow](demo-lab/GTM-AGENT.md)**. Follow a synthetic supplier signal from an n8n proposal through exact-hash review, a local CRM task, and a replayable audit receipt.
 
+**[CRM campaign-to-intake pipeline](demo-lab/CRM-HANDOFF-FUNNEL.md)**. Run the n8n workflow twice against SQLite and compare campaign conversion, missing handoffs, and replay counts using synthetic lead events.
+
 **[TrustGate local tool gateway](demo-lab/TRUSTGATE.md)** — open `http://127.0.0.1:5680/trustgate` to resolve tool arguments from registered synthetic sources, inspect policy holds, review proposed writes and execute three narrow SQLite tools. Outbound providers and authenticated agent integration remain outside this partial research build.
 
 **[ChronosRank local memory workbench](demo-lab/CHRONOSRANK.md)** — open `http://127.0.0.1:5680/chronosrank` to append synthetic memory events, retrieve as of a chosen time, inspect excluded facts and preserve source receipts with feedback. Token-overlap scores are deterministic; no trained reranker or calibrated probability is claimed.
@@ -23,6 +71,8 @@
 **[Twelve executable business systems](demo-lab/TWELVE-SYSTEMS.md)** — open `http://127.0.0.1:5680/flagships` to explore Salesforce operations, recovery, grounded support, routing evaluation, invoice controls, architecture evidence, merge previews, product governance, consent, billing, scheduling and reconstruction. Cross-check all twelve, edit evidence and export reviewed local analysis. These are synthetic local demonstrations; live integration and business-impact acceptance remain separate.
 
 **[RevenueOS — Salesforce control room](demo-lab/SALESFORCE-REVENUEOPS.md)** is the new local flagship: lead assignment, opportunity follow-up and case escalation, with reviewed field changes, revision checks and durable recovery. Open `/salesforce` in the lab and run the full demonstration. The 27 n8n demos remain a separate collection; this flagship performs local SQLite record updates and makes no hosted Salesforce calls.
+
+In the [guided RevenueOS walkthrough](demo-lab/REVENUEOS-INTERVIEW.md), follow one Case update from a lost acknowledgement to its saved receipt and explain why a second write would be unsafe.
 
 **[Reliability workshop for all 27 automation projects](demo-lab/RELIABILITY-WORKSHOP.md)** — open `/workshop` in the local lab to explore business passports, reviewed handoffs, duplicate events, timeout recovery and source-bound evidence. See the [integration roadmap](demo-lab/PORTFOLIO-ROADMAP.md) for the remaining depth work.
 
@@ -59,6 +109,7 @@ The new previews use one tested JavaScript planner and make no external requests
 
 ## Review the engineering
 
+- [Assign and verify reviews of the 73-entry project catalog](demo-lab/PORTFOLIO-REVIEW-HARNESS.md)
 - [Current PR stack, reproduction steps and review handoff](REVIEW-HANDOFF.md)
 - [n8n exports and operating guidance](21%20n8n/README.md)
 - [GoHighLevel setup and integration boundary](24%20GoHighLevel/README.md)

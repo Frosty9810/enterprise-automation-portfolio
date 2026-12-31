@@ -1,0 +1,2 @@
+{"source":"billing","event_id":"invoice-2","account_id":"acct-1","occurred_at":"2025-01-02T09:00:00Z","event_type":"invoice_paid","amount_cents":800}
+{"source":"crm","event_id":"qualified-2","account_id":"acct-1","occurred_at":"2025-01-02T13:00:00Z","event_type":"lead_qualified","amount_cents":null}

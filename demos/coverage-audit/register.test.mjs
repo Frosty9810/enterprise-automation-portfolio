@@ -9,6 +9,29 @@ import { areas, loadRegister, root, states, validate } from './register.mjs';
 
 const find = (register, id) => register.capabilities.find(row => row.id === id);
 
+test('the all-zero Git object ID cannot identify a baseline', () => {
+  const register = loadRegister();
+  register.baseline.revision = '0'.repeat(40);
+  assert.throws(() => validate(register), /Invalid register baseline/u);
+});
+
+test('the all-zero Git object ID cannot identify a pending revision', () => {
+  const register = loadRegister();
+  register.pendingPrs[0].revision = '0'.repeat(40);
+  assert.throws(() => validate(register), /Invalid or duplicate pending PR/u);
+});
+
+test('pending evidence distinguishes PR and path, and rejects repeated pairs within one capability', () => {
+  const register = loadRegister();
+  const row = find(register, 'fastapi');
+  const first = row.pending[0];
+  const otherPr = register.pendingPrs.find(candidate => candidate.pr !== first.pr).pr;
+  row.pending = [first, { pr: first.pr, path: 'other/example.md' }, { pr: otherPr, path: first.path }];
+  assert.doesNotThrow(() => validate(register));
+  row.pending.push({ pr: first.pr, path: first.path });
+  assert.throws(() => validate(register), /Duplicate pending evidence/u);
+});
+
 test('the checked-in register resolves the local evidence and covers each area and maturity', () => {
   const register = loadRegister();
   const checks = validate(register);

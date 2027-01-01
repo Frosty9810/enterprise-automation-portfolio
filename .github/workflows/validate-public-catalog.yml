@@ -47,6 +47,14 @@ jobs:
         run: node --test demo-lab/support-evaluation.test.mjs demo-lab/support-intent-policy.test.mjs demos/public-catalog-retrieval/evaluation.test.mjs demos/public-catalog-retrieval/provenance.test.mjs
       - name: Reproduce the committed case decisions
         run: node demos/public-catalog-retrieval/evaluate.mjs --verify
+      - name: Reproduce the blind field review and its text-only baselines
+        working-directory: demos/public-catalog-retrieval/field_review
+        shell: bash
+        run: |
+          python -B frozen/check_labels.py
+          python -B -m unittest discover -v -p 'test_*.py'
+          node --test baselines.test.mjs
+          python -B replay.py
       - name: Recalculate the results independently and exercise the audit controls
         shell: bash
         working-directory: demos/public-catalog-retrieval

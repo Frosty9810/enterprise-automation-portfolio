@@ -1,0 +1,151 @@
+{
+  "release_id": "requested-field-native-v1",
+  "release_manifest": "frozen/release.json",
+  "release_manifest_sha256": "314858d0a7bc1677a48137ac092c614471dba18c9644fe53298e1be9f34c2fc8",
+  "selection": "Purposive diagnostic sample. The 24 questions are synthetic-only, authored to test evidence handling. The indexed native measurements and identifiers are public source records.",
+  "record_count": 11,
+  "checked_terms_on": "2027-01-01",
+  "refresh_policy": "Prospective limits per dataset per explicit refresh. max_bytes bounds total response-body bytes, including retries. Stop when freshness review or a budget is exceeded. Preserve the historical snapshot and write any new capture as a new release. This frozen experiment implements offline replay only. No automatic stale check or bounded network refresher is claimed.",
+  "datasets": {
+    "worldbank": {
+      "dataset": "World Bank Country API economy directory",
+      "description": "Three selected economy records for Bolivia, Japan and Kenya observed in December 2026.",
+      "attribution": "World Bank, Country API. Selected economy records as observed on 2026-12-31. Derived subset.",
+      "dataset_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/898590-country-api-queries",
+      "license_url": "https://data.worldbank.org/summary-terms-of-use",
+      "license": "World Bank default CC BY 4.0 with additional terms unless specified otherwise in the data or metadata",
+      "decision": "default_terms_reviewed",
+      "compatibility": "The Bank identifies the exact country-directory type and its fields. The three archived responses contain no alternative rights notice. Credit the Bank, identify the derived selection and retain its additional terms. An explicit license notice attached to this API directory was not located.",
+      "stale_after_days": 90,
+      "retrieval_budget": {
+        "max_requests": 3,
+        "min_interval_seconds": 1,
+        "max_bytes": 65536
+      },
+      "captures": [
+        {
+          "snapshot": "frozen/native/wb-BOL.json",
+          "url": "https://api.worldbank.org/v2/country/BOL?format=json",
+          "query": {
+            "format": "json"
+          },
+          "observed_utc": "2026-12-31T22:48:03.833212+00:00",
+          "native_record_count": 1,
+          "indexed_record_count": 1,
+          "bytes": 473,
+          "sha256": "19da2bf214b1455406924b3c9f8e7ec0e373a6496d7ca428489189bc989acc20"
+        },
+        {
+          "snapshot": "frozen/native/wb-JPN.json",
+          "url": "https://api.worldbank.org/v2/country/JPN?format=json",
+          "query": {
+            "format": "json"
+          },
+          "observed_utc": "2026-12-31T22:48:03.899414+00:00",
+          "native_record_count": 1,
+          "indexed_record_count": 1,
+          "bytes": 406,
+          "sha256": "ca986b15523113290ec99eba3f4e201611d491f7eaa775878fb1634745d2edef"
+        },
+        {
+          "snapshot": "frozen/native/wb-KEN.json",
+          "url": "https://api.worldbank.org/v2/country/KEN?format=json",
+          "query": {
+            "format": "json"
+          },
+          "observed_utc": "2026-12-31T22:48:03.983202+00:00",
+          "native_record_count": 1,
+          "indexed_record_count": 1,
+          "bytes": 458,
+          "sha256": "98f19d6d9d0d24ea4acbdcc6e04ae1b31c544da57a2a05a5f12a459b9d63e9d0"
+        }
+      ]
+    },
+    "noaa": {
+      "dataset": "NOAA CO-OPS monthly_mean at Honolulu and Key West",
+      "description": "Two station-months per station for January and February 2024. March data are present in each raw capture and outside the index.",
+      "attribution": "NOAA, National Ocean Service, Center for Operational Oceanographic Products and Services. Selected historical monthly means relative to local STND.",
+      "dataset_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter",
+      "documentation_url": "https://api.tidesandcurrents.noaa.gov/api/dev",
+      "license_url": "https://tidesandcurrents.noaa.gov/disclaimers.html",
+      "license": "CO-OPS statement on public domain government-server information unless annotated otherwise",
+      "decision": "publisher_terms_applied_to_specific_product",
+      "compatibility": "The monthly_mean product and both station IDs identify the source. Neither archived response carries a different rights notice. Credit NOS and distinguish derived annotations and checks from official NOAA material.",
+      "stale_after_days": 90,
+      "retrieval_budget": {
+        "max_requests": 2,
+        "min_interval_seconds": 1,
+        "max_bytes": 65536
+      },
+      "captures": [
+        {
+          "snapshot": "frozen/native/noaa-1612340.json",
+          "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=monthly_mean&station=1612340&begin_date=20240101&end_date=20240229&datum=STND&units=metric&time_zone=lst&format=json",
+          "query": {
+            "product": "monthly_mean",
+            "station": "1612340",
+            "begin_date": "20240101",
+            "end_date": "20240229",
+            "datum": "STND",
+            "units": "metric",
+            "time_zone": "lst",
+            "format": "json"
+          },
+          "observed_utc": "2026-12-31T22:48:04.325570+00:00",
+          "native_record_count": 3,
+          "indexed_record_count": 2,
+          "bytes": 889,
+          "sha256": "5c42152e18c7b5fc29e4ac648d10cddfddf80d2e64e0f3762b93fc8d65da76d4"
+        },
+        {
+          "snapshot": "frozen/native/noaa-8724580.json",
+          "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=monthly_mean&station=8724580&begin_date=20240101&end_date=20240229&datum=STND&units=metric&time_zone=lst&format=json",
+          "query": {
+            "product": "monthly_mean",
+            "station": "8724580",
+            "begin_date": "20240101",
+            "end_date": "20240229",
+            "datum": "STND",
+            "units": "metric",
+            "time_zone": "lst",
+            "format": "json"
+          },
+          "observed_utc": "2026-12-31T22:48:04.662021+00:00",
+          "native_record_count": 3,
+          "indexed_record_count": 2,
+          "bytes": 914,
+          "sha256": "c4d73b1fc5035ee17bb1d1e84f5e404f688f3880ec6644e70baff3f6c8264a01"
+        }
+      ]
+    },
+    "census": {
+      "dataset": "U.S. Census Bureau national state FIPS and GNIS crosswalk",
+      "description": "Four state rows selected from the national file. The table supplies current identifiers and omits historical and city records.",
+      "attribution": "U.S. Census Bureau, National FIPS and GNIS Codes File, accessed 2026-12-31. Derived four-state selection.",
+      "dataset_url": "https://www.census.gov/library/reference/code-lists/ansi/ansi-codes-for-states.html",
+      "citation_url": "https://www.census.gov/about/policies/citation.html",
+      "license_url": null,
+      "license": null,
+      "decision": "unresolved",
+      "compatibility": "The Census dataset page identifies the downloadable crosswalk. The Census citation guidance confirms how to credit it. Neither supplied an explicit dataset reuse license in this review. Obtain a rights reference covering this exact file before passing the per-dataset license gate.",
+      "stale_after_days": 90,
+      "retrieval_budget": {
+        "max_requests": 1,
+        "min_interval_seconds": 1,
+        "max_bytes": 65536
+      },
+      "captures": [
+        {
+          "snapshot": "frozen/native/census-state.txt",
+          "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+          "query": {},
+          "observed_utc": "2026-12-31T22:19:16.888882+00:00",
+          "native_record_count": 57,
+          "indexed_record_count": 4,
+          "bytes": 1485,
+          "sha256": "bea4e03f71a1fa0045ae732aabad11fa541e5932b071c2369bb0d325e8cba5a0"
+        }
+      ]
+    }
+  }
+}

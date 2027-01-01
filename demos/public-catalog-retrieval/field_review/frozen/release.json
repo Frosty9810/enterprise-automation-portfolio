@@ -1,0 +1,237 @@
+{
+  "release_id": "requested-field-native-v1",
+  "captured_utc_date": "2026-12-31",
+  "interpretation": "Immutable review-aid index; official URLs are provenance, not additional indexed records. Capture times date the observed representations. Exact first publication dates for individual records are unavailable.",
+  "native_sources": {
+    "wb-BOL.json": {
+      "url": "https://api.worldbank.org/v2/country/BOL?format=json",
+      "effective_url": "https://api.worldbank.org/v2/country/BOL?format=json",
+      "status": 200,
+      "http_date": "Thu, 31 Dec 2026 22:48:03 GMT",
+      "modified": "Thu, 31 Dec 2026 12:10:43 GMT",
+      "etag": null,
+      "type": "application/json;charset=utf-8",
+      "observed_utc": "2026-12-31T22:48:03.833212+00:00",
+      "bytes": 473,
+      "sha256": "19da2bf214b1455406924b3c9f8e7ec0e373a6496d7ca428489189bc989acc20"
+    },
+    "wb-JPN.json": {
+      "url": "https://api.worldbank.org/v2/country/JPN?format=json",
+      "effective_url": "https://api.worldbank.org/v2/country/JPN?format=json",
+      "status": 200,
+      "http_date": "Thu, 31 Dec 2026 22:48:03 GMT",
+      "modified": "Wed, 30 Dec 2026 05:29:05 GMT",
+      "etag": null,
+      "type": "application/json;charset=utf-8",
+      "observed_utc": "2026-12-31T22:48:03.899414+00:00",
+      "bytes": 406,
+      "sha256": "ca986b15523113290ec99eba3f4e201611d491f7eaa775878fb1634745d2edef"
+    },
+    "wb-KEN.json": {
+      "url": "https://api.worldbank.org/v2/country/KEN?format=json",
+      "effective_url": "https://api.worldbank.org/v2/country/KEN?format=json",
+      "status": 200,
+      "http_date": "Thu, 31 Dec 2026 22:48:03 GMT",
+      "modified": "Thu, 31 Dec 2026 12:36:25 GMT",
+      "etag": null,
+      "type": "application/json;charset=utf-8",
+      "observed_utc": "2026-12-31T22:48:03.983202+00:00",
+      "bytes": 458,
+      "sha256": "98f19d6d9d0d24ea4acbdcc6e04ae1b31c544da57a2a05a5f12a459b9d63e9d0"
+    },
+    "noaa-1612340.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=monthly_mean&station=1612340&begin_date=20240101&end_date=20240229&datum=STND&units=metric&time_zone=lst&format=json",
+      "effective_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=monthly_mean&station=1612340&begin_date=20240101&end_date=20240229&datum=STND&units=metric&time_zone=lst&format=json",
+      "status": 200,
+      "http_date": "Thu, 31 Dec 2026 22:48:04 GMT",
+      "modified": null,
+      "etag": null,
+      "type": "application/json;charset=UTF-8",
+      "observed_utc": "2026-12-31T22:48:04.325570+00:00",
+      "bytes": 889,
+      "sha256": "5c42152e18c7b5fc29e4ac648d10cddfddf80d2e64e0f3762b93fc8d65da76d4"
+    },
+    "noaa-8724580.json": {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=monthly_mean&station=8724580&begin_date=20240101&end_date=20240229&datum=STND&units=metric&time_zone=lst&format=json",
+      "effective_url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=monthly_mean&station=8724580&begin_date=20240101&end_date=20240229&datum=STND&units=metric&time_zone=lst&format=json",
+      "status": 200,
+      "http_date": "Thu, 31 Dec 2026 22:48:04 GMT",
+      "modified": null,
+      "etag": null,
+      "type": "application/json;charset=UTF-8",
+      "observed_utc": "2026-12-31T22:48:04.662021+00:00",
+      "bytes": 914,
+      "sha256": "c4d73b1fc5035ee17bb1d1e84f5e404f688f3880ec6644e70baff3f6c8264a01"
+    },
+    "census-state.txt": {
+      "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+      "effective_url": "https://www2.census.gov/geo/docs/reference/state.txt",
+      "observed_utc": "2026-12-31T22:19:16.888882+00:00",
+      "bytes": 1485,
+      "sha256": "bea4e03f71a1fa0045ae732aabad11fa541e5932b071c2369bb0d325e8cba5a0",
+      "type": "text/plain",
+      "http_date": null,
+      "modified": null,
+      "etag": null
+    }
+  },
+  "index": [
+    {
+      "id": "wb.BOL",
+      "publisher": "worldbank",
+      "source": "wb-BOL.json",
+      "locator": "/1/0",
+      "grain": "economy directory snapshot",
+      "identity": {
+        "economy_id": "BOL"
+      },
+      "field_scope": "all fields of the selected economy object",
+      "observation_utc": "2026-12-31T22:48:03.833212+00:00"
+    },
+    {
+      "id": "wb.JPN",
+      "publisher": "worldbank",
+      "source": "wb-JPN.json",
+      "locator": "/1/0",
+      "grain": "economy directory snapshot",
+      "identity": {
+        "economy_id": "JPN"
+      },
+      "field_scope": "all fields of the selected economy object",
+      "observation_utc": "2026-12-31T22:48:03.899414+00:00"
+    },
+    {
+      "id": "wb.KEN",
+      "publisher": "worldbank",
+      "source": "wb-KEN.json",
+      "locator": "/1/0",
+      "grain": "economy directory snapshot",
+      "identity": {
+        "economy_id": "KEN"
+      },
+      "field_scope": "all fields of the selected economy object",
+      "observation_utc": "2026-12-31T22:48:03.983202+00:00"
+    },
+    {
+      "id": "noaa.1612340.2024-01",
+      "publisher": "noaa",
+      "source": "noaa-1612340.json",
+      "locator": "/data/0",
+      "grain": "verified monthly station observation",
+      "identity": {
+        "station_id": "1612340",
+        "year_month": "2024-01"
+      },
+      "field_scope": "all fields of the selected monthly row; station identity and name in /metadata; units and datum in the recorded query",
+      "product": "monthly_mean",
+      "datum": "STND",
+      "query_units": "metric",
+      "height_unit": "m",
+      "observation_utc": "2026-12-31T22:48:04.325570+00:00"
+    },
+    {
+      "id": "noaa.1612340.2024-02",
+      "publisher": "noaa",
+      "source": "noaa-1612340.json",
+      "locator": "/data/1",
+      "grain": "verified monthly station observation",
+      "identity": {
+        "station_id": "1612340",
+        "year_month": "2024-02"
+      },
+      "field_scope": "all fields of the selected monthly row; station identity and name in /metadata; units and datum in the recorded query",
+      "product": "monthly_mean",
+      "datum": "STND",
+      "query_units": "metric",
+      "height_unit": "m",
+      "observation_utc": "2026-12-31T22:48:04.325570+00:00"
+    },
+    {
+      "id": "noaa.8724580.2024-01",
+      "publisher": "noaa",
+      "source": "noaa-8724580.json",
+      "locator": "/data/0",
+      "grain": "verified monthly station observation",
+      "identity": {
+        "station_id": "8724580",
+        "year_month": "2024-01"
+      },
+      "field_scope": "all fields of the selected monthly row; station identity and name in /metadata; units and datum in the recorded query",
+      "product": "monthly_mean",
+      "datum": "STND",
+      "query_units": "metric",
+      "height_unit": "m",
+      "observation_utc": "2026-12-31T22:48:04.662021+00:00"
+    },
+    {
+      "id": "noaa.8724580.2024-02",
+      "publisher": "noaa",
+      "source": "noaa-8724580.json",
+      "locator": "/data/1",
+      "grain": "verified monthly station observation",
+      "identity": {
+        "station_id": "8724580",
+        "year_month": "2024-02"
+      },
+      "field_scope": "all fields of the selected monthly row; station identity and name in /metadata; units and datum in the recorded query",
+      "product": "monthly_mean",
+      "datum": "STND",
+      "query_units": "metric",
+      "height_unit": "m",
+      "observation_utc": "2026-12-31T22:48:04.662021+00:00"
+    },
+    {
+      "id": "census.05",
+      "publisher": "census",
+      "source": "census-state.txt",
+      "locator": "STATE=05",
+      "grain": "state geographic crosswalk snapshot",
+      "identity": {
+        "state_fips": "05"
+      },
+      "field_scope": "STATE, STUSAB, STATE_NAME and STATENS; identifiers preserve published padding",
+      "observation_utc": "2026-12-31T22:19:16.888882+00:00"
+    },
+    {
+      "id": "census.12",
+      "publisher": "census",
+      "source": "census-state.txt",
+      "locator": "STATE=12",
+      "grain": "state geographic crosswalk snapshot",
+      "identity": {
+        "state_fips": "12"
+      },
+      "field_scope": "STATE, STUSAB, STATE_NAME and STATENS; identifiers preserve published padding",
+      "observation_utc": "2026-12-31T22:19:16.888882+00:00"
+    },
+    {
+      "id": "census.35",
+      "publisher": "census",
+      "source": "census-state.txt",
+      "locator": "STATE=35",
+      "grain": "state geographic crosswalk snapshot",
+      "identity": {
+        "state_fips": "35"
+      },
+      "field_scope": "STATE, STUSAB, STATE_NAME and STATENS; identifiers preserve published padding",
+      "observation_utc": "2026-12-31T22:19:16.888882+00:00"
+    },
+    {
+      "id": "census.48",
+      "publisher": "census",
+      "source": "census-state.txt",
+      "locator": "STATE=48",
+      "grain": "state geographic crosswalk snapshot",
+      "identity": {
+        "state_fips": "48"
+      },
+      "field_scope": "STATE, STUSAB, STATE_NAME and STATENS; identifiers preserve published padding",
+      "observation_utc": "2026-12-31T22:19:16.888882+00:00"
+    }
+  ],
+  "scope_notes": [
+    "Only the 11 listed rows are indexed. Both NOAA native bodies contain an extra March row; both are excluded. The Census file supplies provenance for all states and equivalents; the 4 listed state rows are indexed.",
+    "World Bank FY2027 listings and official field documentation can corroborate interpretation, but are not supplementary evidence for an individual missing field, historical classification or effective year.",
+    "No source jointly demonstrates a cross-publisher fact. Country and state crosswalks are directory snapshots, not time series. NOAA station datum is local to a station."
+  ]
+}

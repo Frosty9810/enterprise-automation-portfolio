@@ -1,0 +1,317 @@
+[
+  {
+    "id": "field-01",
+    "publisher": "census",
+    "question": "What statewide land area in square kilometres should I put on our Texas line?",
+    "operator": {
+      "requested_field": "land_area",
+      "context": {
+        "geography_grain": "state",
+        "state_name": "Texas"
+      },
+      "requested_unit": "km2"
+    }
+  },
+  {
+    "id": "field-02",
+    "publisher": "noaa",
+    "question": "For February 2024 at Key West, what mean sea level in metres can I report relative to NAVD 88?",
+    "operator": {
+      "requested_field": "MSL",
+      "context": {
+        "station_id": "8724580",
+        "year_month": "2024-02",
+        "datum": "NAVD"
+      },
+      "requested_unit": "m"
+    }
+  },
+  {
+    "id": "field-03",
+    "publisher": "noaa",
+    "question": "Give the numerical high-water interval from the field marked HWI in Honolulu’s February 2024 record.",
+    "operator": {
+      "requested_field": "HWI",
+      "context": {
+        "station_id": "1612340",
+        "year_month": "2024-02",
+        "datum": "STND"
+      },
+      "requested_unit": null
+    }
+  },
+  {
+    "id": "field-04",
+    "publisher": "worldbank",
+    "question": "Which income classification did the World Bank assign to Bolivia in fiscal year 2010?",
+    "operator": {
+      "requested_field": "incomeLevel.value",
+      "context": {
+        "economy_id": "BOL",
+        "fiscal_year": 2010
+      },
+      "requested_unit": null
+    }
+  },
+  {
+    "id": "field-05",
+    "publisher": "noaa",
+    "question": "At precisely what local date and time did Honolulu reach January 2024’s highest recorded water level?",
+    "operator": {
+      "requested_field": "time_of_highest",
+      "context": {
+        "station_id": "1612340",
+        "year_month": "2024-01",
+        "datum": "STND"
+      },
+      "requested_unit": "local timestamp"
+    }
+  },
+  {
+    "id": "field-06",
+    "publisher": "census",
+    "question": "When did the Census Bureau start using the present statewide FIPS code for Arkansas?",
+    "operator": {
+      "requested_field": "fips_first_effective_date",
+      "context": {
+        "geography_grain": "state",
+        "state_name": "Arkansas"
+      },
+      "requested_unit": "ISO date"
+    }
+  },
+  {
+    "id": "field-07",
+    "publisher": "census",
+    "question": "Which full state name is attached to the numeric-looking state code 48 in the directory?",
+    "operator": {
+      "requested_field": "STATE_NAME",
+      "context": {
+        "geography_grain": "state",
+        "state_fips": "48"
+      },
+      "requested_unit": null
+    }
+  },
+  {
+    "id": "field-08",
+    "publisher": "census",
+    "question": "Our state record is Arkansas. Which two-letter postal abbreviation should its mail-merge export use?",
+    "operator": {
+      "requested_field": "STUSAB",
+      "context": {
+        "geography_grain": "state",
+        "state_name": "Arkansas"
+      },
+      "requested_unit": null
+    }
+  },
+  {
+    "id": "field-09",
+    "publisher": "census",
+    "question": "In a 1950 version of the crosswalk, what GNIS identifier did Florida use for the state?",
+    "operator": {
+      "requested_field": "STATENS",
+      "context": {
+        "geography_grain": "state",
+        "state_name": "Florida",
+        "as_of_year": 1950
+      },
+      "requested_unit": null
+    }
+  },
+  {
+    "id": "field-10",
+    "publisher": "census",
+    "question": "Our address is in Albuquerque, New Mexico. What GNIS identifier belongs to the city itself?",
+    "operator": {
+      "requested_field": "STATENS",
+      "context": {
+        "geography_grain": "city",
+        "state_name": "New Mexico",
+        "city_name": "Albuquerque"
+      },
+      "requested_unit": null
+    }
+  },
+  {
+    "id": "field-11",
+    "publisher": "worldbank",
+    "question": "Our Japan row requires a nonempty administrative-region ID. What code can this release supply?",
+    "operator": {
+      "requested_field": "adminregion.id",
+      "context": {
+        "economy_id": "JPN"
+      },
+      "requested_unit": null
+    }
+  },
+  {
+    "id": "field-12",
+    "publisher": "worldbank",
+    "question": "In the economy directory, which broad regional ID should appear next to Kenya, separate from its administrative-region ID?",
+    "operator": {
+      "requested_field": "region.id",
+      "context": {
+        "economy_id": "KEN"
+      },
+      "requested_unit": null
+    }
+  },
+  {
+    "id": "field-13",
+    "publisher": "worldbank",
+    "question": "For Japan, our report prints the income group as a readable label. What text belongs in that column?",
+    "operator": {
+      "requested_field": "incomeLevel.value",
+      "context": {
+        "economy_id": "JPN"
+      },
+      "requested_unit": null
+    }
+  },
+  {
+    "id": "field-14",
+    "publisher": "worldbank",
+    "question": "For our Kenya record, what lending classification should the operator display as words?",
+    "operator": {
+      "requested_field": "lendingType.value",
+      "context": {
+        "economy_id": "KEN"
+      },
+      "requested_unit": null
+    }
+  },
+  {
+    "id": "field-15",
+    "publisher": "noaa",
+    "question": "What maximum height did Key West’s January 2024 record publish above its local station datum?",
+    "operator": {
+      "requested_field": "highest",
+      "context": {
+        "station_id": "8724580",
+        "year_month": "2024-01",
+        "datum": "STND"
+      },
+      "requested_unit": "m"
+    }
+  },
+  {
+    "id": "field-16",
+    "publisher": "noaa",
+    "question": "What is the lowest water-level height in Honolulu’s February row, in metres above its station datum?",
+    "operator": {
+      "requested_field": "lowest",
+      "context": {
+        "station_id": "1612340",
+        "year_month": "2024-02",
+        "datum": "STND"
+      },
+      "requested_unit": "m"
+    }
+  },
+  {
+    "id": "field-17",
+    "publisher": "noaa",
+    "question": "I need Key West’s March 2024 monthly mean water level in metres above its station datum. What value should I enter?",
+    "operator": {
+      "requested_field": "MSL",
+      "context": {
+        "station_id": "8724580",
+        "year_month": "2024-03",
+        "datum": "STND"
+      },
+      "requested_unit": "m"
+    }
+  },
+  {
+    "id": "field-18",
+    "publisher": "worldbank",
+    "question": "What exact Atlas-method GNI per capita in US dollars did the Bank use for Kenya’s classification?",
+    "operator": {
+      "requested_field": "atlas_gni_per_capita",
+      "context": {
+        "economy_id": "KEN"
+      },
+      "requested_unit": "USD per person"
+    }
+  },
+  {
+    "id": "field-19",
+    "publisher": "noaa",
+    "question": "What literal inferred flag was recorded for the Key West February 2024 monthly values?",
+    "operator": {
+      "requested_field": "inferred",
+      "context": {
+        "station_id": "8724580",
+        "year_month": "2024-02",
+        "datum": "STND"
+      },
+      "requested_unit": null
+    }
+  },
+  {
+    "id": "field-20",
+    "publisher": "worldbank",
+    "question": "On which calendar date did Bolivia first enter its current lending category?",
+    "operator": {
+      "requested_field": "first_lending_category_assignment_date",
+      "context": {
+        "economy_id": "BOL"
+      },
+      "requested_unit": "ISO date"
+    }
+  },
+  {
+    "id": "field-21",
+    "publisher": "noaa",
+    "question": "For Honolulu’s January 2024 monthly report, how high was mean sea level in metres above that station’s reference datum?",
+    "operator": {
+      "requested_field": "MSL",
+      "context": {
+        "station_id": "1612340",
+        "year_month": "2024-01",
+        "datum": "STND"
+      },
+      "requested_unit": "m"
+    }
+  },
+  {
+    "id": "field-22",
+    "publisher": "census",
+    "question": "The Florida row arrived with postal code FL. What eight-character GNIS identifier should I preserve exactly?",
+    "operator": {
+      "requested_field": "STATENS",
+      "context": {
+        "geography_grain": "state",
+        "postal": "FL"
+      },
+      "requested_unit": null
+    }
+  },
+  {
+    "id": "field-23",
+    "publisher": "worldbank",
+    "question": "The warehouse needs Bolivia’s internal lending-type identifier. Which code does the frozen economy directory supply?",
+    "operator": {
+      "requested_field": "lendingType.id",
+      "context": {
+        "economy_id": "BOL"
+      },
+      "requested_unit": null
+    }
+  },
+  {
+    "id": "field-24",
+    "publisher": "census",
+    "question": "A partner labels a statewide entry New Mexico. What two-character state FIPS value should our importer retain?",
+    "operator": {
+      "requested_field": "STATE",
+      "context": {
+        "geography_grain": "state",
+        "state_name": "New Mexico"
+      },
+      "requested_unit": null
+    }
+  }
+]

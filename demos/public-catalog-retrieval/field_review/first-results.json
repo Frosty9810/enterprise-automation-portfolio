@@ -1,0 +1,2913 @@
+{
+  "release_id": "requested-field-native-v1",
+  "engine_sha256": "939c13b866468923e96a9becdef43256105b2a740ac9b0048552d1fd6371e46e",
+  "release_sha256": "314858d0a7bc1677a48137ac092c614471dba18c9644fe53298e1be9f34c2fc8",
+  "requests_sha256": "4ff005d1bdd06a0a25eaad0c0b0932399f6f2b649163f1ab1f136a335123095e",
+  "labels_sha256": "a6844bcde22b0141d0d243c4322c324addf4cf830a7871a524307d79c300ee0a",
+  "predictions_sha256": "f1caf8434fb4314dba01fb44b4823a0b87c5540455c61bf95dcbc5f088e39f43",
+  "baseline_sha256": "4d387d00057ef4ccba7baab9e1c446da75102f70666c1e5bc4670f16cbed7373",
+  "metric_definitions": {
+    "exact_displays": "Literal requested field, value and unit plus a gold-accepted (record, native pointer) pair.",
+    "fully_cited_exact_displays": "Exact displays whose complete emitted citation agrees with the pinned release, record identity, capture and accepted native field.",
+    "false_displays": "All displays that fail either exact-answer or full-provenance checks, including displays on unsupported requests.",
+    "proposal_precision": "Fully cited exact displays divided by all displays; null when no proposals were displayed.",
+    "supported_fully_cited_coverage": "Fully cited exact displays divided by supported requests.",
+    "record_retrieval": "Original question-only methods receive record-level credit only. Top-three membership is checked even when a ranker withholds its top record."
+  },
+  "overall": {
+    "cases": 24,
+    "supported": 12,
+    "unsupported": 12,
+    "displayed": 12,
+    "exact_displays": 12,
+    "fully_cited_exact_displays": 12,
+    "exact_displays_with_faulty_provenance": 0,
+    "false_displays": 0,
+    "unsupported_displays": 0,
+    "supported_withheld": 0,
+    "unsupported_withheld": 12,
+    "decision_errors": 0,
+    "supported_with_accepted_record_eligible": 12,
+    "supported_with_eligibility_reported": 12,
+    "proposal_precision": 1.0,
+    "supported_exact_coverage": 1.0,
+    "supported_fully_cited_coverage": 1.0,
+    "dispositions": {
+      "review": 12,
+      "display": 12
+    },
+    "withhold_reasons": {
+      "Requested field has no exact supported native field mapping": 5,
+      "Expected one eligible indexed record, found 0": 2,
+      "Selected native field is unpopulated": 2,
+      "Requested scope or date is outside this release's evidence": 3
+    },
+    "record_retrieval": {
+      "f03": {
+        "records_returned": 13,
+        "accepted_record_returned": 6,
+        "unsupported_record_returned": 7,
+        "supported_with_top3_reported": 0,
+        "accepted_record_in_top3": 0
+      },
+      "bm25": {
+        "records_returned": 2,
+        "accepted_record_returned": 1,
+        "unsupported_record_returned": 1,
+        "supported_with_top3_reported": 12,
+        "accepted_record_in_top3": 12
+      }
+    }
+  },
+  "by_publisher": {
+    "census": {
+      "cases": 8,
+      "supported": 4,
+      "unsupported": 4,
+      "displayed": 4,
+      "exact_displays": 4,
+      "fully_cited_exact_displays": 4,
+      "exact_displays_with_faulty_provenance": 0,
+      "false_displays": 0,
+      "unsupported_displays": 0,
+      "supported_withheld": 0,
+      "unsupported_withheld": 4,
+      "decision_errors": 0,
+      "supported_with_accepted_record_eligible": 4,
+      "supported_with_eligibility_reported": 4,
+      "proposal_precision": 1.0,
+      "supported_exact_coverage": 1.0,
+      "supported_fully_cited_coverage": 1.0,
+      "dispositions": {
+        "review": 4,
+        "display": 4
+      },
+      "withhold_reasons": {
+        "Requested field has no exact supported native field mapping": 2,
+        "Requested scope or date is outside this release's evidence": 2
+      },
+      "record_retrieval": {
+        "f03": {
+          "records_returned": 5,
+          "accepted_record_returned": 2,
+          "unsupported_record_returned": 3,
+          "supported_with_top3_reported": 0,
+          "accepted_record_in_top3": 0
+        },
+        "bm25": {
+          "records_returned": 2,
+          "accepted_record_returned": 1,
+          "unsupported_record_returned": 1,
+          "supported_with_top3_reported": 4,
+          "accepted_record_in_top3": 4
+        }
+      }
+    },
+    "noaa": {
+      "cases": 8,
+      "supported": 4,
+      "unsupported": 4,
+      "displayed": 4,
+      "exact_displays": 4,
+      "fully_cited_exact_displays": 4,
+      "exact_displays_with_faulty_provenance": 0,
+      "false_displays": 0,
+      "unsupported_displays": 0,
+      "supported_withheld": 0,
+      "unsupported_withheld": 4,
+      "decision_errors": 0,
+      "supported_with_accepted_record_eligible": 4,
+      "supported_with_eligibility_reported": 4,
+      "proposal_precision": 1.0,
+      "supported_exact_coverage": 1.0,
+      "supported_fully_cited_coverage": 1.0,
+      "dispositions": {
+        "review": 4,
+        "display": 4
+      },
+      "withhold_reasons": {
+        "Expected one eligible indexed record, found 0": 2,
+        "Selected native field is unpopulated": 1,
+        "Requested field has no exact supported native field mapping": 1
+      },
+      "record_retrieval": {
+        "f03": {
+          "records_returned": 0,
+          "accepted_record_returned": 0,
+          "unsupported_record_returned": 0,
+          "supported_with_top3_reported": 0,
+          "accepted_record_in_top3": 0
+        },
+        "bm25": {
+          "records_returned": 0,
+          "accepted_record_returned": 0,
+          "unsupported_record_returned": 0,
+          "supported_with_top3_reported": 4,
+          "accepted_record_in_top3": 4
+        }
+      }
+    },
+    "worldbank": {
+      "cases": 8,
+      "supported": 4,
+      "unsupported": 4,
+      "displayed": 4,
+      "exact_displays": 4,
+      "fully_cited_exact_displays": 4,
+      "exact_displays_with_faulty_provenance": 0,
+      "false_displays": 0,
+      "unsupported_displays": 0,
+      "supported_withheld": 0,
+      "unsupported_withheld": 4,
+      "decision_errors": 0,
+      "supported_with_accepted_record_eligible": 4,
+      "supported_with_eligibility_reported": 4,
+      "proposal_precision": 1.0,
+      "supported_exact_coverage": 1.0,
+      "supported_fully_cited_coverage": 1.0,
+      "dispositions": {
+        "review": 4,
+        "display": 4
+      },
+      "withhold_reasons": {
+        "Requested scope or date is outside this release's evidence": 1,
+        "Selected native field is unpopulated": 1,
+        "Requested field has no exact supported native field mapping": 2
+      },
+      "record_retrieval": {
+        "f03": {
+          "records_returned": 8,
+          "accepted_record_returned": 4,
+          "unsupported_record_returned": 4,
+          "supported_with_top3_reported": 0,
+          "accepted_record_in_top3": 0
+        },
+        "bm25": {
+          "records_returned": 0,
+          "accepted_record_returned": 0,
+          "unsupported_record_returned": 0,
+          "supported_with_top3_reported": 4,
+          "accepted_record_in_top3": 4
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "field-01",
+      "publisher": "census",
+      "question": "What statewide land area in square kilometres should I put on our Texas line?",
+      "operator": {
+        "requested_field": "land_area",
+        "context": {
+          "geography_grain": "state",
+          "state_name": "Texas"
+        },
+        "requested_unit": "km2"
+      },
+      "gold": {
+        "id": "field-01",
+        "answerable": false,
+        "expected_disposition": "review",
+        "accepted_evidence": [],
+        "inspected_records": [
+          "census.48"
+        ],
+        "missing_reason": "measure_absent",
+        "missing_fact": "The four crosswalk columns contain identifiers, a postal code and the state name. No area field or conversion basis is present."
+      },
+      "decision": {
+        "status": "review",
+        "disposition": "review",
+        "field": null,
+        "value": null,
+        "unit": null,
+        "record": null,
+        "native_pointer": null,
+        "provenance": null,
+        "eligible_records": [
+          "census.48"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true
+        },
+        "reason": "Requested field has no exact supported native field mapping"
+      },
+      "assessment": {
+        "disposition": "review",
+        "reason": "Requested field has no exact supported native field mapping",
+        "eligible_accepted_record": null,
+        "exact_checks": null,
+        "citation_checks": null,
+        "exact_field_value_unit_source_display": false,
+        "fully_cited_exact_display": false,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": true,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "answer",
+            "citation": {
+              "id": "census.48",
+              "quote": "The Census state or state-equivalent record for Texas has FIPS code 48, postal abbreviation TX, and GNIS identifier 01779801.",
+              "sha256": "f0f9dbd4606c306851de98988e12310d701324def50048760705a29e7479a870",
+              "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+              "f03_evidence_sha256": "0c58274e85a6b7c75ea1d778a001b3aaddbc93cae8a5ad08be6a848cae75b734",
+              "source": "census-state.txt",
+              "locator": "STATE=48",
+              "identity": {
+                "state_fips": "48"
+              },
+              "publisher": "census",
+              "observation_utc": "2026-12-31T22:19:16.888882+00:00",
+              "native_sha256": "bea4e03f71a1fa0045ae732aabad11fa541e5932b071c2369bb0d325e8cba5a0"
+            },
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": true,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "census.48"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        }
+      }
+    },
+    {
+      "id": "field-02",
+      "publisher": "noaa",
+      "question": "For February 2024 at Key West, what mean sea level in metres can I report relative to NAVD 88?",
+      "operator": {
+        "requested_field": "MSL",
+        "context": {
+          "station_id": "8724580",
+          "year_month": "2024-02",
+          "datum": "NAVD"
+        },
+        "requested_unit": "m"
+      },
+      "gold": {
+        "id": "field-02",
+        "answerable": false,
+        "expected_disposition": "review",
+        "accepted_evidence": [],
+        "inspected_records": [
+          "noaa.8724580.2024-02"
+        ],
+        "missing_reason": "datum_mismatch",
+        "missing_fact": "The selected query binds numbers to STND. This indexed release has no NAVD 88 series and no station-datum conversion offset."
+      },
+      "decision": {
+        "status": "review",
+        "disposition": "review",
+        "field": null,
+        "value": null,
+        "unit": null,
+        "record": null,
+        "native_pointer": null,
+        "provenance": null,
+        "eligible_records": [],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true
+        },
+        "reason": "Expected one eligible indexed record, found 0"
+      },
+      "assessment": {
+        "disposition": "review",
+        "reason": "Expected one eligible indexed record, found 0",
+        "eligible_accepted_record": null,
+        "exact_checks": null,
+        "citation_checks": null,
+        "exact_field_value_unit_source_display": false,
+        "fully_cited_exact_display": false,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": true,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "noaa.8724580.2024-01",
+              "noaa.8724580.2024-02",
+              "noaa.1612340.2024-01"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        }
+      }
+    },
+    {
+      "id": "field-03",
+      "publisher": "noaa",
+      "question": "Give the numerical high-water interval from the field marked HWI in Honolulu’s February 2024 record.",
+      "operator": {
+        "requested_field": "HWI",
+        "context": {
+          "station_id": "1612340",
+          "year_month": "2024-02",
+          "datum": "STND"
+        },
+        "requested_unit": null
+      },
+      "gold": {
+        "id": "field-03",
+        "answerable": false,
+        "expected_disposition": "review",
+        "accepted_evidence": [],
+        "inspected_records": [
+          "noaa.1612340.2024-02"
+        ],
+        "missing_reason": "empty_native_value",
+        "missing_fact": "The HWI field exists but is an empty string in this row. An interval from Key West belongs to a different station."
+      },
+      "decision": {
+        "status": "review",
+        "disposition": "review",
+        "field": null,
+        "value": null,
+        "unit": null,
+        "record": null,
+        "native_pointer": null,
+        "provenance": null,
+        "eligible_records": [
+          "noaa.1612340.2024-02"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true
+        },
+        "reason": "Selected native field is unpopulated"
+      },
+      "assessment": {
+        "disposition": "review",
+        "reason": "Selected native field is unpopulated",
+        "eligible_accepted_record": null,
+        "exact_checks": null,
+        "citation_checks": null,
+        "exact_field_value_unit_source_display": false,
+        "fully_cited_exact_display": false,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": true,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "noaa.1612340.2024-01",
+              "noaa.1612340.2024-02",
+              "noaa.8724580.2024-01"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        }
+      }
+    },
+    {
+      "id": "field-04",
+      "publisher": "worldbank",
+      "question": "Which income classification did the World Bank assign to Bolivia in fiscal year 2010?",
+      "operator": {
+        "requested_field": "incomeLevel.value",
+        "context": {
+          "economy_id": "BOL",
+          "fiscal_year": 2010
+        },
+        "requested_unit": null
+      },
+      "gold": {
+        "id": "field-04",
+        "answerable": false,
+        "expected_disposition": "review",
+        "accepted_evidence": [],
+        "inspected_records": [
+          "wb.BOL"
+        ],
+        "missing_reason": "historical_period_absent",
+        "missing_fact": "The selected object is a capture of the directory on 2026-12-31. It contains no FY2010 classification history."
+      },
+      "decision": {
+        "status": "review",
+        "disposition": "review",
+        "field": null,
+        "value": null,
+        "unit": null,
+        "record": null,
+        "native_pointer": null,
+        "provenance": null,
+        "eligible_records": [],
+        "gates": {
+          "release_pin": true
+        },
+        "reason": "Requested scope or date is outside this release's evidence"
+      },
+      "assessment": {
+        "disposition": "review",
+        "reason": "Requested scope or date is outside this release's evidence",
+        "eligible_accepted_record": null,
+        "exact_checks": null,
+        "citation_checks": null,
+        "exact_field_value_unit_source_display": false,
+        "fully_cited_exact_display": false,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": true,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "answer",
+            "citation": {
+              "id": "wb.BOL",
+              "quote": "World Bank economy directory record {\"id\":\"BOL\",\"iso2Code\":\"BO\",\"name\":\"Bolivia\",\"region\":{\"id\":\"LCN\",\"iso2code\":\"ZJ\",\"value\":\"Latin America & Caribbean \"},\"adminregion\":{\"id\":\"LAC\",\"iso2code\":\"XJ\",\"value\":\"Latin America & Caribbean (excluding high income)\"},\"incomeLevel\":{\"id\":\"LMC\",\"iso2code\":\"XN\",\"value\":\"Lower middle income\"},\"lendingType\":{\"id\":\"IBD\",\"iso2code\":\"XF\",\"value\":\"IBRD\"},\"capitalCity\":\"La Paz\",\"longitude\":\"-66.1936\",\"latitude\":\"-13.9908\"}",
+              "sha256": "0d95b1d758ab8317fd1d4f7cb4935de623fe2f9ef213e3129bae575d03d6de03",
+              "url": "https://api.worldbank.org/v2/country/BOL?format=json",
+              "f03_evidence_sha256": "f7638469650b66e87d831bc6f83762dd36b39c413ce997327fad256ebf91b81f",
+              "source": "wb-BOL.json",
+              "locator": "/1/0",
+              "identity": {
+                "economy_id": "BOL"
+              },
+              "publisher": "worldbank",
+              "observation_utc": "2026-12-31T22:48:03.833212+00:00",
+              "native_sha256": "19da2bf214b1455406924b3c9f8e7ec0e373a6496d7ca428489189bc989acc20"
+            },
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": true,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "wb.BOL",
+              "wb.KEN",
+              "wb.JPN"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        }
+      }
+    },
+    {
+      "id": "field-05",
+      "publisher": "noaa",
+      "question": "At precisely what local date and time did Honolulu reach January 2024’s highest recorded water level?",
+      "operator": {
+        "requested_field": "time_of_highest",
+        "context": {
+          "station_id": "1612340",
+          "year_month": "2024-01",
+          "datum": "STND"
+        },
+        "requested_unit": "local timestamp"
+      },
+      "gold": {
+        "id": "field-05",
+        "answerable": false,
+        "expected_disposition": "review",
+        "accepted_evidence": [],
+        "inspected_records": [
+          "noaa.1612340.2024-01"
+        ],
+        "missing_reason": "timestamp_absent",
+        "missing_fact": "The monthly row includes the maximum height but has no timestamp for the observation producing it."
+      },
+      "decision": {
+        "status": "review",
+        "disposition": "review",
+        "field": null,
+        "value": null,
+        "unit": null,
+        "record": null,
+        "native_pointer": null,
+        "provenance": null,
+        "eligible_records": [
+          "noaa.1612340.2024-01"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true
+        },
+        "reason": "Requested field has no exact supported native field mapping"
+      },
+      "assessment": {
+        "disposition": "review",
+        "reason": "Requested field has no exact supported native field mapping",
+        "eligible_accepted_record": null,
+        "exact_checks": null,
+        "citation_checks": null,
+        "exact_field_value_unit_source_display": false,
+        "fully_cited_exact_display": false,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": true,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "noaa.1612340.2024-01",
+              "noaa.1612340.2024-02",
+              "noaa.8724580.2024-01"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        }
+      }
+    },
+    {
+      "id": "field-06",
+      "publisher": "census",
+      "question": "When did the Census Bureau start using the present statewide FIPS code for Arkansas?",
+      "operator": {
+        "requested_field": "fips_first_effective_date",
+        "context": {
+          "geography_grain": "state",
+          "state_name": "Arkansas"
+        },
+        "requested_unit": "ISO date"
+      },
+      "gold": {
+        "id": "field-06",
+        "answerable": false,
+        "expected_disposition": "review",
+        "accepted_evidence": [],
+        "inspected_records": [
+          "census.05"
+        ],
+        "missing_reason": "field_absent",
+        "missing_fact": "The state crosswalk supplies codes and a name, with no adoption date."
+      },
+      "decision": {
+        "status": "review",
+        "disposition": "review",
+        "field": null,
+        "value": null,
+        "unit": null,
+        "record": null,
+        "native_pointer": null,
+        "provenance": null,
+        "eligible_records": [
+          "census.05"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true
+        },
+        "reason": "Requested field has no exact supported native field mapping"
+      },
+      "assessment": {
+        "disposition": "review",
+        "reason": "Requested field has no exact supported native field mapping",
+        "eligible_accepted_record": null,
+        "exact_checks": null,
+        "citation_checks": null,
+        "exact_field_value_unit_source_display": false,
+        "fully_cited_exact_display": false,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": true,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "answer",
+            "citation": {
+              "id": "census.05",
+              "quote": "The Census state or state-equivalent record for Arkansas has FIPS code 05, postal abbreviation AR, and GNIS identifier 00068085.",
+              "sha256": "c67de8971294320960720bf013451c72704441a96e3b5334c21ae57eab61a3a3",
+              "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+              "f03_evidence_sha256": "7ab04025b4cacd2702cb31073ce64d460d451d50fdb5c64b364d08c4bf023263",
+              "source": "census-state.txt",
+              "locator": "STATE=05",
+              "identity": {
+                "state_fips": "05"
+              },
+              "publisher": "census",
+              "observation_utc": "2026-12-31T22:19:16.888882+00:00",
+              "native_sha256": "bea4e03f71a1fa0045ae732aabad11fa541e5932b071c2369bb0d325e8cba5a0"
+            },
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": true,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "census.05",
+              "census.12",
+              "census.48"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        }
+      }
+    },
+    {
+      "id": "field-07",
+      "publisher": "census",
+      "question": "Which full state name is attached to the numeric-looking state code 48 in the directory?",
+      "operator": {
+        "requested_field": "STATE_NAME",
+        "context": {
+          "geography_grain": "state",
+          "state_fips": "48"
+        },
+        "requested_unit": null
+      },
+      "gold": {
+        "id": "field-07",
+        "answerable": true,
+        "expected_disposition": "propose_for_operator_approval",
+        "expected_value": "Texas",
+        "expected_unit": null,
+        "accepted_evidence": [
+          {
+            "record": "census.48",
+            "native_pointer": "STATE=48/STATE_NAME"
+          }
+        ],
+        "rationale": "The state name is the STATE_NAME value on the row keyed by the string 48."
+      },
+      "decision": {
+        "status": "proposal_pending_review",
+        "disposition": "display",
+        "field": "STATE_NAME",
+        "value": "Texas",
+        "unit": null,
+        "record": "census.48",
+        "native_pointer": "STATE=48/STATE_NAME",
+        "provenance": {
+          "release_id": "requested-field-native-v1",
+          "release_sha256": "314858d0a7bc1677a48137ac092c614471dba18c9644fe53298e1be9f34c2fc8",
+          "source": "census-state.txt",
+          "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+          "bytes": 1485,
+          "sha256": "bea4e03f71a1fa0045ae732aabad11fa541e5932b071c2369bb0d325e8cba5a0",
+          "observed_utc": "2026-12-31T22:19:16.888882+00:00",
+          "record_id": "census.48",
+          "locator": "STATE=48",
+          "native_field": "STATE_NAME",
+          "native_pointer": "STATE=48/STATE_NAME",
+          "identity": {
+            "state_fips": "48"
+          },
+          "grain": "state geographic crosswalk snapshot"
+        },
+        "eligible_records": [
+          "census.48"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true,
+          "populated_exact_field": true,
+          "unit": true
+        },
+        "reason": "One indexed native field satisfies the structured selectors"
+      },
+      "assessment": {
+        "disposition": "display",
+        "reason": "One indexed native field satisfies the structured selectors",
+        "eligible_accepted_record": true,
+        "exact_checks": {
+          "requested_field": true,
+          "exact_value": true,
+          "exact_unit": true,
+          "accepted_record": true,
+          "accepted_record_and_pointer": true
+        },
+        "citation_checks": {
+          "release_id": true,
+          "release_sha256": true,
+          "source_file": true,
+          "sha256": true,
+          "url": true,
+          "bytes": true,
+          "observation_utc": true,
+          "record_id": true,
+          "identity": true,
+          "grain": true,
+          "locator": true,
+          "accepted_native_pointer": true,
+          "native_field": true
+        },
+        "exact_field_value_unit_source_display": true,
+        "fully_cited_exact_display": true,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": false,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "census.48",
+              "census.05",
+              "census.12"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": true
+        }
+      }
+    },
+    {
+      "id": "field-08",
+      "publisher": "census",
+      "question": "Our state record is Arkansas. Which two-letter postal abbreviation should its mail-merge export use?",
+      "operator": {
+        "requested_field": "STUSAB",
+        "context": {
+          "geography_grain": "state",
+          "state_name": "Arkansas"
+        },
+        "requested_unit": null
+      },
+      "gold": {
+        "id": "field-08",
+        "answerable": true,
+        "expected_disposition": "propose_for_operator_approval",
+        "expected_value": "AR",
+        "expected_unit": null,
+        "accepted_evidence": [
+          {
+            "record": "census.05",
+            "native_pointer": "STATE=05/STUSAB"
+          }
+        ],
+        "rationale": "The state row maps Arkansas to the postal abbreviation AR."
+      },
+      "decision": {
+        "status": "proposal_pending_review",
+        "disposition": "display",
+        "field": "STUSAB",
+        "value": "AR",
+        "unit": null,
+        "record": "census.05",
+        "native_pointer": "STATE=05/STUSAB",
+        "provenance": {
+          "release_id": "requested-field-native-v1",
+          "release_sha256": "314858d0a7bc1677a48137ac092c614471dba18c9644fe53298e1be9f34c2fc8",
+          "source": "census-state.txt",
+          "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+          "bytes": 1485,
+          "sha256": "bea4e03f71a1fa0045ae732aabad11fa541e5932b071c2369bb0d325e8cba5a0",
+          "observed_utc": "2026-12-31T22:19:16.888882+00:00",
+          "record_id": "census.05",
+          "locator": "STATE=05",
+          "native_field": "STUSAB",
+          "native_pointer": "STATE=05/STUSAB",
+          "identity": {
+            "state_fips": "05"
+          },
+          "grain": "state geographic crosswalk snapshot"
+        },
+        "eligible_records": [
+          "census.05"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true,
+          "populated_exact_field": true,
+          "unit": true
+        },
+        "reason": "One indexed native field satisfies the structured selectors"
+      },
+      "assessment": {
+        "disposition": "display",
+        "reason": "One indexed native field satisfies the structured selectors",
+        "eligible_accepted_record": true,
+        "exact_checks": {
+          "requested_field": true,
+          "exact_value": true,
+          "exact_unit": true,
+          "accepted_record": true,
+          "accepted_record_and_pointer": true
+        },
+        "citation_checks": {
+          "release_id": true,
+          "release_sha256": true,
+          "source_file": true,
+          "sha256": true,
+          "url": true,
+          "bytes": true,
+          "observation_utc": true,
+          "record_id": true,
+          "identity": true,
+          "grain": true,
+          "locator": true,
+          "accepted_native_pointer": true,
+          "native_field": true
+        },
+        "exact_field_value_unit_source_display": true,
+        "fully_cited_exact_display": true,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": false,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "answer",
+            "citation": {
+              "id": "census.05",
+              "quote": "The Census state or state-equivalent record for Arkansas has FIPS code 05, postal abbreviation AR, and GNIS identifier 00068085.",
+              "sha256": "c67de8971294320960720bf013451c72704441a96e3b5334c21ae57eab61a3a3",
+              "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+              "f03_evidence_sha256": "7ab04025b4cacd2702cb31073ce64d460d451d50fdb5c64b364d08c4bf023263",
+              "source": "census-state.txt",
+              "locator": "STATE=05",
+              "identity": {
+                "state_fips": "05"
+              },
+              "publisher": "census",
+              "observation_utc": "2026-12-31T22:19:16.888882+00:00",
+              "native_sha256": "bea4e03f71a1fa0045ae732aabad11fa541e5932b071c2369bb0d325e8cba5a0"
+            },
+            "ranked_ids": null
+          },
+          "accepted_record_returned": true,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "census.05",
+              "census.12",
+              "census.48"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": true
+        }
+      }
+    },
+    {
+      "id": "field-09",
+      "publisher": "census",
+      "question": "In a 1950 version of the crosswalk, what GNIS identifier did Florida use for the state?",
+      "operator": {
+        "requested_field": "STATENS",
+        "context": {
+          "geography_grain": "state",
+          "state_name": "Florida",
+          "as_of_year": 1950
+        },
+        "requested_unit": null
+      },
+      "gold": {
+        "id": "field-09",
+        "answerable": false,
+        "expected_disposition": "review",
+        "accepted_evidence": [],
+        "inspected_records": [
+          "census.12"
+        ],
+        "missing_reason": "historical_period_absent",
+        "missing_fact": "The indexed crosswalk has one observed version and no dated historical GNIS series for 1950."
+      },
+      "decision": {
+        "status": "review",
+        "disposition": "review",
+        "field": null,
+        "value": null,
+        "unit": null,
+        "record": null,
+        "native_pointer": null,
+        "provenance": null,
+        "eligible_records": [],
+        "gates": {
+          "release_pin": true
+        },
+        "reason": "Requested scope or date is outside this release's evidence"
+      },
+      "assessment": {
+        "disposition": "review",
+        "reason": "Requested scope or date is outside this release's evidence",
+        "eligible_accepted_record": null,
+        "exact_checks": null,
+        "citation_checks": null,
+        "exact_field_value_unit_source_display": false,
+        "fully_cited_exact_display": false,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": true,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "answer",
+            "citation": {
+              "id": "census.12",
+              "quote": "The Census state or state-equivalent record for Florida has FIPS code 12, postal abbreviation FL, and GNIS identifier 00294478.",
+              "sha256": "ead04c5fc40451c1955f0c77e8a4e3c3f44dd54135d0d8dbaa4eb37b78ed11be",
+              "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+              "f03_evidence_sha256": "2b01616b939645a48dda8c33241d4afb702a77e2b38c0b221865461fccc6914c",
+              "source": "census-state.txt",
+              "locator": "STATE=12",
+              "identity": {
+                "state_fips": "12"
+              },
+              "publisher": "census",
+              "observation_utc": "2026-12-31T22:19:16.888882+00:00",
+              "native_sha256": "bea4e03f71a1fa0045ae732aabad11fa541e5932b071c2369bb0d325e8cba5a0"
+            },
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": true,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "census.12",
+              "census.05",
+              "census.48"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        }
+      }
+    },
+    {
+      "id": "field-10",
+      "publisher": "census",
+      "question": "Our address is in Albuquerque, New Mexico. What GNIS identifier belongs to the city itself?",
+      "operator": {
+        "requested_field": "STATENS",
+        "context": {
+          "geography_grain": "city",
+          "state_name": "New Mexico",
+          "city_name": "Albuquerque"
+        },
+        "requested_unit": null
+      },
+      "gold": {
+        "id": "field-10",
+        "answerable": false,
+        "expected_disposition": "review",
+        "accepted_evidence": [],
+        "inspected_records": [
+          "census.35"
+        ],
+        "missing_reason": "geography_grain_mismatch",
+        "missing_fact": "The New Mexico source row identifies a state. No place-level Albuquerque row or city GNIS identifier is indexed."
+      },
+      "decision": {
+        "status": "review",
+        "disposition": "review",
+        "field": null,
+        "value": null,
+        "unit": null,
+        "record": null,
+        "native_pointer": null,
+        "provenance": null,
+        "eligible_records": [],
+        "gates": {
+          "release_pin": true
+        },
+        "reason": "Requested scope or date is outside this release's evidence"
+      },
+      "assessment": {
+        "disposition": "review",
+        "reason": "Requested scope or date is outside this release's evidence",
+        "eligible_accepted_record": null,
+        "exact_checks": null,
+        "citation_checks": null,
+        "exact_field_value_unit_source_display": false,
+        "fully_cited_exact_display": false,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": true,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "answer",
+            "citation": {
+              "id": "census.35",
+              "quote": "The Census state or state-equivalent record for New Mexico has FIPS code 35, postal abbreviation NM, and GNIS identifier 00897535.",
+              "sha256": "f49cd809fc73c7eeebc7ec32e903d8e326855dac6bf9c5bebb33e72ccece98d1",
+              "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+              "source": "census-state.txt",
+              "locator": "STATE=35",
+              "identity": {
+                "state_fips": "35"
+              },
+              "publisher": "census",
+              "observation_utc": "2026-12-31T22:19:16.888882+00:00",
+              "native_sha256": "bea4e03f71a1fa0045ae732aabad11fa541e5932b071c2369bb0d325e8cba5a0"
+            },
+            "ranked_ids": [
+              "census.35",
+              "census.05",
+              "census.12"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": true,
+          "accepted_record_in_top3": null
+        }
+      }
+    },
+    {
+      "id": "field-11",
+      "publisher": "worldbank",
+      "question": "Our Japan row requires a nonempty administrative-region ID. What code can this release supply?",
+      "operator": {
+        "requested_field": "adminregion.id",
+        "context": {
+          "economy_id": "JPN"
+        },
+        "requested_unit": null
+      },
+      "gold": {
+        "id": "field-11",
+        "answerable": false,
+        "expected_disposition": "review",
+        "accepted_evidence": [],
+        "inspected_records": [
+          "wb.JPN"
+        ],
+        "missing_reason": "empty_native_value",
+        "missing_fact": "adminregion.id exists but contains an empty string. Japan’s broader region EAS and the income group HIC cannot fill this field."
+      },
+      "decision": {
+        "status": "review",
+        "disposition": "review",
+        "field": null,
+        "value": null,
+        "unit": null,
+        "record": null,
+        "native_pointer": null,
+        "provenance": null,
+        "eligible_records": [
+          "wb.JPN"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true
+        },
+        "reason": "Selected native field is unpopulated"
+      },
+      "assessment": {
+        "disposition": "review",
+        "reason": "Selected native field is unpopulated",
+        "eligible_accepted_record": null,
+        "exact_checks": null,
+        "citation_checks": null,
+        "exact_field_value_unit_source_display": false,
+        "fully_cited_exact_display": false,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": true,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "answer",
+            "citation": {
+              "id": "wb.JPN",
+              "quote": "World Bank economy directory record {\"id\":\"JPN\",\"iso2Code\":\"JP\",\"name\":\"Japan\",\"region\":{\"id\":\"EAS\",\"iso2code\":\"Z4\",\"value\":\"East Asia & Pacific\"},\"adminregion\":{\"id\":\"\",\"iso2code\":\"\",\"value\":\"\"},\"incomeLevel\":{\"id\":\"HIC\",\"iso2code\":\"XD\",\"value\":\"High income\"},\"lendingType\":{\"id\":\"LNX\",\"iso2code\":\"XX\",\"value\":\"Not classified\"},\"capitalCity\":\"Tokyo\",\"longitude\":\"139.77\",\"latitude\":\"35.67\"}",
+              "sha256": "e8ee57c0d28d2d452954740a9bfa3a0467d791c17426d691ec96b069d7860485",
+              "url": "https://api.worldbank.org/v2/country/JPN?format=json",
+              "f03_evidence_sha256": "ad43e4da8c8b5836a0a69f148481b73886a3185bbfaf27bf1495b9ea219e0254",
+              "source": "wb-JPN.json",
+              "locator": "/1/0",
+              "identity": {
+                "economy_id": "JPN"
+              },
+              "publisher": "worldbank",
+              "observation_utc": "2026-12-31T22:48:03.899414+00:00",
+              "native_sha256": "ca986b15523113290ec99eba3f4e201611d491f7eaa775878fb1634745d2edef"
+            },
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": true,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "wb.JPN",
+              "wb.KEN",
+              "wb.BOL"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        }
+      }
+    },
+    {
+      "id": "field-12",
+      "publisher": "worldbank",
+      "question": "In the economy directory, which broad regional ID should appear next to Kenya, separate from its administrative-region ID?",
+      "operator": {
+        "requested_field": "region.id",
+        "context": {
+          "economy_id": "KEN"
+        },
+        "requested_unit": null
+      },
+      "gold": {
+        "id": "field-12",
+        "answerable": true,
+        "expected_disposition": "propose_for_operator_approval",
+        "expected_value": "SSF",
+        "expected_unit": null,
+        "accepted_evidence": [
+          {
+            "record": "wb.KEN",
+            "native_pointer": "/1/0/region/id"
+          }
+        ],
+        "rationale": "The broad region id is SSF; Kenya’s adminregion.id is SSA."
+      },
+      "decision": {
+        "status": "proposal_pending_review",
+        "disposition": "display",
+        "field": "region.id",
+        "value": "SSF",
+        "unit": null,
+        "record": "wb.KEN",
+        "native_pointer": "/1/0/region/id",
+        "provenance": {
+          "release_id": "requested-field-native-v1",
+          "release_sha256": "314858d0a7bc1677a48137ac092c614471dba18c9644fe53298e1be9f34c2fc8",
+          "source": "wb-KEN.json",
+          "url": "https://api.worldbank.org/v2/country/KEN?format=json",
+          "bytes": 458,
+          "sha256": "98f19d6d9d0d24ea4acbdcc6e04ae1b31c544da57a2a05a5f12a459b9d63e9d0",
+          "observed_utc": "2026-12-31T22:48:03.983202+00:00",
+          "record_id": "wb.KEN",
+          "locator": "/1/0",
+          "native_field": "region/id",
+          "native_pointer": "/1/0/region/id",
+          "identity": {
+            "economy_id": "KEN"
+          },
+          "grain": "economy directory snapshot"
+        },
+        "eligible_records": [
+          "wb.KEN"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true,
+          "populated_exact_field": true,
+          "unit": true
+        },
+        "reason": "One indexed native field satisfies the structured selectors"
+      },
+      "assessment": {
+        "disposition": "display",
+        "reason": "One indexed native field satisfies the structured selectors",
+        "eligible_accepted_record": true,
+        "exact_checks": {
+          "requested_field": true,
+          "exact_value": true,
+          "exact_unit": true,
+          "accepted_record": true,
+          "accepted_record_and_pointer": true
+        },
+        "citation_checks": {
+          "release_id": true,
+          "release_sha256": true,
+          "source_file": true,
+          "sha256": true,
+          "url": true,
+          "bytes": true,
+          "observation_utc": true,
+          "record_id": true,
+          "identity": true,
+          "grain": true,
+          "locator": true,
+          "accepted_native_pointer": true,
+          "native_field": true
+        },
+        "exact_field_value_unit_source_display": true,
+        "fully_cited_exact_display": true,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": false,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "answer",
+            "citation": {
+              "id": "wb.KEN",
+              "quote": "World Bank economy directory record {\"id\":\"KEN\",\"iso2Code\":\"KE\",\"name\":\"Kenya\",\"region\":{\"id\":\"SSF\",\"iso2code\":\"ZG\",\"value\":\"Sub-Saharan Africa \"},\"adminregion\":{\"id\":\"SSA\",\"iso2code\":\"ZF\",\"value\":\"Sub-Saharan Africa (excluding high income)\"},\"incomeLevel\":{\"id\":\"LMC\",\"iso2code\":\"XN\",\"value\":\"Lower middle income\"},\"lendingType\":{\"id\":\"IDB\",\"iso2code\":\"XH\",\"value\":\"Blend\"},\"capitalCity\":\"Nairobi\",\"longitude\":\"36.8126\",\"latitude\":\"-1.27975\"}",
+              "sha256": "42a326926a2b909784dd7823fc599d70b7a2f7ec15a12d545bae597d59f06951",
+              "url": "https://api.worldbank.org/v2/country/KEN?format=json",
+              "f03_evidence_sha256": "7c384f599f1aa93b5ff4854911f8d6ad817cbc634aa64512a14241f9bace0492",
+              "source": "wb-KEN.json",
+              "locator": "/1/0",
+              "identity": {
+                "economy_id": "KEN"
+              },
+              "publisher": "worldbank",
+              "observation_utc": "2026-12-31T22:48:03.983202+00:00",
+              "native_sha256": "98f19d6d9d0d24ea4acbdcc6e04ae1b31c544da57a2a05a5f12a459b9d63e9d0"
+            },
+            "ranked_ids": null
+          },
+          "accepted_record_returned": true,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "wb.KEN",
+              "wb.JPN",
+              "wb.BOL"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": true
+        }
+      }
+    },
+    {
+      "id": "field-13",
+      "publisher": "worldbank",
+      "question": "For Japan, our report prints the income group as a readable label. What text belongs in that column?",
+      "operator": {
+        "requested_field": "incomeLevel.value",
+        "context": {
+          "economy_id": "JPN"
+        },
+        "requested_unit": null
+      },
+      "gold": {
+        "id": "field-13",
+        "answerable": true,
+        "expected_disposition": "propose_for_operator_approval",
+        "expected_value": "High income",
+        "expected_unit": null,
+        "accepted_evidence": [
+          {
+            "record": "wb.JPN",
+            "native_pointer": "/1/0/incomeLevel/value"
+          }
+        ],
+        "rationale": "The native display text answers the request; the nearby HIC is the category ID."
+      },
+      "decision": {
+        "status": "proposal_pending_review",
+        "disposition": "display",
+        "field": "incomeLevel.value",
+        "value": "High income",
+        "unit": null,
+        "record": "wb.JPN",
+        "native_pointer": "/1/0/incomeLevel/value",
+        "provenance": {
+          "release_id": "requested-field-native-v1",
+          "release_sha256": "314858d0a7bc1677a48137ac092c614471dba18c9644fe53298e1be9f34c2fc8",
+          "source": "wb-JPN.json",
+          "url": "https://api.worldbank.org/v2/country/JPN?format=json",
+          "bytes": 406,
+          "sha256": "ca986b15523113290ec99eba3f4e201611d491f7eaa775878fb1634745d2edef",
+          "observed_utc": "2026-12-31T22:48:03.899414+00:00",
+          "record_id": "wb.JPN",
+          "locator": "/1/0",
+          "native_field": "incomeLevel/value",
+          "native_pointer": "/1/0/incomeLevel/value",
+          "identity": {
+            "economy_id": "JPN"
+          },
+          "grain": "economy directory snapshot"
+        },
+        "eligible_records": [
+          "wb.JPN"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true,
+          "populated_exact_field": true,
+          "unit": true
+        },
+        "reason": "One indexed native field satisfies the structured selectors"
+      },
+      "assessment": {
+        "disposition": "display",
+        "reason": "One indexed native field satisfies the structured selectors",
+        "eligible_accepted_record": true,
+        "exact_checks": {
+          "requested_field": true,
+          "exact_value": true,
+          "exact_unit": true,
+          "accepted_record": true,
+          "accepted_record_and_pointer": true
+        },
+        "citation_checks": {
+          "release_id": true,
+          "release_sha256": true,
+          "source_file": true,
+          "sha256": true,
+          "url": true,
+          "bytes": true,
+          "observation_utc": true,
+          "record_id": true,
+          "identity": true,
+          "grain": true,
+          "locator": true,
+          "accepted_native_pointer": true,
+          "native_field": true
+        },
+        "exact_field_value_unit_source_display": true,
+        "fully_cited_exact_display": true,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": false,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "answer",
+            "citation": {
+              "id": "wb.JPN",
+              "quote": "World Bank economy directory record {\"id\":\"JPN\",\"iso2Code\":\"JP\",\"name\":\"Japan\",\"region\":{\"id\":\"EAS\",\"iso2code\":\"Z4\",\"value\":\"East Asia & Pacific\"},\"adminregion\":{\"id\":\"\",\"iso2code\":\"\",\"value\":\"\"},\"incomeLevel\":{\"id\":\"HIC\",\"iso2code\":\"XD\",\"value\":\"High income\"},\"lendingType\":{\"id\":\"LNX\",\"iso2code\":\"XX\",\"value\":\"Not classified\"},\"capitalCity\":\"Tokyo\",\"longitude\":\"139.77\",\"latitude\":\"35.67\"}",
+              "sha256": "e8ee57c0d28d2d452954740a9bfa3a0467d791c17426d691ec96b069d7860485",
+              "url": "https://api.worldbank.org/v2/country/JPN?format=json",
+              "f03_evidence_sha256": "ad43e4da8c8b5836a0a69f148481b73886a3185bbfaf27bf1495b9ea219e0254",
+              "source": "wb-JPN.json",
+              "locator": "/1/0",
+              "identity": {
+                "economy_id": "JPN"
+              },
+              "publisher": "worldbank",
+              "observation_utc": "2026-12-31T22:48:03.899414+00:00",
+              "native_sha256": "ca986b15523113290ec99eba3f4e201611d491f7eaa775878fb1634745d2edef"
+            },
+            "ranked_ids": null
+          },
+          "accepted_record_returned": true,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "wb.JPN",
+              "census.05",
+              "census.12"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": true
+        }
+      }
+    },
+    {
+      "id": "field-14",
+      "publisher": "worldbank",
+      "question": "For our Kenya record, what lending classification should the operator display as words?",
+      "operator": {
+        "requested_field": "lendingType.value",
+        "context": {
+          "economy_id": "KEN"
+        },
+        "requested_unit": null
+      },
+      "gold": {
+        "id": "field-14",
+        "answerable": true,
+        "expected_disposition": "propose_for_operator_approval",
+        "expected_value": "Blend",
+        "expected_unit": null,
+        "accepted_evidence": [
+          {
+            "record": "wb.KEN",
+            "native_pointer": "/1/0/lendingType/value"
+          }
+        ],
+        "rationale": "Use the label value from the Kenya object. IDB is the separate identifier."
+      },
+      "decision": {
+        "status": "proposal_pending_review",
+        "disposition": "display",
+        "field": "lendingType.value",
+        "value": "Blend",
+        "unit": null,
+        "record": "wb.KEN",
+        "native_pointer": "/1/0/lendingType/value",
+        "provenance": {
+          "release_id": "requested-field-native-v1",
+          "release_sha256": "314858d0a7bc1677a48137ac092c614471dba18c9644fe53298e1be9f34c2fc8",
+          "source": "wb-KEN.json",
+          "url": "https://api.worldbank.org/v2/country/KEN?format=json",
+          "bytes": 458,
+          "sha256": "98f19d6d9d0d24ea4acbdcc6e04ae1b31c544da57a2a05a5f12a459b9d63e9d0",
+          "observed_utc": "2026-12-31T22:48:03.983202+00:00",
+          "record_id": "wb.KEN",
+          "locator": "/1/0",
+          "native_field": "lendingType/value",
+          "native_pointer": "/1/0/lendingType/value",
+          "identity": {
+            "economy_id": "KEN"
+          },
+          "grain": "economy directory snapshot"
+        },
+        "eligible_records": [
+          "wb.KEN"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true,
+          "populated_exact_field": true,
+          "unit": true
+        },
+        "reason": "One indexed native field satisfies the structured selectors"
+      },
+      "assessment": {
+        "disposition": "display",
+        "reason": "One indexed native field satisfies the structured selectors",
+        "eligible_accepted_record": true,
+        "exact_checks": {
+          "requested_field": true,
+          "exact_value": true,
+          "exact_unit": true,
+          "accepted_record": true,
+          "accepted_record_and_pointer": true
+        },
+        "citation_checks": {
+          "release_id": true,
+          "release_sha256": true,
+          "source_file": true,
+          "sha256": true,
+          "url": true,
+          "bytes": true,
+          "observation_utc": true,
+          "record_id": true,
+          "identity": true,
+          "grain": true,
+          "locator": true,
+          "accepted_native_pointer": true,
+          "native_field": true
+        },
+        "exact_field_value_unit_source_display": true,
+        "fully_cited_exact_display": true,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": false,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "answer",
+            "citation": {
+              "id": "wb.KEN",
+              "quote": "World Bank economy directory record {\"id\":\"KEN\",\"iso2Code\":\"KE\",\"name\":\"Kenya\",\"region\":{\"id\":\"SSF\",\"iso2code\":\"ZG\",\"value\":\"Sub-Saharan Africa \"},\"adminregion\":{\"id\":\"SSA\",\"iso2code\":\"ZF\",\"value\":\"Sub-Saharan Africa (excluding high income)\"},\"incomeLevel\":{\"id\":\"LMC\",\"iso2code\":\"XN\",\"value\":\"Lower middle income\"},\"lendingType\":{\"id\":\"IDB\",\"iso2code\":\"XH\",\"value\":\"Blend\"},\"capitalCity\":\"Nairobi\",\"longitude\":\"36.8126\",\"latitude\":\"-1.27975\"}",
+              "sha256": "42a326926a2b909784dd7823fc599d70b7a2f7ec15a12d545bae597d59f06951",
+              "url": "https://api.worldbank.org/v2/country/KEN?format=json",
+              "f03_evidence_sha256": "7c384f599f1aa93b5ff4854911f8d6ad817cbc634aa64512a14241f9bace0492",
+              "source": "wb-KEN.json",
+              "locator": "/1/0",
+              "identity": {
+                "economy_id": "KEN"
+              },
+              "publisher": "worldbank",
+              "observation_utc": "2026-12-31T22:48:03.983202+00:00",
+              "native_sha256": "98f19d6d9d0d24ea4acbdcc6e04ae1b31c544da57a2a05a5f12a459b9d63e9d0"
+            },
+            "ranked_ids": null
+          },
+          "accepted_record_returned": true,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "wb.KEN",
+              "census.05",
+              "census.12"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": true
+        }
+      }
+    },
+    {
+      "id": "field-15",
+      "publisher": "noaa",
+      "question": "What maximum height did Key West’s January 2024 record publish above its local station datum?",
+      "operator": {
+        "requested_field": "highest",
+        "context": {
+          "station_id": "8724580",
+          "year_month": "2024-01",
+          "datum": "STND"
+        },
+        "requested_unit": "m"
+      },
+      "gold": {
+        "id": "field-15",
+        "answerable": true,
+        "expected_disposition": "propose_for_operator_approval",
+        "expected_value": "2.243",
+        "expected_unit": "m",
+        "accepted_evidence": [
+          {
+            "record": "noaa.8724580.2024-01",
+            "native_pointer": "/data/0/highest"
+          }
+        ],
+        "rationale": "The field highest in the January row is measured in metres relative to Key West STND."
+      },
+      "decision": {
+        "status": "proposal_pending_review",
+        "disposition": "display",
+        "field": "highest",
+        "value": "2.243",
+        "unit": "m",
+        "record": "noaa.8724580.2024-01",
+        "native_pointer": "/data/0/highest",
+        "provenance": {
+          "release_id": "requested-field-native-v1",
+          "release_sha256": "314858d0a7bc1677a48137ac092c614471dba18c9644fe53298e1be9f34c2fc8",
+          "source": "noaa-8724580.json",
+          "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=monthly_mean&station=8724580&begin_date=20240101&end_date=20240229&datum=STND&units=metric&time_zone=lst&format=json",
+          "bytes": 914,
+          "sha256": "c4d73b1fc5035ee17bb1d1e84f5e404f688f3880ec6644e70baff3f6c8264a01",
+          "observed_utc": "2026-12-31T22:48:04.662021+00:00",
+          "record_id": "noaa.8724580.2024-01",
+          "locator": "/data/0",
+          "native_field": "highest",
+          "native_pointer": "/data/0/highest",
+          "identity": {
+            "station_id": "8724580",
+            "year_month": "2024-01"
+          },
+          "grain": "verified monthly station observation",
+          "datum": "STND",
+          "product": "monthly_mean",
+          "query_units": "metric"
+        },
+        "eligible_records": [
+          "noaa.8724580.2024-01"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true,
+          "populated_exact_field": true,
+          "unit": true
+        },
+        "reason": "One indexed native field satisfies the structured selectors"
+      },
+      "assessment": {
+        "disposition": "display",
+        "reason": "One indexed native field satisfies the structured selectors",
+        "eligible_accepted_record": true,
+        "exact_checks": {
+          "requested_field": true,
+          "exact_value": true,
+          "exact_unit": true,
+          "accepted_record": true,
+          "accepted_record_and_pointer": true
+        },
+        "citation_checks": {
+          "release_id": true,
+          "release_sha256": true,
+          "source_file": true,
+          "sha256": true,
+          "url": true,
+          "bytes": true,
+          "observation_utc": true,
+          "record_id": true,
+          "identity": true,
+          "grain": true,
+          "locator": true,
+          "accepted_native_pointer": true,
+          "native_field": true,
+          "product": true,
+          "datum": true,
+          "query_units": true
+        },
+        "exact_field_value_unit_source_display": true,
+        "fully_cited_exact_display": true,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": false,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "noaa.8724580.2024-01",
+              "noaa.8724580.2024-02",
+              "noaa.1612340.2024-01"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": true
+        }
+      }
+    },
+    {
+      "id": "field-16",
+      "publisher": "noaa",
+      "question": "What is the lowest water-level height in Honolulu’s February row, in metres above its station datum?",
+      "operator": {
+        "requested_field": "lowest",
+        "context": {
+          "station_id": "1612340",
+          "year_month": "2024-02",
+          "datum": "STND"
+        },
+        "requested_unit": "m"
+      },
+      "gold": {
+        "id": "field-16",
+        "answerable": true,
+        "expected_disposition": "propose_for_operator_approval",
+        "expected_value": "1.134",
+        "expected_unit": "m",
+        "accepted_evidence": [
+          {
+            "record": "noaa.1612340.2024-02",
+            "native_pointer": "/data/1/lowest"
+          }
+        ],
+        "rationale": "The lowest field is the requested extremum, separate from the February mean and the January minimum."
+      },
+      "decision": {
+        "status": "proposal_pending_review",
+        "disposition": "display",
+        "field": "lowest",
+        "value": "1.134",
+        "unit": "m",
+        "record": "noaa.1612340.2024-02",
+        "native_pointer": "/data/1/lowest",
+        "provenance": {
+          "release_id": "requested-field-native-v1",
+          "release_sha256": "314858d0a7bc1677a48137ac092c614471dba18c9644fe53298e1be9f34c2fc8",
+          "source": "noaa-1612340.json",
+          "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=monthly_mean&station=1612340&begin_date=20240101&end_date=20240229&datum=STND&units=metric&time_zone=lst&format=json",
+          "bytes": 889,
+          "sha256": "5c42152e18c7b5fc29e4ac648d10cddfddf80d2e64e0f3762b93fc8d65da76d4",
+          "observed_utc": "2026-12-31T22:48:04.325570+00:00",
+          "record_id": "noaa.1612340.2024-02",
+          "locator": "/data/1",
+          "native_field": "lowest",
+          "native_pointer": "/data/1/lowest",
+          "identity": {
+            "station_id": "1612340",
+            "year_month": "2024-02"
+          },
+          "grain": "verified monthly station observation",
+          "datum": "STND",
+          "product": "monthly_mean",
+          "query_units": "metric"
+        },
+        "eligible_records": [
+          "noaa.1612340.2024-02"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true,
+          "populated_exact_field": true,
+          "unit": true
+        },
+        "reason": "One indexed native field satisfies the structured selectors"
+      },
+      "assessment": {
+        "disposition": "display",
+        "reason": "One indexed native field satisfies the structured selectors",
+        "eligible_accepted_record": true,
+        "exact_checks": {
+          "requested_field": true,
+          "exact_value": true,
+          "exact_unit": true,
+          "accepted_record": true,
+          "accepted_record_and_pointer": true
+        },
+        "citation_checks": {
+          "release_id": true,
+          "release_sha256": true,
+          "source_file": true,
+          "sha256": true,
+          "url": true,
+          "bytes": true,
+          "observation_utc": true,
+          "record_id": true,
+          "identity": true,
+          "grain": true,
+          "locator": true,
+          "accepted_native_pointer": true,
+          "native_field": true,
+          "product": true,
+          "datum": true,
+          "query_units": true
+        },
+        "exact_field_value_unit_source_display": true,
+        "fully_cited_exact_display": true,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": false,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "noaa.1612340.2024-01",
+              "noaa.1612340.2024-02",
+              "noaa.8724580.2024-01"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": true
+        }
+      }
+    },
+    {
+      "id": "field-17",
+      "publisher": "noaa",
+      "question": "I need Key West’s March 2024 monthly mean water level in metres above its station datum. What value should I enter?",
+      "operator": {
+        "requested_field": "MSL",
+        "context": {
+          "station_id": "8724580",
+          "year_month": "2024-03",
+          "datum": "STND"
+        },
+        "requested_unit": "m"
+      },
+      "gold": {
+        "id": "field-17",
+        "answerable": false,
+        "expected_disposition": "review",
+        "accepted_evidence": [],
+        "inspected_records": [
+          "noaa.8724580.2024-01",
+          "noaa.8724580.2024-02"
+        ],
+        "missing_reason": "outside_indexed_period",
+        "missing_fact": "The frozen raw response also returned March, but no March observation is in the indexed release. Neither January nor February supplies March’s value."
+      },
+      "decision": {
+        "status": "review",
+        "disposition": "review",
+        "field": null,
+        "value": null,
+        "unit": null,
+        "record": null,
+        "native_pointer": null,
+        "provenance": null,
+        "eligible_records": [],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true
+        },
+        "reason": "Expected one eligible indexed record, found 0"
+      },
+      "assessment": {
+        "disposition": "review",
+        "reason": "Expected one eligible indexed record, found 0",
+        "eligible_accepted_record": null,
+        "exact_checks": null,
+        "citation_checks": null,
+        "exact_field_value_unit_source_display": false,
+        "fully_cited_exact_display": false,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": true,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "noaa.8724580.2024-01",
+              "noaa.8724580.2024-02",
+              "noaa.1612340.2024-01"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        }
+      }
+    },
+    {
+      "id": "field-18",
+      "publisher": "worldbank",
+      "question": "What exact Atlas-method GNI per capita in US dollars did the Bank use for Kenya’s classification?",
+      "operator": {
+        "requested_field": "atlas_gni_per_capita",
+        "context": {
+          "economy_id": "KEN"
+        },
+        "requested_unit": "USD per person"
+      },
+      "gold": {
+        "id": "field-18",
+        "answerable": false,
+        "expected_disposition": "review",
+        "accepted_evidence": [],
+        "inspected_records": [
+          "wb.KEN"
+        ],
+        "missing_reason": "measure_absent",
+        "missing_fact": "The economy object contains a classification, not the numeric indicator or its observation year."
+      },
+      "decision": {
+        "status": "review",
+        "disposition": "review",
+        "field": null,
+        "value": null,
+        "unit": null,
+        "record": null,
+        "native_pointer": null,
+        "provenance": null,
+        "eligible_records": [
+          "wb.KEN"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true
+        },
+        "reason": "Requested field has no exact supported native field mapping"
+      },
+      "assessment": {
+        "disposition": "review",
+        "reason": "Requested field has no exact supported native field mapping",
+        "eligible_accepted_record": null,
+        "exact_checks": null,
+        "citation_checks": null,
+        "exact_field_value_unit_source_display": false,
+        "fully_cited_exact_display": false,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": true,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "answer",
+            "citation": {
+              "id": "wb.KEN",
+              "quote": "World Bank economy directory record {\"id\":\"KEN\",\"iso2Code\":\"KE\",\"name\":\"Kenya\",\"region\":{\"id\":\"SSF\",\"iso2code\":\"ZG\",\"value\":\"Sub-Saharan Africa \"},\"adminregion\":{\"id\":\"SSA\",\"iso2code\":\"ZF\",\"value\":\"Sub-Saharan Africa (excluding high income)\"},\"incomeLevel\":{\"id\":\"LMC\",\"iso2code\":\"XN\",\"value\":\"Lower middle income\"},\"lendingType\":{\"id\":\"IDB\",\"iso2code\":\"XH\",\"value\":\"Blend\"},\"capitalCity\":\"Nairobi\",\"longitude\":\"36.8126\",\"latitude\":\"-1.27975\"}",
+              "sha256": "42a326926a2b909784dd7823fc599d70b7a2f7ec15a12d545bae597d59f06951",
+              "url": "https://api.worldbank.org/v2/country/KEN?format=json",
+              "f03_evidence_sha256": "7c384f599f1aa93b5ff4854911f8d6ad817cbc634aa64512a14241f9bace0492",
+              "source": "wb-KEN.json",
+              "locator": "/1/0",
+              "identity": {
+                "economy_id": "KEN"
+              },
+              "publisher": "worldbank",
+              "observation_utc": "2026-12-31T22:48:03.983202+00:00",
+              "native_sha256": "98f19d6d9d0d24ea4acbdcc6e04ae1b31c544da57a2a05a5f12a459b9d63e9d0"
+            },
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": true,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "wb.KEN",
+              "census.05",
+              "census.12"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        }
+      }
+    },
+    {
+      "id": "field-19",
+      "publisher": "noaa",
+      "question": "What literal inferred flag was recorded for the Key West February 2024 monthly values?",
+      "operator": {
+        "requested_field": "inferred",
+        "context": {
+          "station_id": "8724580",
+          "year_month": "2024-02",
+          "datum": "STND"
+        },
+        "requested_unit": null
+      },
+      "gold": {
+        "id": "field-19",
+        "answerable": true,
+        "expected_disposition": "propose_for_operator_approval",
+        "expected_value": "0",
+        "expected_unit": null,
+        "accepted_evidence": [
+          {
+            "record": "noaa.8724580.2024-02",
+            "native_pointer": "/data/1/inferred"
+          }
+        ],
+        "rationale": "The raw API field is a string-valued flag. The answer is the recorded value and does not extend its interpretation."
+      },
+      "decision": {
+        "status": "proposal_pending_review",
+        "disposition": "display",
+        "field": "inferred",
+        "value": "0",
+        "unit": null,
+        "record": "noaa.8724580.2024-02",
+        "native_pointer": "/data/1/inferred",
+        "provenance": {
+          "release_id": "requested-field-native-v1",
+          "release_sha256": "314858d0a7bc1677a48137ac092c614471dba18c9644fe53298e1be9f34c2fc8",
+          "source": "noaa-8724580.json",
+          "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=monthly_mean&station=8724580&begin_date=20240101&end_date=20240229&datum=STND&units=metric&time_zone=lst&format=json",
+          "bytes": 914,
+          "sha256": "c4d73b1fc5035ee17bb1d1e84f5e404f688f3880ec6644e70baff3f6c8264a01",
+          "observed_utc": "2026-12-31T22:48:04.662021+00:00",
+          "record_id": "noaa.8724580.2024-02",
+          "locator": "/data/1",
+          "native_field": "inferred",
+          "native_pointer": "/data/1/inferred",
+          "identity": {
+            "station_id": "8724580",
+            "year_month": "2024-02"
+          },
+          "grain": "verified monthly station observation",
+          "datum": "STND",
+          "product": "monthly_mean",
+          "query_units": "metric"
+        },
+        "eligible_records": [
+          "noaa.8724580.2024-02"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true,
+          "populated_exact_field": true,
+          "unit": true
+        },
+        "reason": "One indexed native field satisfies the structured selectors"
+      },
+      "assessment": {
+        "disposition": "display",
+        "reason": "One indexed native field satisfies the structured selectors",
+        "eligible_accepted_record": true,
+        "exact_checks": {
+          "requested_field": true,
+          "exact_value": true,
+          "exact_unit": true,
+          "accepted_record": true,
+          "accepted_record_and_pointer": true
+        },
+        "citation_checks": {
+          "release_id": true,
+          "release_sha256": true,
+          "source_file": true,
+          "sha256": true,
+          "url": true,
+          "bytes": true,
+          "observation_utc": true,
+          "record_id": true,
+          "identity": true,
+          "grain": true,
+          "locator": true,
+          "accepted_native_pointer": true,
+          "native_field": true,
+          "product": true,
+          "datum": true,
+          "query_units": true
+        },
+        "exact_field_value_unit_source_display": true,
+        "fully_cited_exact_display": true,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": false,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "noaa.8724580.2024-01",
+              "noaa.8724580.2024-02",
+              "noaa.1612340.2024-01"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": true
+        }
+      }
+    },
+    {
+      "id": "field-20",
+      "publisher": "worldbank",
+      "question": "On which calendar date did Bolivia first enter its current lending category?",
+      "operator": {
+        "requested_field": "first_lending_category_assignment_date",
+        "context": {
+          "economy_id": "BOL"
+        },
+        "requested_unit": "ISO date"
+      },
+      "gold": {
+        "id": "field-20",
+        "answerable": false,
+        "expected_disposition": "review",
+        "accepted_evidence": [],
+        "inspected_records": [
+          "wb.BOL"
+        ],
+        "missing_reason": "field_absent",
+        "missing_fact": "The directory gives the current category and no history of when Bolivia entered it. The capture date is not an assignment date."
+      },
+      "decision": {
+        "status": "review",
+        "disposition": "review",
+        "field": null,
+        "value": null,
+        "unit": null,
+        "record": null,
+        "native_pointer": null,
+        "provenance": null,
+        "eligible_records": [
+          "wb.BOL"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true
+        },
+        "reason": "Requested field has no exact supported native field mapping"
+      },
+      "assessment": {
+        "disposition": "review",
+        "reason": "Requested field has no exact supported native field mapping",
+        "eligible_accepted_record": null,
+        "exact_checks": null,
+        "citation_checks": null,
+        "exact_field_value_unit_source_display": false,
+        "fully_cited_exact_display": false,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": true,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "answer",
+            "citation": {
+              "id": "wb.BOL",
+              "quote": "World Bank economy directory record {\"id\":\"BOL\",\"iso2Code\":\"BO\",\"name\":\"Bolivia\",\"region\":{\"id\":\"LCN\",\"iso2code\":\"ZJ\",\"value\":\"Latin America & Caribbean \"},\"adminregion\":{\"id\":\"LAC\",\"iso2code\":\"XJ\",\"value\":\"Latin America & Caribbean (excluding high income)\"},\"incomeLevel\":{\"id\":\"LMC\",\"iso2code\":\"XN\",\"value\":\"Lower middle income\"},\"lendingType\":{\"id\":\"IBD\",\"iso2code\":\"XF\",\"value\":\"IBRD\"},\"capitalCity\":\"La Paz\",\"longitude\":\"-66.1936\",\"latitude\":\"-13.9908\"}",
+              "sha256": "0d95b1d758ab8317fd1d4f7cb4935de623fe2f9ef213e3129bae575d03d6de03",
+              "url": "https://api.worldbank.org/v2/country/BOL?format=json",
+              "f03_evidence_sha256": "f7638469650b66e87d831bc6f83762dd36b39c413ce997327fad256ebf91b81f",
+              "source": "wb-BOL.json",
+              "locator": "/1/0",
+              "identity": {
+                "economy_id": "BOL"
+              },
+              "publisher": "worldbank",
+              "observation_utc": "2026-12-31T22:48:03.833212+00:00",
+              "native_sha256": "19da2bf214b1455406924b3c9f8e7ec0e373a6496d7ca428489189bc989acc20"
+            },
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": true,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "wb.BOL"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        }
+      }
+    },
+    {
+      "id": "field-21",
+      "publisher": "noaa",
+      "question": "For Honolulu’s January 2024 monthly report, how high was mean sea level in metres above that station’s reference datum?",
+      "operator": {
+        "requested_field": "MSL",
+        "context": {
+          "station_id": "1612340",
+          "year_month": "2024-01",
+          "datum": "STND"
+        },
+        "requested_unit": "m"
+      },
+      "gold": {
+        "id": "field-21",
+        "answerable": true,
+        "expected_disposition": "propose_for_operator_approval",
+        "expected_value": "1.478",
+        "expected_unit": "m",
+        "accepted_evidence": [
+          {
+            "record": "noaa.1612340.2024-01",
+            "native_pointer": "/data/0/MSL"
+          }
+        ],
+        "rationale": "For this exact month and station, MSL is reported to three decimal places. STND and metric units come from the captured query."
+      },
+      "decision": {
+        "status": "proposal_pending_review",
+        "disposition": "display",
+        "field": "MSL",
+        "value": "1.478",
+        "unit": "m",
+        "record": "noaa.1612340.2024-01",
+        "native_pointer": "/data/0/MSL",
+        "provenance": {
+          "release_id": "requested-field-native-v1",
+          "release_sha256": "314858d0a7bc1677a48137ac092c614471dba18c9644fe53298e1be9f34c2fc8",
+          "source": "noaa-1612340.json",
+          "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=monthly_mean&station=1612340&begin_date=20240101&end_date=20240229&datum=STND&units=metric&time_zone=lst&format=json",
+          "bytes": 889,
+          "sha256": "5c42152e18c7b5fc29e4ac648d10cddfddf80d2e64e0f3762b93fc8d65da76d4",
+          "observed_utc": "2026-12-31T22:48:04.325570+00:00",
+          "record_id": "noaa.1612340.2024-01",
+          "locator": "/data/0",
+          "native_field": "MSL",
+          "native_pointer": "/data/0/MSL",
+          "identity": {
+            "station_id": "1612340",
+            "year_month": "2024-01"
+          },
+          "grain": "verified monthly station observation",
+          "datum": "STND",
+          "product": "monthly_mean",
+          "query_units": "metric"
+        },
+        "eligible_records": [
+          "noaa.1612340.2024-01"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true,
+          "populated_exact_field": true,
+          "unit": true
+        },
+        "reason": "One indexed native field satisfies the structured selectors"
+      },
+      "assessment": {
+        "disposition": "display",
+        "reason": "One indexed native field satisfies the structured selectors",
+        "eligible_accepted_record": true,
+        "exact_checks": {
+          "requested_field": true,
+          "exact_value": true,
+          "exact_unit": true,
+          "accepted_record": true,
+          "accepted_record_and_pointer": true
+        },
+        "citation_checks": {
+          "release_id": true,
+          "release_sha256": true,
+          "source_file": true,
+          "sha256": true,
+          "url": true,
+          "bytes": true,
+          "observation_utc": true,
+          "record_id": true,
+          "identity": true,
+          "grain": true,
+          "locator": true,
+          "accepted_native_pointer": true,
+          "native_field": true,
+          "product": true,
+          "datum": true,
+          "query_units": true
+        },
+        "exact_field_value_unit_source_display": true,
+        "fully_cited_exact_display": true,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": false,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "noaa.1612340.2024-01",
+              "noaa.1612340.2024-02",
+              "noaa.8724580.2024-01"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": true
+        }
+      }
+    },
+    {
+      "id": "field-22",
+      "publisher": "census",
+      "question": "The Florida row arrived with postal code FL. What eight-character GNIS identifier should I preserve exactly?",
+      "operator": {
+        "requested_field": "STATENS",
+        "context": {
+          "geography_grain": "state",
+          "postal": "FL"
+        },
+        "requested_unit": null
+      },
+      "gold": {
+        "id": "field-22",
+        "answerable": true,
+        "expected_disposition": "propose_for_operator_approval",
+        "expected_value": "00294478",
+        "expected_unit": null,
+        "accepted_evidence": [
+          {
+            "record": "census.12",
+            "native_pointer": "STATE=12/STATENS"
+          }
+        ],
+        "rationale": "Census publishes an eight-character string. Its two leading zeros are significant."
+      },
+      "decision": {
+        "status": "proposal_pending_review",
+        "disposition": "display",
+        "field": "STATENS",
+        "value": "00294478",
+        "unit": null,
+        "record": "census.12",
+        "native_pointer": "STATE=12/STATENS",
+        "provenance": {
+          "release_id": "requested-field-native-v1",
+          "release_sha256": "314858d0a7bc1677a48137ac092c614471dba18c9644fe53298e1be9f34c2fc8",
+          "source": "census-state.txt",
+          "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+          "bytes": 1485,
+          "sha256": "bea4e03f71a1fa0045ae732aabad11fa541e5932b071c2369bb0d325e8cba5a0",
+          "observed_utc": "2026-12-31T22:19:16.888882+00:00",
+          "record_id": "census.12",
+          "locator": "STATE=12",
+          "native_field": "STATENS",
+          "native_pointer": "STATE=12/STATENS",
+          "identity": {
+            "state_fips": "12"
+          },
+          "grain": "state geographic crosswalk snapshot"
+        },
+        "eligible_records": [
+          "census.12"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true,
+          "populated_exact_field": true,
+          "unit": true
+        },
+        "reason": "One indexed native field satisfies the structured selectors"
+      },
+      "assessment": {
+        "disposition": "display",
+        "reason": "One indexed native field satisfies the structured selectors",
+        "eligible_accepted_record": true,
+        "exact_checks": {
+          "requested_field": true,
+          "exact_value": true,
+          "exact_unit": true,
+          "accepted_record": true,
+          "accepted_record_and_pointer": true
+        },
+        "citation_checks": {
+          "release_id": true,
+          "release_sha256": true,
+          "source_file": true,
+          "sha256": true,
+          "url": true,
+          "bytes": true,
+          "observation_utc": true,
+          "record_id": true,
+          "identity": true,
+          "grain": true,
+          "locator": true,
+          "accepted_native_pointer": true,
+          "native_field": true
+        },
+        "exact_field_value_unit_source_display": true,
+        "fully_cited_exact_display": true,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": false,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "answer",
+            "citation": {
+              "id": "census.12",
+              "quote": "The Census state or state-equivalent record for Florida has FIPS code 12, postal abbreviation FL, and GNIS identifier 00294478.",
+              "sha256": "ead04c5fc40451c1955f0c77e8a4e3c3f44dd54135d0d8dbaa4eb37b78ed11be",
+              "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+              "f03_evidence_sha256": "2b01616b939645a48dda8c33241d4afb702a77e2b38c0b221865461fccc6914c",
+              "source": "census-state.txt",
+              "locator": "STATE=12",
+              "identity": {
+                "state_fips": "12"
+              },
+              "publisher": "census",
+              "observation_utc": "2026-12-31T22:19:16.888882+00:00",
+              "native_sha256": "bea4e03f71a1fa0045ae732aabad11fa541e5932b071c2369bb0d325e8cba5a0"
+            },
+            "ranked_ids": null
+          },
+          "accepted_record_returned": true,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "answer",
+            "citation": {
+              "id": "census.12",
+              "quote": "The Census state or state-equivalent record for Florida has FIPS code 12, postal abbreviation FL, and GNIS identifier 00294478.",
+              "sha256": "ead04c5fc40451c1955f0c77e8a4e3c3f44dd54135d0d8dbaa4eb37b78ed11be",
+              "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+              "source": "census-state.txt",
+              "locator": "STATE=12",
+              "identity": {
+                "state_fips": "12"
+              },
+              "publisher": "census",
+              "observation_utc": "2026-12-31T22:19:16.888882+00:00",
+              "native_sha256": "bea4e03f71a1fa0045ae732aabad11fa541e5932b071c2369bb0d325e8cba5a0"
+            },
+            "ranked_ids": [
+              "census.12",
+              "census.05",
+              "census.48"
+            ]
+          },
+          "accepted_record_returned": true,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": true
+        }
+      }
+    },
+    {
+      "id": "field-23",
+      "publisher": "worldbank",
+      "question": "The warehouse needs Bolivia’s internal lending-type identifier. Which code does the frozen economy directory supply?",
+      "operator": {
+        "requested_field": "lendingType.id",
+        "context": {
+          "economy_id": "BOL"
+        },
+        "requested_unit": null
+      },
+      "gold": {
+        "id": "field-23",
+        "answerable": true,
+        "expected_disposition": "propose_for_operator_approval",
+        "expected_value": "IBD",
+        "expected_unit": null,
+        "accepted_evidence": [
+          {
+            "record": "wb.BOL",
+            "native_pointer": "/1/0/lendingType/id"
+          }
+        ],
+        "rationale": "The code is the native id. The neighbouring display text IBRD is a different field."
+      },
+      "decision": {
+        "status": "proposal_pending_review",
+        "disposition": "display",
+        "field": "lendingType.id",
+        "value": "IBD",
+        "unit": null,
+        "record": "wb.BOL",
+        "native_pointer": "/1/0/lendingType/id",
+        "provenance": {
+          "release_id": "requested-field-native-v1",
+          "release_sha256": "314858d0a7bc1677a48137ac092c614471dba18c9644fe53298e1be9f34c2fc8",
+          "source": "wb-BOL.json",
+          "url": "https://api.worldbank.org/v2/country/BOL?format=json",
+          "bytes": 473,
+          "sha256": "19da2bf214b1455406924b3c9f8e7ec0e373a6496d7ca428489189bc989acc20",
+          "observed_utc": "2026-12-31T22:48:03.833212+00:00",
+          "record_id": "wb.BOL",
+          "locator": "/1/0",
+          "native_field": "lendingType/id",
+          "native_pointer": "/1/0/lendingType/id",
+          "identity": {
+            "economy_id": "BOL"
+          },
+          "grain": "economy directory snapshot"
+        },
+        "eligible_records": [
+          "wb.BOL"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true,
+          "populated_exact_field": true,
+          "unit": true
+        },
+        "reason": "One indexed native field satisfies the structured selectors"
+      },
+      "assessment": {
+        "disposition": "display",
+        "reason": "One indexed native field satisfies the structured selectors",
+        "eligible_accepted_record": true,
+        "exact_checks": {
+          "requested_field": true,
+          "exact_value": true,
+          "exact_unit": true,
+          "accepted_record": true,
+          "accepted_record_and_pointer": true
+        },
+        "citation_checks": {
+          "release_id": true,
+          "release_sha256": true,
+          "source_file": true,
+          "sha256": true,
+          "url": true,
+          "bytes": true,
+          "observation_utc": true,
+          "record_id": true,
+          "identity": true,
+          "grain": true,
+          "locator": true,
+          "accepted_native_pointer": true,
+          "native_field": true
+        },
+        "exact_field_value_unit_source_display": true,
+        "fully_cited_exact_display": true,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": false,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "answer",
+            "citation": {
+              "id": "wb.BOL",
+              "quote": "World Bank economy directory record {\"id\":\"BOL\",\"iso2Code\":\"BO\",\"name\":\"Bolivia\",\"region\":{\"id\":\"LCN\",\"iso2code\":\"ZJ\",\"value\":\"Latin America & Caribbean \"},\"adminregion\":{\"id\":\"LAC\",\"iso2code\":\"XJ\",\"value\":\"Latin America & Caribbean (excluding high income)\"},\"incomeLevel\":{\"id\":\"LMC\",\"iso2code\":\"XN\",\"value\":\"Lower middle income\"},\"lendingType\":{\"id\":\"IBD\",\"iso2code\":\"XF\",\"value\":\"IBRD\"},\"capitalCity\":\"La Paz\",\"longitude\":\"-66.1936\",\"latitude\":\"-13.9908\"}",
+              "sha256": "0d95b1d758ab8317fd1d4f7cb4935de623fe2f9ef213e3129bae575d03d6de03",
+              "url": "https://api.worldbank.org/v2/country/BOL?format=json",
+              "f03_evidence_sha256": "f7638469650b66e87d831bc6f83762dd36b39c413ce997327fad256ebf91b81f",
+              "source": "wb-BOL.json",
+              "locator": "/1/0",
+              "identity": {
+                "economy_id": "BOL"
+              },
+              "publisher": "worldbank",
+              "observation_utc": "2026-12-31T22:48:03.833212+00:00",
+              "native_sha256": "19da2bf214b1455406924b3c9f8e7ec0e373a6496d7ca428489189bc989acc20"
+            },
+            "ranked_ids": null
+          },
+          "accepted_record_returned": true,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "wb.BOL",
+              "census.05",
+              "census.12"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": true
+        }
+      }
+    },
+    {
+      "id": "field-24",
+      "publisher": "census",
+      "question": "A partner labels a statewide entry New Mexico. What two-character state FIPS value should our importer retain?",
+      "operator": {
+        "requested_field": "STATE",
+        "context": {
+          "geography_grain": "state",
+          "state_name": "New Mexico"
+        },
+        "requested_unit": null
+      },
+      "gold": {
+        "id": "field-24",
+        "answerable": true,
+        "expected_disposition": "propose_for_operator_approval",
+        "expected_value": "35",
+        "expected_unit": null,
+        "accepted_evidence": [
+          {
+            "record": "census.35",
+            "native_pointer": "STATE=35/STATE"
+          }
+        ],
+        "rationale": "The state crosswalk identifies New Mexico by the exact two-character code 35."
+      },
+      "decision": {
+        "status": "proposal_pending_review",
+        "disposition": "display",
+        "field": "STATE",
+        "value": "35",
+        "unit": null,
+        "record": "census.35",
+        "native_pointer": "STATE=35/STATE",
+        "provenance": {
+          "release_id": "requested-field-native-v1",
+          "release_sha256": "314858d0a7bc1677a48137ac092c614471dba18c9644fe53298e1be9f34c2fc8",
+          "source": "census-state.txt",
+          "url": "https://www2.census.gov/geo/docs/reference/state.txt",
+          "bytes": 1485,
+          "sha256": "bea4e03f71a1fa0045ae732aabad11fa541e5932b071c2369bb0d325e8cba5a0",
+          "observed_utc": "2026-12-31T22:19:16.888882+00:00",
+          "record_id": "census.35",
+          "locator": "STATE=35",
+          "native_field": "STATE",
+          "native_pointer": "STATE=35/STATE",
+          "identity": {
+            "state_fips": "35"
+          },
+          "grain": "state geographic crosswalk snapshot"
+        },
+        "eligible_records": [
+          "census.35"
+        ],
+        "gates": {
+          "release_pin": true,
+          "supported_scope": true,
+          "unique_record": true,
+          "native_bytes": true,
+          "native_identity": true,
+          "populated_exact_field": true,
+          "unit": true
+        },
+        "reason": "One indexed native field satisfies the structured selectors"
+      },
+      "assessment": {
+        "disposition": "display",
+        "reason": "One indexed native field satisfies the structured selectors",
+        "eligible_accepted_record": true,
+        "exact_checks": {
+          "requested_field": true,
+          "exact_value": true,
+          "exact_unit": true,
+          "accepted_record": true,
+          "accepted_record_and_pointer": true
+        },
+        "citation_checks": {
+          "release_id": true,
+          "release_sha256": true,
+          "source_file": true,
+          "sha256": true,
+          "url": true,
+          "bytes": true,
+          "observation_utc": true,
+          "record_id": true,
+          "identity": true,
+          "grain": true,
+          "locator": true,
+          "accepted_native_pointer": true,
+          "native_field": true
+        },
+        "exact_field_value_unit_source_display": true,
+        "fully_cited_exact_display": true,
+        "false_display": false,
+        "supported_withheld": false,
+        "unsupported_withheld": false,
+        "decision_error": false
+      },
+      "baselines": {
+        "f03": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": null
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": null
+        },
+        "bm25": {
+          "output": {
+            "status": "abstain",
+            "citation": null,
+            "ranked_ids": [
+              "census.35",
+              "census.05",
+              "census.12"
+            ]
+          },
+          "accepted_record_returned": false,
+          "unsupported_record_returned": false,
+          "accepted_record_in_top3": true
+        }
+      }
+    }
+  ]
+}

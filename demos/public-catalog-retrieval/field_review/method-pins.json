@@ -1,0 +1,12 @@
+{
+  "frozen/SHA256SUMS": "441d167a60ea63277d6ee412ca53f843b38771bd7d510f82d7f04d40bc84df18",
+  "engine.py": "939c13b866468923e96a9becdef43256105b2a740ac9b0048552d1fd6371e46e",
+  "baselines.mjs": "eef004ee954cc2dc55694fbcf61588330066d1cb9fcd12fee33c41d66552225c",
+  "score.py": "c0084ebb5d952a811073b10c7634e9788960fd16359e3055e819060dbba1fbb1",
+  "test_engine.py": "0ba5d81ef79e86036bca291d4cc7c4b4998e5a3701cbb7cec836e3fd7e86c19e",
+  "test_score.py": "40b080b1140af9c0c8d8b4a3731faa0458814fdc2207d620f2fe1405a96a7d68",
+  "baselines.test.mjs": "a33fd3d84a3763bf4a56a175ec9fe7ae538ba1ba80171596a32becc113fd6d87",
+  "../retrieval.mjs": "6c4778cb73dcf1d7391588d80db9c3bdf67f6eb34edaf77e933c31ba1550769a",
+  "../calibration.json": "ac35032cc24a3d08b7874a092c8bbf6e557fd32c4fe86849c1c1776891208233",
+  "../scorecard.json": "35a4b7708b9f4d462c1da79a18ac1bc89a95f6da61b3a103de70c6835b15ec0c"
+}

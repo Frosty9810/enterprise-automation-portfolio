@@ -1,0 +1,86 @@
+{
+  "project": "demos/coverage-audit",
+  "source_population": "37 existing capability rows in the repository register; four named register input files and the register itself are fingerprinted here. The validator also resolves the artifacts and receipts named by each row.",
+  "classification": "repository evidence; synthetic-only fault-injection evaluation",
+  "real_external_dataset_count": 0,
+  "attribution": "Frosty9810/enterprise-automation-portfolio contributors; author attribution on individual files remains as recorded in Git.",
+  "license_scope": "Existing repository artifacts referenced in place. No third-party dataset imported and no external reuse license inferred.",
+  "source_revision": "ed623238eab6e5151574638b1eceee88d624f8c5",
+  "register_baseline": {
+    "pr": 70,
+    "revision": "b5b98e4781aaf60313555a087c8152f27c54806f"
+  },
+  "historic_pending_revisions": [
+    {
+      "pr": 69,
+      "revision": "af73c4812e99e1e0e5de021c859e10f4850d5cab",
+      "scope": "Review harness and unreviewed templates, not completed reviews."
+    },
+    {
+      "pr": 71,
+      "revision": "474f25255e31f82fc4c4ec5593dc546cb1f932cc",
+      "scope": "GraphQL variables contract and HTTP regression tests."
+    },
+    {
+      "pr": 72,
+      "revision": "44504dd4cb4008a148371679890e08e489dfcb2f",
+      "scope": "Standalone stack examples; fixture, browser and live provider verification remain separate."
+    }
+  ],
+  "selection": "All 37 rows of this register. No sampling. The 73-entry catalog is a separate inventory.",
+  "query": "Read the named paths on the exact source revision. Compare Git blob IDs and compute SHA-256 over the checked-out Git bytes.",
+  "github_identity_verified_utc": "2027-01-01T15:12:20Z",
+  "retrieval_budget": {
+    "scope": "offline validation and CI",
+    "max_requests": 0,
+    "max_bytes_over_network": 0,
+    "min_interval_seconds": 0
+  },
+  "refresh": "Explicit maintenance after a reviewed source revision changes. Rebind the files locally and rerun the suite. No automatic refresh.",
+  "stale_after_days": 90,
+  "invalidate_on": "Any changed source bytes or evidence link requires review immediately.",
+  "sources": [
+    {
+      "path": "demos/coverage-audit/register.json",
+      "url": "https://github.com/Frosty9810/enterprise-automation-portfolio/blob/ed623238eab6e5151574638b1eceee88d624f8c5/demos/coverage-audit/register.json",
+      "bytes": 17693,
+      "sha256": "3dca23d5c6e9ead568f57efda593741869792b9e6c82506385ee58a484267d67",
+      "git_blob": "244399e44233fdc5b6426ad789a1fc5797b4f122"
+    },
+    {
+      "path": "demo-lab/capabilities.json",
+      "url": "https://github.com/Frosty9810/enterprise-automation-portfolio/blob/ed623238eab6e5151574638b1eceee88d624f8c5/demo-lab/capabilities.json",
+      "bytes": 12022,
+      "sha256": "9c06645ab19075b3133134da4fbb0763e7a42cebef0d4316c28d4258736c5782",
+      "git_blob": "55ca570382cb9832cc5306c035933ad0fe567f3a"
+    },
+    {
+      "path": "demo-lab/project-inventory.mjs",
+      "url": "https://github.com/Frosty9810/enterprise-automation-portfolio/blob/ed623238eab6e5151574638b1eceee88d624f8c5/demo-lab/project-inventory.mjs",
+      "bytes": 6114,
+      "sha256": "7c0a5128178fdd04262ac23c4b7c38a51f95027538af3fdde0131babc78ad1d3",
+      "git_blob": "32569a147659a212387b91a2aeb5f99388534932"
+    },
+    {
+      "path": "demo-lab/catalog.mjs",
+      "url": "https://github.com/Frosty9810/enterprise-automation-portfolio/blob/ed623238eab6e5151574638b1eceee88d624f8c5/demo-lab/catalog.mjs",
+      "bytes": 489,
+      "sha256": "a55429af1c30f797f543d0f0e162bd27f41010321892cf57d4fae694fea892ef",
+      "git_blob": "75d92f5d2107cb5a09cba14b346f5d7695b18a76"
+    },
+    {
+      "path": "showcase/catalog.json",
+      "url": "https://github.com/Frosty9810/enterprise-automation-portfolio/blob/ed623238eab6e5151574638b1eceee88d624f8c5/showcase/catalog.json",
+      "bytes": 8213,
+      "sha256": "a74f45ccd0bb8af21606675193ad7a23d4a03d5e28f97f5cc653f5f582c65385",
+      "git_blob": "104064227c4b935cf1502a35e63dda5ce1fd61e7"
+    }
+  ],
+  "synthetic_only_allowlist": [
+    {
+      "scope": "demos/coverage-audit/register.test.mjs and independent register fault injections",
+      "reason": "Synthetic invalid register entries, mutated local receipts and temporary file states exercise rejection logic. Accurate rejection labels require controlled faults. An agency or geophysical dataset cannot establish whether an internal artifact justifies a portfolio maturity claim.",
+      "closest_real_source": "The unchanged register and its source-bound repository artifacts are the ordinary positive control."
+    }
+  ]
+}

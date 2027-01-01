@@ -17,7 +17,7 @@ const gh = 'https://github.com/Frosty9810/enterprise-automation-portfolio';
 const encodePath = path => path.split('/').map(part => encodeURIComponent(part)
   .replaceAll('(', '%28').replaceAll(')', '%29')).join('/');
 const shellArg = path => "'" + path.replaceAll("'", "'\\''") + "'";
-const revision = x => typeof x === 'string' && /^[0-9a-f]{40}$/u.test(x);
+const revision = x => typeof x === 'string' && /^[0-9a-f]{40}$/u.test(x) && x !== '0'.repeat(40);
 const words = x => typeof x === 'string' && x.trim().length > 0 && !/[\r\n]/u.test(x);
 const json = file => JSON.parse(readFileSync(file, 'utf8'));
 const sha256 = file => createHash('sha256').update(readFileSync(file)).digest('hex');
@@ -171,10 +171,14 @@ export function validate(register, repoRoot = root) {
       }
       if (Object.hasOwn(row, 'pending')) {
         require(Array.isArray(row.pending) && row.pending.length, 'Expected pending links');
+        const seenLinks = new Set();
         for (const link of row.pending) {
           fields(link, ['pr', 'path']);
           require(prs.has(link.pr), 'Unknown pending PR');
           checkPath(link.path);
+          const key = JSON.stringify([link.pr, link.path]);
+          require(!seenLinks.has(key), 'Duplicate pending evidence');
+          seenLinks.add(key);
         }
       }
     } catch (error) {

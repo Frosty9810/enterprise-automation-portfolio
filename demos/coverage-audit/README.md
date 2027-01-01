@@ -2,6 +2,8 @@
 
 # Evidence coverage and verification
 
+Every revision must be a 40-character lowercase Git object ID distinct from the all-zero sentinel. The offline check validates its shape. Verify the actual commit and its association with the PR in Git or GitHub before relying on it. Within each capability, each pending PR and path pair may appear once. A path can appear on different PRs and a PR can supply multiple paths. Project ownership and customer outcomes require separate source-backed review.
+
 This register inventories public, synthetic portfolio evidence across eight stack areas. It starts from the capability map and catalog on PR #70. Its unit is a bounded capability, so a SQLite export and a Power BI Desktop import have separate rows.
 
 ## Run

@@ -9,6 +9,29 @@ import { areas, loadRegister, root, states, validate } from './register.mjs';
 
 const find = (register, id) => register.capabilities.find(row => row.id === id);
 
+test('the all-zero Git object ID cannot identify a baseline', () => {
+  const register = loadRegister();
+  register.baseline.revision = '0'.repeat(40);
+  assert.throws(() => validate(register), /Invalid register baseline/u);
+});
+
+test('the all-zero Git object ID cannot identify a pending revision', () => {
+  const register = loadRegister();
+  register.pendingPrs[0].revision = '0'.repeat(40);
+  assert.throws(() => validate(register), /Invalid or duplicate pending PR/u);
+});
+
+test('pending evidence distinguishes PR and path, and rejects repeated pairs within one capability', () => {
+  const register = loadRegister();
+  const row = find(register, 'fastapi');
+  const first = row.pending[0];
+  const otherPr = register.pendingPrs.find(candidate => candidate.pr !== first.pr).pr;
+  row.pending = [first, { pr: first.pr, path: 'other/example.md' }, { pr: otherPr, path: first.path }];
+  assert.doesNotThrow(() => validate(register));
+  row.pending.push({ pr: first.pr, path: first.path });
+  assert.throws(() => validate(register), /Duplicate pending evidence/u);
+});
+
 test('the checked-in register resolves the local evidence and covers each area and maturity', () => {
   const register = loadRegister();
   const checks = validate(register);
@@ -50,9 +73,32 @@ test('rejects promotion from design, source and pending PRs without matching loc
   const pending = find(register, 'fastapi');
   pending.state = 'local-runnable';
   assert.throws(() => validate(register), /Artifact requirement contradicts maturity/u);
-  pending.artifacts = [pending.pending[0].path];
-  assert.throws(() => validate(register), /Missing repository file|Executable check requirement/u);
 });
+
+for (const [label, createReadme, error] of [
+  ['missing', false, /Missing repository file/u],
+  ['README-only', true, /Documentation cannot support implementation maturity/u],
+]) {
+  test(`rejects a local-runnable promotion backed by ${label} evidence`, t => {
+    const repo = mkdtempSync(join(tmpdir(), 'coverage-promotion-'));
+    t.after(() => rmSync(repo, { recursive: true, force: true }));
+    const register = loadRegister();
+    const pending = find(register, 'fastapi');
+    register.capabilities = [pending];
+    for (const path of register.sources) {
+      mkdirSync(dirname(join(repo, path)), { recursive: true });
+      copyFileSync(join(root, path), join(repo, path));
+    }
+    const path = 'example/README.md';
+    if (createReadme) {
+      mkdirSync(dirname(join(repo, path)), { recursive: true });
+      writeFileSync(join(repo, path), '# Synthetic-only documentation fixture\n');
+    }
+    pending.state = 'local-runnable';
+    pending.artifacts = [path];
+    assert.throws(() => validate(register, repo), error);
+  });
+}
 
 test('rejects unsupported live and simulator claims', () => {
   const register = loadRegister();

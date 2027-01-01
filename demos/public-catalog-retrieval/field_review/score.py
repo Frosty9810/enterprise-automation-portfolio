@@ -11,6 +11,7 @@ fully cited exact answers directly from the published case assessments.
 
 import argparse
 import json
+import subprocess
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
@@ -42,6 +43,8 @@ def unique_cases(rows):
 
 
 def verify_inputs(folder, *, include_labels):
+    if digest(folder / "SHA256SUMS") != read(HERE / "method-pins.json")["frozen/SHA256SUMS"]:
+        raise ValueError("Unrecognized frozen input manifest")
     manifest = {}
     for line in (folder / "SHA256SUMS").read_text(encoding="ascii").splitlines():
         expected, name = line.split("  ", 1)
@@ -177,10 +180,47 @@ def judge_case(req, gold, decision, records, release, release_hash):
     }
 
 
-def judge_baseline(req, gold, baseline):
+def canonical_passages(folder):
+    # Reuse the frozen adapter's native-file, locator and identity checks and
+    # exact card serialization. Neither requests nor saved retrievals enter it.
+    program = (
+        "import { buildPassages } from './baselines.mjs';"
+        "console.log(JSON.stringify(buildPassages(process.argv[1]).passages));"
+    )
+    data = subprocess.check_output(
+        ["node", "--input-type=module", "-e", program, str(folder.resolve())], cwd=HERE
+    )
+    return unique_cases(json.loads(data))
+
+
+def verify_baseline_citation(method, citation, passages, case_id):
+    record = citation.get("id") if isinstance(citation, dict) else None
+    passage = passages.get(record) if isinstance(record, str) else None
+    if passage is None:
+        raise ValueError(f"Unknown citation record for {case_id}/{method}")
+    quote = passage["text"]
+    expected = {
+        "id": record,
+        "quote": quote,
+        "sha256": passage["sha256"],
+        "url": passage["url"],
+        **passage["provenance"],
+    }
+    if method == "f03":
+        expected["f03_evidence_sha256"] = sha256(
+            json.dumps(quote, ensure_ascii=False).encode()
+        ).hexdigest()
+    if citation != expected:
+        raise ValueError(f"Citation differs from indexed native evidence for {case_id}/{method}")
+    return record
+
+
+def judge_baseline(req, gold, baseline, passages):
     if baseline["publisher"] != req["publisher"] or baseline["question"] != req["question"]:
         raise ValueError(f"Baseline question or publisher differs for {req['id']}")
     accepted = {row["record"] for row in gold["accepted_evidence"]}
+    if set(baseline["methods"]) != {"bm25", "f03"}:
+        raise ValueError(f"Missing or unknown baseline method for {req['id']}")
     results = {}
     for name, original in baseline["methods"].items():
         status = original["status"]
@@ -189,8 +229,22 @@ def judge_baseline(req, gold, baseline):
         citation = original["citation"]
         if (citation is not None) != (status == "answer"):
             raise ValueError(f"Retrieval citation/status disagree for {name}")
-        returned_record = citation["id"] if citation else None
+        returned_record = (
+            verify_baseline_citation(name, citation, passages, req["id"])
+            if citation is not None
+            else None
+        )
         ranked = original["ranked_ids"]
+        if name == "f03" and ranked is not None:
+            raise ValueError(f"Unexpected F03 ranked records for {req['id']}")
+        if name == "bm25" and (
+            not isinstance(ranked, list)
+            or len(ranked) > 3
+            or not all(isinstance(item, str) and item in passages for item in ranked)
+            or len(set(ranked)) != len(ranked)
+            or (returned_record is not None and ranked[:1] != [returned_record])
+        ):
+            raise ValueError(f"Invalid BM25 ranked records for {req['id']}")
         results[name] = {
             "output": original,
             "accepted_record_returned": returned_record in accepted,
@@ -287,6 +341,7 @@ def score(args):
             or baseline_rows.keys() != requests.keys()
         ):
             raise ValueError("Baseline release or case IDs differ")
+        passages = canonical_passages(args.frozen)
     cases = []
     for case_id, req in requests.items():
         out = outputs[case_id]
@@ -303,7 +358,7 @@ def score(args):
             "assessment": judge_case(req, gold, out["decision"], records, release, release_hash),
         }
         if baseline_rows is not None:
-            row["baselines"] = judge_baseline(req, gold, baseline_rows[case_id])
+            row["baselines"] = judge_baseline(req, gold, baseline_rows[case_id], passages)
         cases.append(row)
     return {
         "release_id": release["release_id"],

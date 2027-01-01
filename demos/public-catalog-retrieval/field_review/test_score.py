@@ -1,4 +1,4 @@
-"""Synthetic regression cases for the scorer.
+"""Regression cases for the scorer using synthetic examples and the saved first run.
 
 An eligible record can still lack the requested fact. Use the published
 first-run report to count unsupported requests with an eligible record and
@@ -12,9 +12,14 @@ how many of those the scorer credited as withheld.
 """
 
 import copy
+import json
+import tempfile
 import unittest
+from hashlib import sha256
+from pathlib import Path
+from types import SimpleNamespace
 
-from score import counts, judge_baseline, judge_case, unique_cases
+from score import HERE, canonical_passages, counts, judge_baseline, judge_case, score, unique_cases
 
 
 class ScoreTests(unittest.TestCase):
@@ -199,24 +204,124 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(aggregate["decision_errors"], 1)
 
     def test_baseline_ranking_remains_distinct_from_returned_citation(self):
+        passages = {
+            record: {
+                "text": record,
+                "sha256": sha256(record.encode()).hexdigest(),
+                "url": "fixture-url",
+                "provenance": {},
+            }
+            for record in ("other", "sample")
+        }
+        citation = {
+            "id": "other",
+            "quote": "other",
+            "sha256": passages["other"]["sha256"],
+            "url": "fixture-url",
+            "f03_evidence_sha256": sha256(b'"other"').hexdigest(),
+        }
         methods = {
             "bm25": {"status": "abstain", "citation": None, "ranked_ids": ["other", "sample"]},
-            "f03": {"status": "answer", "citation": {"id": "other"}, "ranked_ids": None},
+            "f03": {"status": "answer", "citation": citation, "ranked_ids": None},
         }
         baseline = {**self.request, "methods": methods}
-        result = judge_baseline(self.request, self.gold, baseline)
+        result = judge_baseline(self.request, self.gold, baseline, passages)
         self.assertTrue(result["bm25"]["accepted_record_in_top3"])
         self.assertFalse(result["bm25"]["accepted_record_returned"])
         self.assertFalse(result["f03"]["accepted_record_returned"])
         self.assertIsNone(result["f03"]["accepted_record_in_top3"])
         unsupported = {"answerable": False, "accepted_evidence": []}
-        result = judge_baseline(self.request, unsupported, baseline)
+        result = judge_baseline(self.request, unsupported, baseline, passages)
         self.assertTrue(result["f03"]["unsupported_record_returned"])
         self.assertFalse(result["bm25"]["unsupported_record_returned"])
 
     def test_duplicate_case_ids_rejected(self):
         with self.assertRaises(ValueError):
             unique_cases([self.request, self.request])
+
+
+class SavedBaselineTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.frozen = HERE / "frozen"
+        cls.passages = canonical_passages(cls.frozen)
+        cls.report = json.loads((HERE / "first-results.json").read_bytes())
+        cls.cases = [
+            {
+                "id": row["id"],
+                "publisher": row["publisher"],
+                "question": row["question"],
+                "methods": {name: result["output"] for name, result in row["baselines"].items()},
+            }
+            for row in cls.report["cases"]
+        ]
+
+    def test_preserves_all_honest_methods_and_rejects_forged_citations(self):
+        for req, baseline in zip(self.report["cases"], self.cases, strict=True):
+            actual = judge_baseline(req, req["gold"], baseline, self.passages)
+            self.assertEqual(actual, req["baselines"])
+            for method, original in baseline["methods"].items():
+                if original["citation"] is None:
+                    continue
+                for key in original["citation"]:
+                    with self.subTest(case=req["id"], method=method, corrupt=key):
+                        altered = copy.deepcopy(baseline)
+                        citation = altered["methods"][method]["citation"]
+                        citation[key] = "wrong"
+                        if key == "quote":
+                            # Matching hashes supplied by the same file cannot authenticate a quote.
+                            citation["sha256"] = sha256(b"wrong").hexdigest()
+                            if method == "f03":
+                                citation["f03_evidence_sha256"] = sha256(b'"wrong"').hexdigest()
+                        with self.assertRaisesRegex(ValueError, "citation record|Citation differs"):
+                            judge_baseline(req, req["gold"], altered, self.passages)
+
+    def test_standalone_scoring_rejects_a_forged_url_and_matching_saved_lookup(self):
+        cases = copy.deepcopy(self.cases)
+        cited = next(
+            row["methods"]["f03"]["citation"]
+            for row, gold in zip(cases, self.report["cases"], strict=True)
+            if gold["baselines"]["f03"]["accepted_record_returned"]
+        )
+        cited["url"] = "https://unrelated.invalid/wrong"
+        lookup = [
+            {"id": p["id"], "url": p["url"], **p["provenance"]} for p in self.passages.values()
+        ]
+        next(r for r in lookup if r["id"] == cited["id"])["url"] = cited["url"]
+        baseline = {"release_id": self.report["release_id"], "cases": cases, "records": lookup}
+        predictions = {
+            key: self.report[key]
+            for key in ("release_id", "engine_sha256", "release_sha256", "requests_sha256")
+        }
+        predictions["cases"] = [
+            {key: row[key] for key in ("id", "publisher", "decision")}
+            for row in self.report["cases"]
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            args = SimpleNamespace(
+                frozen=self.frozen,
+                baseline=Path(directory) / "baseline.json",
+                predictions=Path(directory) / "predictions.json",
+            )
+            args.baseline.write_text(json.dumps(baseline), encoding="utf-8")
+            args.predictions.write_text(json.dumps(predictions), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Citation differs"):
+                score(args)
+
+    def test_bm25_citation_must_match_the_first_indexed_candidate(self):
+        req, original = next(
+            (req, row)
+            for req, row in zip(self.report["cases"], self.cases, strict=True)
+            if row["methods"]["bm25"]["citation"]
+        )
+        cited = original["methods"]["bm25"]["citation"]["id"]
+        other = next(record for record in self.passages if record != cited)
+        for ranked in ([other, cited], [cited, cited], [cited, "unknown"], []):
+            with self.subTest(ranked=ranked):
+                altered = copy.deepcopy(original)
+                altered["methods"]["bm25"]["ranked_ids"] = ranked
+                with self.assertRaisesRegex(ValueError, "Invalid BM25 ranked records"):
+                    judge_baseline(req, req["gold"], altered, self.passages)
 
 
 if __name__ == "__main__":

@@ -358,7 +358,17 @@ def fetch(url=URL):
     return received
 
 
+def require_policy(manifest):
+    if not isinstance(manifest, dict):
+        raise ValueError("SOURCE.json provenance mismatch")
+    policy = [manifest.get("retrieval_budget"), manifest.get("stale_after_days")]
+    expected = [RETRIEVAL_BUDGET, STALE_AFTER_DAYS]
+    if json.dumps(policy, sort_keys=True, default=str) != json.dumps(expected, sort_keys=True):
+        raise ValueError("SOURCE.json provenance mismatch: expected the current refresh policy")
+
+
 def require_fresh(source, now):
+    require_policy(source)
     retrieved = datetime.fromisoformat(source["retrieved_at"])
     if retrieved.utcoffset() != timedelta(0) or now.utcoffset() != timedelta(0):
         raise ValueError("freshness requires UTC timestamps")
@@ -402,14 +412,11 @@ def refresh(directory, transport=None, *, url=URL, clock=utc_now):
     manifest_path = directory / "SOURCE.json"
     if manifest_path.exists():
         manifest = json.loads(manifest_path.read_bytes(), object_pairs_hook=unique_object)
-        if not isinstance(manifest, dict):
-            raise ValueError("SOURCE.json provenance mismatch")
-        if "retrieval_budget" in manifest or "stale_after_days" in manifest:
-            policy = [manifest.get("retrieval_budget"), manifest.get("stale_after_days")]
-            if json.dumps(policy, sort_keys=True) != json.dumps(
-                [RETRIEVAL_BUDGET, STALE_AFTER_DAYS], sort_keys=True
-            ):
-                raise ValueError("SOURCE.json provenance mismatch")
+        require_policy(manifest)
+        if manifest.get("url") != url:
+            raise ValueError("existing snapshot belongs to another USGS query")
+    elif (directory / "snapshot.geojson").exists():
+        raise ValueError("expected SOURCE.json alongside existing snapshot")
     reserve_attempt(url, clock())
     # Keep a separate destination lock during download and both replacements.
     # SQLite releases it on exit, including a killed refresher.

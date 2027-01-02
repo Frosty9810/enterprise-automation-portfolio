@@ -175,3 +175,30 @@ def test_slow_refresh_holds_destination_lock_after_interval(tmp_path):
         finally:
             release.set()
         assert pending.result()["sha256"] == p.sha(RAW)
+
+
+@pytest.mark.parametrize("window", ["january", "february"])
+def test_legacy_window_only_allows_historical_replay(tmp_path, monkeypatch, window):
+    import event_time
+
+    start, end, source_dir, url = event_time.WINDOWS[window]
+    (tmp_path / "snapshot.geojson").write_bytes((source_dir / "snapshot.geojson").read_bytes())
+    manifest = json.loads((source_dir / "SOURCE.json").read_bytes())
+    del manifest["retrieval_budget"], manifest["stale_after_days"]
+    (tmp_path / "SOURCE.json").write_text(json.dumps(manifest), encoding="utf-8")
+    monkeypatch.setitem(event_time.WINDOWS, window, (start, end, tmp_path, url))
+    monkeypatch.setattr(p, "fetch", lambda *_: pytest.fail("legacy manifest triggered a request"))
+    assert event_time.backfill(window)["source"] == manifest
+    with pytest.raises(ValueError, match="expected the current refresh policy"):
+        event_time.refresh_window(window)
+    monkeypatch.setattr(sys, "argv", ["event_time.py", "check-freshness", window])
+    with pytest.raises(SystemExit) as rejected:
+        event_time.main()
+    assert rejected.value.code == 1
+
+
+def test_wrong_window_rejected_before_transport(tmp_path):
+    for name in ("snapshot.geojson", "SOURCE.json"):
+        (tmp_path / name).write_bytes((p.ROOT / "february" / name).read_bytes())
+    with pytest.raises(ValueError, match="another USGS query"):
+        p.refresh(tmp_path, lambda: pytest.fail("wrong window reached transport"))

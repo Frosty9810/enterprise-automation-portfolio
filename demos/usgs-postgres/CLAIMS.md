@@ -57,6 +57,6 @@ The [February response and manifest](february/SOURCE.json) identify the USGS Ear
 | The live transport makes a single request, refuses declared oversize bodies before reading and reads no more than 1,000,000 bytes with unknown length. | `test_download_byte_ceiling` |
 | Simultaneous and failed refreshes consume a persistent, per-user/per-query minute interval across output directories. A second writer cannot overlap publication to the same directory. | `test_budget_follows_query_across_destinations`, `test_slow_refresh_holds_destination_lock_after_interval`, `test_simultaneous_refreshes_make_one_request`, `test_failed_attempt_consumes_budget_until_inclusive_interval` |
 | A capture is fresh before the 90-day boundary. The refresh refuses stale and future-dated captures and preserves the prior pair. | `test_freshness_boundary_preserves_previous_pair` |
-| A modified manifest budget fails before transport. | `test_modified_manifest_budget_refused_before_request` |
+| An existing manifest with an altered or missing policy fails before transport or current-data use. Legacy archives still replay for both months. | `test_modified_manifest_budget_refused_before_request`, `test_legacy_window_only_allows_historical_replay` |
 
 Revert the policy commit to roll back. The frozen GeoJSON bytes are unchanged.

@@ -15,6 +15,7 @@ def test_default_registry_verification_has_no_network(monkeypatch):
 
 
 def test_refresh_projects_only_allowed_fields_and_records_upstream_hash(monkeypatch, tmp_path):
+    monkeypatch.setattr(source, "STATE_DIR", tmp_path / "refresh-state")
     agencies, _ = source.load_registry(source.ROOT / "data")
     rows = [{"discard": "fixture", **agencies[code]} for code in reversed(source.CODES)]
     rows.append({"toptier_code": "000", "discard": "unselected fixture"})
@@ -32,6 +33,7 @@ def test_refresh_projects_only_allowed_fields_and_records_upstream_hash(monkeypa
 
 
 def test_invalid_refresh_preserves_both_files(monkeypatch, tmp_path):
+    monkeypatch.setattr(source, "STATE_DIR", tmp_path / "refresh-state")
     directory = source.ROOT / "data"
     before = {
         name: (directory / name).read_bytes()

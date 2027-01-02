@@ -5,6 +5,7 @@ on:
     paths:
       - 'demos/mongodb/**'
       - 'demos/agency-onboarding/source.py'
+      - 'demos/agency-onboarding/tests/test_refresh_budget.py'
       - 'demos/agency-onboarding/data/**'
       - '.github/workflows/validate-mongodb.yml'
   push:
@@ -12,6 +13,7 @@ on:
     paths:
       - 'demos/mongodb/**'
       - 'demos/agency-onboarding/source.py'
+      - 'demos/agency-onboarding/tests/test_refresh_budget.py'
       - 'demos/agency-onboarding/data/**'
       - '.github/workflows/validate-mongodb.yml'
 
@@ -37,6 +39,9 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
+      - name: Exercise Treasury refresh limits without the provider
+        working-directory: demos/agency-onboarding
+        run: python -m unittest discover -s tests -p test_refresh_budget.py -v
       - run: python -m pip install -r demos/mongodb/requirements.txt
       - run: python -m unittest discover -s demos/mongodb -p test_ledger.py -v
       - name: Reconcile the frozen Treasury agency directory
@@ -50,6 +55,9 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
+      - name: Exercise Treasury refresh limits without the provider
+        working-directory: demos/agency-onboarding
+        run: python -m unittest discover -s tests -p test_refresh_budget.py -v
       - run: python -m pip install -r demos/mongodb/requirements.txt
       - name: Verify MongoDB and run both acceptance suites on loopback
         shell: python

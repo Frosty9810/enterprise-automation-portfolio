@@ -41,3 +41,96 @@ jobs:
       - run: python -m unittest discover -s demos/mongodb -p test_ledger.py -v
       - name: Reconcile the frozen Treasury agency directory
         run: python -m unittest discover -s demos/mongodb -p test_treasury_directory.py -v
+
+  mongodb-windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.14"
+      - run: python -m pip install -r demos/mongodb/requirements.txt
+      - name: Verify MongoDB and run both acceptance suites on loopback
+        shell: python
+        run: |
+          import hashlib
+          import os
+          import re
+          import subprocess
+          import sys
+          import tempfile
+          import time
+          import zipfile
+          from pathlib import Path
+
+          from pymongo import MongoClient
+          from pymongo.errors import AutoReconnect, ServerSelectionTimeoutError
+
+          url = "https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-8.0.20.zip"
+          expected_hash = "7a98d3eb25f280d562d863f239f8956104bfa25a2391a61691cf8686830fc9de"
+          uri = "mongodb://127.0.0.1:27017/?directConnection=true"
+          with tempfile.TemporaryDirectory(dir=os.environ["RUNNER_TEMP"]) as temp:
+              root = Path(temp)
+              archive = root / "server.zip"
+              subprocess.run(["curl.exe", "--fail", "--silent", "--show-error", "--location",
+                              "--max-time", "420", "--max-filesize", "797962326",
+                              "--output", str(archive), url], check=True)
+              with archive.open("rb") as downloaded:
+                  if hashlib.file_digest(downloaded, "sha256").hexdigest() != expected_hash:
+                      raise RuntimeError("MongoDB archive checksum mismatch")
+              with zipfile.ZipFile(archive) as bundle:
+                  bundle.extractall(root)
+              executable, = root.glob("*/bin/mongod.exe")
+              dbpath = root / "db"
+              dbpath.mkdir()
+              log = root / "mongod.log"
+              with MongoClient(uri, serverSelectionTimeoutMS=500) as client:
+                  try:
+                      client.admin.command("ping")
+                  except ServerSelectionTimeoutError:
+                      pass
+                  else:
+                      raise RuntimeError("The MongoDB port already has a server")
+                  server = subprocess.Popen([str(executable), "--bind_ip", "127.0.0.1",
+                                             "--port", "27017", "--dbpath", str(dbpath),
+                                             "--logpath", str(log)])
+                  try:
+                      deadline = time.monotonic() + 60
+                      while time.monotonic() < deadline:
+                          if server.poll() is not None:
+                              raise RuntimeError(f"mongod exited with status {server.returncode}")
+                          try:
+                              client.admin.command("ping")
+                              break
+                          except ServerSelectionTimeoutError:
+                              time.sleep(0.5)
+                      else:
+                          raise TimeoutError("MongoDB did not become ready within 60 seconds")
+                      if client.admin.command("buildInfo")["version"] != "8.0.20":
+                          raise RuntimeError("Unexpected MongoDB server version")
+                      for suite, expected in [("test_ledger.py", 8), ("test_treasury_directory.py", 6)]:
+                          result = subprocess.run(
+                              [sys.executable, "-m", "unittest", "discover", "-s", "demos/mongodb",
+                               "-p", suite, "-v"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              text=True, timeout=180)
+                          print(result.stdout, flush=True)
+                          result.check_returncode()
+                          if (not re.search(rf"^Ran {expected} tests in ", result.stdout, re.MULTILINE)
+                                  or result.stdout.strip().splitlines()[-1] != "OK"):
+                              raise RuntimeError(f"{suite} expected {expected} passed with zero skips")
+                  finally:
+                      if server.poll() is None:
+                          try:
+                              try:
+                                  client.admin.command("shutdown", force=True)
+                              except AutoReconnect:
+                                  pass
+                          finally:
+                              try:
+                                  server.wait(timeout=15)
+                              except subprocess.TimeoutExpired:
+                                  server.kill()
+                                  server.wait(timeout=10)
+                      if server.returncode and log.exists():
+                          print(log.read_text(encoding="utf-8", errors="replace")[-4000:])

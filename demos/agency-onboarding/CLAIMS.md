@@ -13,3 +13,13 @@ The committed projection of five federal agencies was retrieved from the USAspen
 | A held case causes zero outbox rows and CRM receipts in the smoke. | Separate held scenario and direct SQL verification in the same smoke command |
 
 GitHub Actions runs PostgreSQL tests on Ubuntu and Windows and runs native n8n on Ubuntu. Agency identities are fetched public reference data. Booking labels, local review decisions and the fault trigger are test scenarios. The local database is the only handoff destination.
+
+## Refresh policy
+
+| Claim | Evidence |
+| --- | --- |
+| A Treasury refresh sends one direct request. Excessive Content-Length fails before the body is read. Unframed responses consume at most the stated bytes. | `test_redirect_consumes_only_one_loopback_request`, `test_exact_declared_byte_budget`, `test_over_budget_declared_length_skips_body`, `test_unframed_overflow_reads_at_most_budget` |
+| Concurrent attempts are refused. Failed attempts share a 60-second cooldown across destination directories for the same OS account. | `test_overlapping_attempt_is_refused_before_fetch`, `test_failed_attempt_counts_across_directories_at_interval_boundary` |
+| The current-data check rejects future timestamps and snapshots at or beyond 90 days. Historical replay still verifies the frozen bytes. Altered limits and a destination belonging to another source are rejected before opening the network. | `test_freshness_boundary_and_historical_replay`, `test_manifest_policy_cannot_raise_source_limits`, `test_tampered_budget_blocks_refresh_before_open`, `test_missing_policy_requires_a_separate_refresh_destination`, `test_other_source_cannot_be_overwritten_with_matching_policy` |
+
+Run `python -m unittest discover -s tests -p test_refresh_budget.py -v` from this demo. Transport faults are synthetic. The redirect test uses a loopback server. Roll back the policy by reverting the policy commit and preserving the original matched snapshot pair.

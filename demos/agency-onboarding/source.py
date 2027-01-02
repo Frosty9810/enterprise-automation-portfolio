@@ -5,6 +5,7 @@ import hashlib
 import json
 import sys
 import tempfile
+from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -16,7 +17,9 @@ LICENSE = "USAspending reuse policy (federal agency reference fields only)"
 CREDIT = "U.S. Department of the Treasury, Bureau of the Fiscal Service, USAspending.gov"
 CODES = ("012", "068", "069", "089", "097")
 FIELDS = ("toptier_code", "agency_name", "abbreviation")
-PAYLOAD_MAX = 1_000_000
+RETRIEVAL_BUDGET = {"max_requests": 1, "min_interval_seconds": 60, "max_bytes": 1_000_000}
+STALE_AFTER_DAYS = 90
+STATE_DIR = Path.home() / ".cache" / "enterprise-automation-portfolio" / "treasury-refresh"
 SNAPSHOT_NAME = "agencies.json"
 MANIFEST_NAME = "SOURCE.json"
 
@@ -83,7 +86,25 @@ def projection(raw):
     return encode([selected_by_code[code] for code in CODES]), len(rows)
 
 
-def load_registry(directory):
+def parse_utc(value):
+    if not isinstance(value, str) or "T" not in value:
+        raise ValueError("invalid UTC retrieval timestamp")
+    stamp = datetime.fromisoformat(value)
+    if stamp.utcoffset() != timedelta(0):
+        raise ValueError("invalid UTC retrieval timestamp")
+    return stamp
+
+
+def check_policy(manifest):
+    if (
+        encode(manifest.get("retrieval_budget")) != encode(RETRIEVAL_BUDGET)
+        or type(manifest.get("stale_after_days")) is not int
+        or manifest["stale_after_days"] != STALE_AFTER_DAYS
+    ):
+        raise ValueError("Treasury refresh policy mismatch")
+
+
+def load_registry(directory, *, fresh_at=None):
     raw = (directory / SNAPSHOT_NAME).read_bytes()
     manifest = decode((directory / MANIFEST_NAME).read_bytes())
     if not isinstance(manifest, dict):
@@ -100,13 +121,13 @@ def load_registry(directory):
     }
     if any(manifest.get(key) != value for key, value in expected.items()):
         raise ValueError("source manifest mismatch")
-    timestamp = manifest.get("retrieved_at")
-    if (
-        not isinstance(timestamp, str)
-        or "T" not in timestamp
-        or datetime.fromisoformat(timestamp).utcoffset() != timedelta(0)
-    ):
-        raise ValueError("invalid UTC retrieval timestamp")
+    retrieved = parse_utc(manifest.get("retrieved_at"))
+    if fresh_at is not None or "retrieval_budget" in manifest or "stale_after_days" in manifest:
+        check_policy(manifest)
+    if fresh_at is not None:
+        age = fresh_at - retrieved
+        if age < timedelta(0) or age >= timedelta(days=manifest["stale_after_days"]):
+            raise ValueError("Treasury snapshot is stale or its timestamp is in the future")
     raw_sha = manifest.get("upstream_sha256")
     if (
         not isinstance(raw_sha, str)
@@ -125,13 +146,62 @@ def fetch():
     with build_opener(NoRedirect()).open(request, timeout=20) as response:
         if response.status != 200:
             raise ValueError(f"unexpected Treasury HTTP status: {response.status}")
-        raw = response.read(PAYLOAD_MAX + 1)
-    if len(raw) > PAYLOAD_MAX:
-        raise ValueError("Treasury response exceeded the size limit")
+        limit = RETRIEVAL_BUDGET["max_bytes"]
+        length = response.headers.get("Content-Length")
+        if length is not None and (
+            not length.isascii() or not length.isdecimal() or int(length) > limit
+        ):
+            raise ValueError("Treasury response size exceeds the byte budget or is invalid")
+        raw = response.read(limit)
+        if length is None and len(raw) == limit:
+            raise ValueError(
+                "Treasury response without a declared length exhausted the byte budget"
+            )
+        if length is not None and len(raw) != int(length):
+            raise ValueError("Treasury response does not match its declared size")
     return raw
 
 
-def refresh(directory):
+@contextmanager
+def refresh_slot(now):
+    # Reserve before opening the socket. Failed requests consume their interval.
+    state = STATE_DIR
+    state.mkdir(parents=True, exist_ok=True)
+    lock = state / "active"
+    try:
+        lock.mkdir()
+    except FileExistsError as exc:
+        raise ValueError("a Treasury refresh is already active") from exc
+    try:
+        last = state / "last-attempt"
+        if last.exists():
+            elapsed = now - parse_utc(last.read_text(encoding="utf-8"))
+            if elapsed < timedelta(seconds=RETRIEVAL_BUDGET["min_interval_seconds"]):
+                raise ValueError("Treasury refresh minimum interval has not elapsed")
+        pending = state / "next-attempt"
+        pending.write_text(now.isoformat(), encoding="utf-8")
+        pending.replace(last)
+        yield
+    finally:
+        lock.rmdir()
+
+
+def refresh(directory, *, clock=None):
+    clock = clock or (lambda: datetime.now(UTC))
+    previous = directory / MANIFEST_NAME
+    if previous.exists():
+        manifest = decode(previous.read_bytes())
+        if not isinstance(manifest, dict):
+            raise ValueError("expected source manifest")
+        if manifest.get("url") != URL:
+            raise ValueError("refresh destination belongs to a different source")
+        check_policy(manifest)
+    with refresh_slot(clock()):
+        return refresh_once(directory, clock)
+
+
+def refresh_once(directory, clock):
+    # One direct request, with redirects refused and no retry or pagination loop.
     raw = fetch()
     selected, source_count = projection(raw)
     manifest = {
@@ -141,7 +211,9 @@ def refresh(directory):
         "policy_url": POLICY,
         "selected_codes": list(CODES),
         "selected_fields": list(FIELDS),
-        "retrieved_at": datetime.now(UTC).isoformat(),
+        "retrieved_at": clock().isoformat(),
+        "retrieval_budget": RETRIEVAL_BUDGET,
+        "stale_after_days": STALE_AFTER_DAYS,
         "upstream_record_count": source_count,
         "upstream_sha256": sha(raw),
         "record_count": len(CODES),
@@ -161,13 +233,19 @@ def refresh(directory):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, default=ROOT / "data")
-    parser.add_argument("--refresh", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--refresh", action="store_true")
+    mode.add_argument(
+        "--check-fresh", action="store_true", help="require a current verified snapshot"
+    )
     args = parser.parse_args()
     try:
         if args.refresh:
             result = refresh(args.directory)
         else:
-            rows, checksum = load_registry(args.directory)
+            rows, checksum = load_registry(
+                args.directory, fresh_at=datetime.now(UTC) if args.check_fresh else None
+            )
             result = {"record_count": len(rows), "sha256": checksum}
     except (OSError, ValueError, RecursionError) as exc:
         parser.exit(1, f"source verification failed: {exc}\n")

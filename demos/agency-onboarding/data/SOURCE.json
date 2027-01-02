@@ -3,6 +3,11 @@
   "license": "USAspending reuse policy (federal agency reference fields only)",
   "policy_url": "https://www.usaspending.gov/about?section=data-quality",
   "record_count": 5,
+  "retrieval_budget": {
+    "max_bytes": 1000000,
+    "max_requests": 1,
+    "min_interval_seconds": 60
+  },
   "retrieved_at": "2026-12-28T09:48:17.131002+00:00",
   "selected_codes": [
     "012",
@@ -17,6 +22,7 @@
     "abbreviation"
   ],
   "sha256": "affaa2ebc2cdd0931ba8fa1c74a09230c28ad1bc0b5e313e36d2ab4fc7fd1808",
+  "stale_after_days": 90,
   "upstream_record_count": 111,
   "upstream_sha256": "7b8ac89f6097cc7072ce17fadd03dcf58c0b763eb9cc00dac79bb54d0706cda2",
   "url": "https://api.usaspending.gov/api/v2/references/toptier_agencies/?format=json"

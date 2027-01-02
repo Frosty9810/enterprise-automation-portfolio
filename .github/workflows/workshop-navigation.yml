@@ -1,16 +1,9 @@
 name: Workshop browser navigation
 on:
+  # Workshop routes consume the catalog, integrations and repository evidence at runtime.
   pull_request:
-    paths:
-      - 'demo-lab/**'
-      - 'demos/analytics-console/package*.json'
-      - '.github/workflows/workshop-navigation.yml'
   push:
     branches: [main]
-    paths:
-      - 'demo-lab/**'
-      - 'demos/analytics-console/package*.json'
-      - '.github/workflows/workshop-navigation.yml'
 permissions:
   contents: read
 jobs:

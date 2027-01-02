@@ -7,11 +7,16 @@ on:
       - "demos/langgraph-analytics/**"
       - "demos/usgs-postgres/SOURCE.json"
       - "demos/usgs-postgres/snapshot.geojson"
+      - "ruff.toml"
       - ".github/workflows/validate-analytics-console.yml"
   push:
     branches: [main]
     paths:
       - "demos/analytics-console/**"
+      - "demos/langgraph-analytics/**"
+      - "demos/usgs-postgres/SOURCE.json"
+      - "demos/usgs-postgres/snapshot.geojson"
+      - "ruff.toml"
       - ".github/workflows/validate-analytics-console.yml"
 
 permissions:

@@ -193,6 +193,8 @@ def refresh(directory, *, clock=None):
         manifest = decode(previous.read_bytes())
         if not isinstance(manifest, dict):
             raise ValueError("expected source manifest")
+        if manifest.get("url") != URL:
+            raise ValueError("refresh destination belongs to a different source")
         check_policy(manifest)
     with refresh_slot(clock()):
         return refresh_once(directory, clock)

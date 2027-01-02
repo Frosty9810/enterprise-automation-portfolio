@@ -106,7 +106,7 @@ class TreasuryRefreshTests(unittest.TestCase):
             try:
                 url = f"http://127.0.0.1:{server.server_port}/source"
                 with patch.object(source, "URL", url), self.assertRaises(HTTPError) as redirect:
-                    source.refresh(self.dataset, clock=lambda: self.start)
+                    source.refresh(self.root / "redirect-test", clock=lambda: self.start)
                 redirect.exception.close()
             finally:
                 server.shutdown()
@@ -163,3 +163,20 @@ class TreasuryRefreshTests(unittest.TestCase):
             source.refresh(self.dataset, clock=lambda: self.start)
         fetch.assert_not_called()
         self.assertEqual(len(source.load_registry(self.dataset)[0]), 5)
+
+    def test_other_source_cannot_be_overwritten_with_matching_policy(self):
+        self.manifest["url"] = "https://example.invalid/another-source"
+        manifest_file = self.dataset / source.MANIFEST_NAME
+        snapshot_file = self.dataset / source.SNAPSHOT_NAME
+        original_manifest = source.encode(self.manifest)
+        original_snapshot = snapshot_file.read_bytes()
+        manifest_file.write_bytes(original_manifest)
+        with (
+            patch.object(source, "fetch") as fetch,
+            self.assertRaisesRegex(ValueError, "different source"),
+        ):
+            source.refresh(self.dataset, clock=lambda: self.start)
+        fetch.assert_not_called()
+        self.assertFalse(source.STATE_DIR.exists())
+        self.assertEqual(manifest_file.read_bytes(), original_manifest)
+        self.assertEqual(snapshot_file.read_bytes(), original_snapshot)

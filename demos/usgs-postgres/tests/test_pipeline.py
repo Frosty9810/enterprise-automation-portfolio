@@ -4,7 +4,7 @@ import json
 import subprocess
 import sys
 from copy import deepcopy
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
 
@@ -298,7 +298,11 @@ def test_default_seed_forbids_network(db, monkeypatch):
 def test_mock_refresh_success_preserves_exact_source_bytes(tmp_path):
     raw = (p.ROOT / "snapshot.geojson").read_bytes()
     expected = p.load_snapshot(p.ROOT)[1]
-    source = p.refresh(tmp_path, lambda: (raw, expected["retrieved_at"]))
+    source = p.refresh(
+        tmp_path,
+        lambda: (raw, expected["retrieved_at"]),
+        clock=lambda: datetime.fromisoformat(expected["retrieved_at"]),
+    )
     assert (tmp_path / "snapshot.geojson").read_bytes() == raw
     assert p.load_snapshot(tmp_path)[1] == source == expected
 

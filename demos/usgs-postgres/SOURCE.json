@@ -5,5 +5,11 @@
   "sha256": "4d9deea28a699beb2d2ca09cebb4d3fa9850955748a46bc2fae3ec8acd48044f",
   "license": "U.S. public domain (USGS-produced data)",
   "policy_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
-  "attribution": "Credit: U.S. Geological Survey"
+  "attribution": "Credit: U.S. Geological Survey",
+  "retrieval_budget": {
+    "max_requests": 1,
+    "min_interval_seconds": 60,
+    "max_bytes": 1000000
+  },
+  "stale_after_days": 90
 }

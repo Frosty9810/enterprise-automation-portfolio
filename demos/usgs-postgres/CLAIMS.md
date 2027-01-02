@@ -51,3 +51,12 @@ The [February response and manifest](february/SOURCE.json) identify the USGS Ear
 | A missing snapshot, a substituted batch with its own valid manifest, or an unsupported stored contract causes no additional writes. | `test_persisted_plan_rejects_changed_source_or_unknown_contract` |
 | Completed repeats return the same two checkpoints and report. Both v1 receipts must already exist. | `test_completed_resume_and_report_are_idempotent`, `test_requires_both_v1_receipts` |
 | Missing or null significance remains unknown. Zero is a distinct integer. Malformed scores identify the batch and record in the error. | `test_significance_contract_keeps_unknown_distinct_from_zero` |
+
+| Refresh policy claim | Verification |
+| --- | --- |
+| The live transport makes a single request, refuses declared oversize bodies before reading and reads no more than 1,000,000 bytes with unknown length. | `test_download_byte_ceiling` |
+| Simultaneous and failed refreshes consume a persistent, per-user/per-query minute interval across output directories. A second writer cannot overlap publication to the same directory. | `test_budget_follows_query_across_destinations`, `test_slow_refresh_holds_destination_lock_after_interval`, `test_simultaneous_refreshes_make_one_request`, `test_failed_attempt_consumes_budget_until_inclusive_interval` |
+| A capture is fresh before the 90-day boundary. The refresh refuses stale and future-dated captures and preserves the prior pair. | `test_freshness_boundary_preserves_previous_pair` |
+| A modified manifest budget fails before transport. | `test_modified_manifest_budget_refused_before_request` |
+
+Revert the policy commit to roll back. The frozen GeoJSON bytes are unchanged.

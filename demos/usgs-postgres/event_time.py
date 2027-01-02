@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sqlite3
 from datetime import date, timedelta
 from decimal import Decimal
 from http.client import HTTPException
@@ -112,15 +113,29 @@ def main():
     report.add_argument("end", type=date.fromisoformat)
     refresh = commands.add_parser("refresh")
     refresh.add_argument("window", choices=WINDOWS)
+    freshness = commands.add_parser("check-freshness")
+    freshness.add_argument("window", choices=WINDOWS)
     args = parser.parse_args()
     try:
         if args.command == "backfill":
             result = backfill(args.window, apply=args.apply)
+        elif args.command == "check-freshness":
+            _, _, directory, url = WINDOWS[args.window]
+            _, source = p.load_snapshot(directory, url=url)
+            result = p.require_fresh(source, p.utc_now())
         elif args.command == "report":
             result = daily_report(args.start, args.end)
         else:
             result = refresh_window(args.window)
-    except (KeyError, ValueError, OSError, psycopg.Error, RecursionError, HTTPException) as exc:
+    except (
+        KeyError,
+        ValueError,
+        OSError,
+        sqlite3.Error,
+        psycopg.Error,
+        RecursionError,
+        HTTPException,
+    ) as exc:
         parser.exit(1, f"USGS event time: {exc}\n")
     print(json.dumps(result, indent=2))
 

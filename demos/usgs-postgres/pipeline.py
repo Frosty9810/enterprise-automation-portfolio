@@ -5,9 +5,11 @@ import hashlib
 import json
 import os
 import queue
+import sqlite3
 import sys
 import tempfile
 import threading
+from contextlib import closing
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from http.client import HTTPException
@@ -27,6 +29,9 @@ POLICY = "https://www.usgs.gov/information-policies-and-instructions/copyrights-
 CREDIT = "Credit: U.S. Geological Survey"
 LIMIT = 1_000_000
 TIMEOUT = 30
+MIN_INTERVAL_SECONDS = 60
+STALE_AFTER_DAYS = 90
+RETRIEVAL_BUDGET = dict(max_requests=1, min_interval_seconds=MIN_INTERVAL_SECONDS, max_bytes=LIMIT)
 OUTCOMES = ("inserted", "updated", "duplicate", "stale", "quarantined")
 FIELDS = (
     "id",
@@ -104,6 +109,8 @@ def source_for(raw, count, retrieved_at, *, url=URL):
         license=LICENSE,
         policy_url=POLICY,
         attribution=CREDIT,
+        retrieval_budget=RETRIEVAL_BUDGET.copy(),
+        stale_after_days=STALE_AFTER_DAYS,
     )
 
 
@@ -118,9 +125,12 @@ def load_snapshot(directory, *, url=URL):
     parsed = datetime.fromisoformat(timestamp)
     if "T" not in timestamp or parsed.utcoffset() != timedelta(0):
         raise ValueError("SOURCE.json retrieval timestamp must be UTC")
-    if type(provenance.get("feature_count")) is not int or provenance != source_for(
-        raw, len(records), timestamp, url=url
-    ):
+    expected = source_for(raw, len(records), timestamp, url=url)
+    # Historical frozen pairs predate the refresh policy. Keep their offline replay valid.
+    if "retrieval_budget" not in provenance and "stale_after_days" not in provenance:
+        expected.pop("retrieval_budget")
+        expected.pop("stale_after_days")
+    if json.dumps(provenance, sort_keys=True, default=str) != json.dumps(expected, sort_keys=True):
         raise ValueError("SOURCE.json provenance mismatch")
     return records, provenance
 
@@ -326,7 +336,14 @@ def fetch(url=URL):
             with build_opener(NoRedirect()).open(url, timeout=TIMEOUT) as response:
                 if response.status != 200:
                     raise ValueError(f"unexpected HTTP status: {response.status}")
-                raw = response.read(LIMIT + 1)
+                length = response.headers.get("Content-Length")
+                if length is not None and not 0 <= int(length) <= LIMIT:
+                    raise ValueError("USGS response exceeds byte budget")
+                raw = response.read(LIMIT)
+                if length is None and len(raw) == LIMIT:
+                    raise ValueError("cannot confirm complete USGS response within byte budget")
+                if length is not None and len(raw) != int(length):
+                    raise ValueError("incomplete USGS response")
             result.put((raw, datetime.now(UTC).isoformat()))
         except (OSError, ValueError, HTTPException) as exc:
             result.put(exc)
@@ -341,12 +358,73 @@ def fetch(url=URL):
     return received
 
 
-def refresh(directory, transport=None, *, url=URL):
+def require_fresh(source, now):
+    retrieved = datetime.fromisoformat(source["retrieved_at"])
+    if retrieved.utcoffset() != timedelta(0) or now.utcoffset() != timedelta(0):
+        raise ValueError("freshness requires UTC timestamps")
+    expires = retrieved + timedelta(days=STALE_AFTER_DAYS)
+    if now < retrieved or now >= expires:
+        raise ValueError("USGS source timestamp is future-dated or stale")
+    return {"retrieved_at": retrieved.isoformat(), "expires_at": expires.isoformat()}
+
+
+def quota_directory():
+    override = os.environ.get("USGS_REFRESH_STATE_DIR")
+    if override:
+        return Path(override)
+    if os.name == "nt":
+        base = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local")
+    else:
+        base = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state")
+    return base / "enterprise-automation-portfolio" / "usgs"
+
+
+def reserve_attempt(url, now):
+    directory = quota_directory()
+    directory.mkdir(parents=True, exist_ok=True)
+    # Commit the reservation before network I/O; concurrent or failed attempts count.
+    with closing(sqlite3.connect(directory / ".usgs-refresh.sqlite3")) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        db.execute(
+            "CREATE TABLE IF NOT EXISTS attempts (url TEXT PRIMARY KEY, started REAL NOT NULL)"
+        )
+        row = db.execute("SELECT started FROM attempts WHERE url = ?", (url,)).fetchone()
+        if row and now.timestamp() - row[0] < MIN_INTERVAL_SECONDS:
+            raise ValueError("USGS refresh minimum interval has not elapsed")
+        db.execute("INSERT OR REPLACE INTO attempts VALUES (?, ?)", (url, now.timestamp()))
+
+
+def utc_now():
+    return datetime.now(UTC)
+
+
+def refresh(directory, transport=None, *, url=URL, clock=utc_now):
+    manifest_path = directory / "SOURCE.json"
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_bytes(), object_pairs_hook=unique_object)
+        if not isinstance(manifest, dict):
+            raise ValueError("SOURCE.json provenance mismatch")
+        if "retrieval_budget" in manifest or "stale_after_days" in manifest:
+            policy = [manifest.get("retrieval_budget"), manifest.get("stale_after_days")]
+            if json.dumps(policy, sort_keys=True) != json.dumps(
+                [RETRIEVAL_BUDGET, STALE_AFTER_DAYS], sort_keys=True
+            ):
+                raise ValueError("SOURCE.json provenance mismatch")
+    reserve_attempt(url, clock())
+    # Keep a separate destination lock during download and both replacements.
+    # SQLite releases it on exit, including a killed refresher.
+    with closing(sqlite3.connect(directory / ".usgs-publish.sqlite3", timeout=0)) as lock, lock:
+        lock.execute("BEGIN IMMEDIATE")
+        return refresh_reserved(directory, transport, url, clock)
+
+
+def refresh_reserved(directory, transport, url, clock):
     raw, timestamp = fetch(url) if transport is None else transport()
     records = envelope(raw)
     for record in records:
         projection(record)
     source = source_for(raw, len(records), timestamp, url=url)
+    require_fresh(source, clock())
     # Stage both files first. A crash between replacements is detectable on seed.
     with tempfile.TemporaryDirectory(dir=directory) as staging:
         stage = Path(staging)
@@ -362,12 +440,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--refresh", action="store_true")
+    mode.add_argument("--check-freshness", action="store_true")
     mode.add_argument("--inspect", metavar="BATCH_SHA256")
     parser.add_argument("--directory", type=Path, default=ROOT)
     args = parser.parse_args()
     try:
         if args.refresh:
             report = refresh(args.directory)
+        elif args.check_freshness:
+            _, source = load_snapshot(args.directory)
+            report = require_fresh(source, datetime.now(UTC))
         elif args.inspect:
             with connect() as db:
                 report = receipt(db, args.inspect)
@@ -375,7 +457,15 @@ def main():
                     raise ValueError("unknown batch")
         else:
             report = seed(args.directory)
-    except (KeyError, ValueError, OSError, psycopg.Error, RecursionError, HTTPException) as exc:
+    except (
+        KeyError,
+        ValueError,
+        OSError,
+        sqlite3.Error,
+        psycopg.Error,
+        RecursionError,
+        HTTPException,
+    ) as exc:
         parser.exit(1, f"USGS pipeline: {exc}\n")
     print(json.dumps(report, indent=2))
 

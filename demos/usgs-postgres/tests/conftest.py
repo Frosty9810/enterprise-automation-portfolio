@@ -29,3 +29,8 @@ def new_schema(monkeypatch):
 @pytest.fixture
 def db(new_schema):
     new_schema()
+
+
+@pytest.fixture(autouse=True)
+def isolated_refresh_state(tmp_path, monkeypatch):
+    monkeypatch.setenv("USGS_REFRESH_STATE_DIR", str(tmp_path / "quota-state"))

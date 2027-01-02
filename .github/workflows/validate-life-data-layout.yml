@@ -1,0 +1,29 @@
+name: Validate portfolio calculator and navigation repairs
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  life-data-and-layout:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-2025]
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - name: Install the locked test dependencies
+        run: |
+          npm ci --prefix demo-lab --ignore-scripts --no-audit --no-fund
+          npm ci --prefix demos/analytics-console --ignore-scripts --no-audit --no-fund
+      - name: Install Chromium
+        working-directory: demos/analytics-console
+        run: npx playwright install --with-deps chromium
+      - name: Check calculator results, export freshness and responsive navigation
+        run: node --test demo-lab/human-projects.test.mjs demo-lab/automation-layout.browser.mjs

@@ -4,6 +4,20 @@ const positive=(v,l,max=100000)=>{number(v,l,max);if(v<0.000001)throw Error(`${l
 const values=(v,l)=>{if(!Array.isArray(v)||!v.length||v.length>100)throw Error(`${l} needs 1 to 100 numbers.`);return v.map(x=>number(x,l));};
 const clock=v=>{const m=Math.round(v*60);return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;};
 const sum=a=>a.reduce((a,b)=>a+b,0),round=n=>Math.round(n*100)/100;
+// Compare the displayed decimal inputs in common integer units. This preserves
+// genuine small differences without treating floating-point addition noise as weight.
+function decimalDifference(items, reference, referenceCount = 1) {
+  const parts = [...items, reference].map(value => {
+    const [mantissa, exponent = '0'] = String(value).split('e');
+    const [whole, fraction = ''] = mantissa.split('.');
+    return {digits: BigInt(whole + fraction), power: Number(exponent) - fraction.length};
+  });
+  const power = Math.min(...parts.map(part => part.power));
+  const units = parts.map(part => part.digits * 10n ** BigInt(part.power - power));
+  const target = units.pop() * BigInt(referenceCount);
+  const delta = units.reduce((total, value) => total + value, -target);
+  return Number(delta.toString() + 'e' + power);
+}
 const median=a=>{const b=[...a].sort((a,b)=>a-b);return(b[Math.floor((b.length-1)/2)]+b[Math.floor(b.length/2)])/2;};
 const row=(label,value)=>({label,value:round(value)});
 const result=(summary,rows,unit,details={})=>({summary,rows,unit,details});
@@ -12,7 +26,15 @@ export const humanModels={
  'LIFE-02':x=>{const total=number(x.cents,'Total cents'),people=positive(x.people,'People',100);if(!Number.isInteger(total)||!Number.isInteger(people))throw Error('Use whole cents and people.');const base=Math.floor(total/people),extra=total%people;return result('An exact split, with leftover cents distributed one at a time.',Array.from({length:people},(_,i)=>row(`Person ${i+1}`,base+(i<extra?1:0))),'cents',{total});},
  'LIFE-03':x=>{const ages=values(x.days,'Days until use-by reminder'),limit=number(x.soon,'Reminder window',30);return result('Plan around the items with the nearest reminder dates. Dates alone do not establish food safety.',[row('Use soon reminders',ages.filter(v=>v<=limit).length),row('Later reminders',ages.filter(v=>v>limit).length)],'items',{nextItem:ages.indexOf(Math.min(...ages))+1});},
  'TRIP-01':x=>{const walks=values(x.walks,'Walk minutes'),rest=number(x.rest,'Rest per stop',180),available=positive(x.available,'Day time',1440),needed=sum(walks)+rest*walks.length;return result(needed<=available?'This sample day leaves breathing room.':'This sample day needs fewer stops or more time.',[row('Walking',sum(walks)),row('Rest',rest*walks.length),row('Time left',Math.max(0,available-needed))],'minutes',{fits:needed<=available,overBy:Math.max(0,needed-available)});},
- 'TRIP-02':x=>{const weights=values(x.weights,'Item weights'),limit=positive(x.limit,'Bag limit',100),total=sum(weights);return result(`${round(total)} kg packed. ${total<=limit?'Within your entered limit.':'Over your entered limit; reconsider an item.'}`,[row('Packed',total),row('Room left',Math.max(0,limit-total))],'kg',{overBy:Math.max(0,total-limit)});},
+ 'TRIP-02': x => {
+   const weights = values(x.weights, 'Item weights');
+   const limit = positive(x.limit, 'Bag limit', 100);
+   const total = sum(weights);
+   const delta = decimalDifference(weights, limit);
+   const decision = delta <= 0 ? 'Within your entered limit.' : 'Over your entered limit; reconsider an item.';
+   return result(`${round(total)} kg packed. ${decision}`,
+     [row('Packed', total), row('Room left', Math.max(0, -delta))], 'kg', {overBy: Math.max(0, delta)});
+ },
  'TRIP-03':x=>{const times=values(x.times,'Route minutes'),stairs=values(x.stairs,'Stair segments'),penalty=number(x.penalty,'Personal stair penalty',120);if(times.length!==stairs.length)throw Error('Give every route a time and stair count.');const scores=times.map((v,i)=>v+stairs[i]*penalty);return result(`Route ${scores.indexOf(Math.min(...scores))+1} has the lowest score under your preferences. Verify real accessibility separately.`,scores.map((v,i)=>row(`Route ${i+1}`,v)),'weighted points',{method:'minutes + stair segments × personal penalty'});},
  'LIFE-04':x=>{const starts=values(x.starts,'Start hours'),ends=values(x.ends,'End hours');if(starts.length!==ends.length||starts.some((v,i)=>v>=ends[i]||ends[i]>24))throw Error('Use matching start/end hours within one day.');const start=Math.max(...starts),end=Math.min(...ends),overlap=Math.max(0,end-start);return result(overlap?`Shared time from ${clock(start)} to ${clock(end)}.`:'No common window in these sample schedules.',[row('Shared availability',overlap)],'hours',{start,end,overlap});},
  'LIFE-05':x=>{const pages=number(x.pages,'Pages remaining'),daily=positive(x.daily,'Pages per reading day',1000);return result(`At this chosen pace, plan for ${Math.ceil(pages/daily)} reading days. No streak required.`,[row('Remaining',pages),row('Per reading day',daily)],'pages',{days:Math.ceil(pages/daily)});},
@@ -20,7 +42,20 @@ export const humanModels={
  'CARE-01':x=>{const loads=values(x.loads,'Current tasks'),capacity=positive(x.capacity,'Voluntary task limit',100);const eligible=loads.map((v,i)=>({v,i})).filter(o=>o.v<capacity).sort((a,b)=>a.v-b.v||a.i-b.i);return result(eligible.length?`Ask helper ${eligible[0].i+1} first, then confirm consent.`:'Everyone is at the entered limit; leave the task unassigned.',loads.map((v,i)=>row(`Helper ${i+1}`,v)),'tasks',{suggested:eligible[0]?.i??null,assigned:false});},
  'CARE-02':x=>{const offered=values(x.offered,'Available volunteer hours'),need=positive(x.need,'Hours needed',1000);const total=sum(offered);return result(total>=need?'Enough offered time to discuss a rota.':'There is a time gap; ask before adding work.',[row('Offered',total),row('Needed',need)],'hours',{gap:Math.max(0,need-total),scheduled:false});},
  'LIFE-07':x=>{const repair=number(x.repair,'Repair quote'),replacement=positive(x.replacement,'Replacement quote'),months=positive(x.months,'Estimated added months',240);return result('Compare the entered quotes and your own expected useful life. This does not assess safety or repairability.',[row('Repair',repair),row('Replacement',replacement)],'cost units',{repairPerAddedMonth:round(repair/months),difference:round(replacement-repair)});},
- 'DATA-01':x=>{const weekly=values(x.weekly,'Weekly litres'),baseline=positive(x.baseline,'Comparison litres');const avg=sum(weekly)/weekly.length;return result(`Observed sample average: ${round(avg)} litres. ${round(Math.abs(avg-baseline)/baseline*100)}% ${avg<=baseline?'below':'above'} your entered comparison.`,weekly.map((v,i)=>row(`Week ${i+1}`,v)),'litres',{mean:round(avg),sampleSize:weekly.length});},
+ 'DATA-01': x => {
+   const weekly = values(x.weekly, 'Weekly litres');
+   const baseline = positive(x.baseline, 'Comparison litres');
+   const avg = sum(weekly) / weekly.length;
+   const delta = decimalDifference(weekly, baseline, weekly.length);
+   let comparison = 'The average matches your entered comparison.';
+   if (delta !== 0) {
+     const percentage = round(Math.abs(delta) / weekly.length / baseline * 100);
+     const amount = percentage === 0 ? 'Less than 0.01%' : percentage + '%';
+     comparison = `${amount} ${delta < 0 ? 'below' : 'above'} your entered comparison.`;
+   }
+   return result(`Observed sample average: ${round(avg)} litres. ${comparison}`,
+     weekly.map((value, i) => row(`Week ${i + 1}`, value)), 'litres', {mean: round(avg), sampleSize: weekly.length});
+ },
  'DATA-02':x=>{const daily=values(x.daily,'Daily kWh'),rate=number(x.rate,'Cost per kWh',1000);return result(`The entered usage costs ${round(sum(daily)*rate)} cost units before fixed charges.`,daily.map((v,i)=>row(`Day ${i+1}`,v)),'kWh',{usage:round(sum(daily)),cost:round(sum(daily)*rate),sampleSize:daily.length});},
  'CARE-03':x=>{const shared=values(x.shared,'Permission flags');if(shared.some(v=>v!==0&&v!==1))throw Error('Permission flags must be 0 or 1.');return result('Only explicitly permitted memories are included in this proposed collection. Nothing is uploaded.',[row('Permission recorded',sum(shared)),row('Keep private',shared.length-sum(shared))],'memories',{published:false});},
  'CARE-04':x=>{const flags=values(x.flags,'Access observations');if(flags.some(v=>![0,1,2].includes(v)))throw Error('Use 0 unknown, 1 observed available, 2 observed unavailable.');return result('Unknown access information stays unknown. Confirm current details with the place before a visit.',[row('Unknown',flags.filter(v=>v===0).length),row('Reported available',flags.filter(v=>v===1).length),row('Reported unavailable',flags.filter(v=>v===2).length)],'observations',{certified:false});},
